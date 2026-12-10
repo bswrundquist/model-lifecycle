@@ -1,0 +1,6 @@
+{
+  "name": "Patient observations",
+  "dataset_key": "gs://ml-lifecycle-shared-model-lifecycle-demo/hospitalization-30d/model_data/",
+  "definition_version": 1,
+  "window_months": 6
+}

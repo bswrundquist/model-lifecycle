@@ -1,0 +1,318 @@
+# PIPELINE DEFINITION
+# Name: model-lifecycle-smoke
+# Inputs:
+#    inputs_manifest: dict [Default: {'created_at': '2026-12-05T03:19:50.933000+00:00', 'uri': 'gs://ml-lifecycle-shared-model-lifecycle-demo/hospitalization-30d/model_input_manifests/c0d0bd8c179d5d697e3f70ccf270e7ec63ac215ac5eb36f697c1d948203c958a.json', 'generation': '1796440790929213', 'sha256': '25d040258fd5d16657151eceaaf167391430c78c487320e0359a9385760e7306'}]
+components:
+  comp-fit-sample-model:
+    executorLabel: exec-fit-sample-model
+    inputDefinitions:
+      parameters:
+        inputs_manifest:
+          parameterType: STRUCT
+    outputDefinitions:
+      artifacts:
+        environment:
+          artifactType:
+            schemaTitle: system.Artifact
+            schemaVersion: 0.0.1
+        input_schema:
+          artifactType:
+            schemaTitle: system.Artifact
+            schemaVersion: 0.0.1
+        model:
+          artifactType:
+            schemaTitle: system.Model
+            schemaVersion: 0.0.1
+        output_schema:
+          artifactType:
+            schemaTitle: system.Artifact
+            schemaVersion: 0.0.1
+        preprocessing:
+          artifactType:
+            schemaTitle: system.Artifact
+            schemaVersion: 0.0.1
+      parameters:
+        Output:
+          parameterType: STRUCT
+  comp-publish-challenger:
+    executorLabel: exec-publish-challenger
+    inputDefinitions:
+      artifacts:
+        environment:
+          artifactType:
+            schemaTitle: system.Artifact
+            schemaVersion: 0.0.1
+        input_schema:
+          artifactType:
+            schemaTitle: system.Artifact
+            schemaVersion: 0.0.1
+        model:
+          artifactType:
+            schemaTitle: system.Model
+            schemaVersion: 0.0.1
+        output_schema:
+          artifactType:
+            schemaTitle: system.Artifact
+            schemaVersion: 0.0.1
+        preprocessing:
+          artifactType:
+            schemaTitle: system.Artifact
+            schemaVersion: 0.0.1
+      parameters:
+        framework:
+          parameterType: STRING
+        lineage:
+          parameterType: STRUCT
+        model_name:
+          parameterType: STRING
+        pipeline_run_ref:
+          parameterType: STRING
+        version_prefix:
+          defaultValue: model
+          isOptional: true
+          parameterType: STRING
+    outputDefinitions:
+      artifacts:
+        challenger:
+          artifactType:
+            schemaTitle: system.Artifact
+            schemaVersion: 0.0.1
+deploymentSpec:
+  executors:
+    exec-fit-sample-model:
+      container:
+        args:
+        - --executor_input
+        - '{{$}}'
+        - --function_to_execute
+        - fit_sample_model
+        command:
+        - sh
+        - -c
+        - "\nif ! [ -x \"$(command -v pip)\" ]; then\n    python3 -m ensurepip ||\
+          \ python3 -m ensurepip --user || apt-get install python3-pip\nfi\n\nPIP_DISABLE_PIP_VERSION_CHECK=1\
+          \ python3 -m pip install --quiet --no-warn-script-location 'polars==1.27.1'\
+          \ 'google-cloud-storage==3.1.0'  &&  python3 -m pip install --quiet --no-warn-script-location\
+          \ 'kfp==2.14.6' '--no-deps' 'typing-extensions>=3.7.4,<5; python_version<\"\
+          3.9\"' && \"$0\" \"$@\"\n"
+        - sh
+        - -ec
+        - 'program_path=$(mktemp -d)
+
+
+          printf "%s" "$0" > "$program_path/ephemeral_component.py"
+
+          _KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         "$program_path/ephemeral_component.py"                         "$@"
+
+          '
+        - "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import\
+          \ *\n\ndef fit_sample_model(\n    inputs_manifest: dict,\n    model: dsl.Output[dsl.Model],\n\
+          \    preprocessing: dsl.Output[dsl.Artifact],\n    input_schema: dsl.Output[dsl.Artifact],\n\
+          \    output_schema: dsl.Output[dsl.Artifact],\n    environment: dsl.Output[dsl.Artifact],\n\
+          ) -> dict:\n    \"\"\"Use only the pinned training partition of the synthetic\
+          \ hospitalization cohort.\"\"\"\n    import hashlib\n    import io\n   \
+          \ import json\n    import platform\n    from pathlib import Path\n\n   \
+          \ import polars as pl\n    from google.cloud import storage\n\n    client\
+          \ = storage.Client()\n\n    def read_ref(ref: dict) -> bytes:\n        bucket,\
+          \ name = ref[\"uri\"].removeprefix(\"gs://\").split(\"/\", 1)\n        generation\
+          \ = int(ref[\"generation\"])\n        blob = client.bucket(bucket).blob(name,\
+          \ generation=generation)\n        contents = blob.download_as_bytes(if_generation_match=generation)\n\
+          \        if hashlib.sha256(contents).hexdigest() != ref[\"sha256\"]:\n \
+          \           raise ValueError(f\"Checksum mismatch for {ref['uri']}.\")\n\
+          \        return contents\n\n    def save(artifact, value: dict) -> None:\n\
+          \        path = Path(artifact.path)\n        path.parent.mkdir(parents=True,\
+          \ exist_ok=True)\n        contents = (json.dumps(value, sort_keys=True,\
+          \ allow_nan=False) + \"\\n\").encode()\n        path.write_bytes(contents)\n\
+          \        artifact.metadata[\"sha256\"] = hashlib.sha256(contents).hexdigest()\n\
+          \n    inputs = json.loads(read_ref(inputs_manifest))\n    dataset = json.loads(read_ref(inputs[\"\
+          dataset\"]))\n    assignment = json.loads(read_ref(inputs[\"assignment\"\
+          ]))\n    if (\n        inputs[\"format\"] != \"model-lifecycle-model-inputs/v1\"\
+          \n        or assignment[\"dataset\"] != inputs[\"dataset\"]\n    ):\n  \
+          \      raise ValueError(\n            \"Expected a model-input manifest\
+          \ for one registered dataset and assignment.\"\n        )\n    features,\
+          \ target = inputs[\"features\"], inputs[\"target\"]\n    if features !=\
+          \ dataset[\"features\"] or target != dataset[\"target\"]:\n        raise\
+          \ ValueError(\n            \"The predictors and target must match the registered\
+          \ snapshot.\"\n        )\n    rows = pl.concat(\n        [\n           \
+          \ pl.read_parquet(io.BytesIO(read_ref(obj)), columns=[*features, target])\n\
+          \            for obj in inputs[\"objects\"]\n            if obj[\"split\"\
+          ] == \"training\"\n        ]\n    )\n    if rows.height != assignment[\"\
+          audit\"][\"counts\"][\"training\"][\"rows\"] or set(\n        rows[target]\n\
+          \    ) != {0, 1}:\n        raise ValueError(\n            \"The binary training\
+          \ partition has incomplete labels or an unexpected row count.\"\n      \
+          \  )\n    centers = {\n        str(label): list(\n            rows.filter(pl.col(target)\
+          \ == label).select(features).mean().row(0)\n        )\n        for label\
+          \ in (0, 1)\n    }\n    save(\n        model,\n        {\n            \"\
+          family\": \"nearest-centroid\",\n            \"features\": features,\n \
+          \           \"centers\": centers,\n            \"risk_score\": \"squared_distance_to_class_0_minus_squared_distance_to_class_1\"\
+          ,\n        },\n    )\n    save(\n        preprocessing,\n        {\"operation\"\
+          : \"select_numeric_features_in_order\", \"columns\": features},\n    )\n\
+          \    save(input_schema, {\"columns\": {name: str(rows.schema[name]) for\
+          \ name in features}})\n    save(output_schema, {\"columns\": {\"risk_score\"\
+          : \"Float64\"}})\n    save(\n        environment,\n        {\n         \
+          \   \"python\": platform.python_version(),\n            \"polars\": pl.__version__,\n\
+          \            \"framework\": \"nearest-centroid\",\n        },\n    )\n \
+          \   return {\n        \"project_id\": dataset[\"project\"],\n        \"\
+          dataset_version_id\": \"gcs-dataset-\" + inputs[\"dataset\"][\"sha256\"\
+          ],\n        \"split_version_id\": \"gcs-split-\" + assignment[\"id\"],\n\
+          \        \"target\": target,\n        \"prediction_horizon_days\": dataset[\"\
+          prediction_horizon_days\"],\n    }\n\n"
+        image: python:3.11-slim
+        resources:
+          cpuLimit: 1.0
+          memoryLimit: 1.073741824
+          resourceCpuLimit: '1'
+          resourceMemoryLimit: 1Gi
+    exec-publish-challenger:
+      container:
+        args:
+        - --executor_input
+        - '{{$}}'
+        - --function_to_execute
+        - publish_challenger
+        command:
+        - sh
+        - -c
+        - "\nif ! [ -x \"$(command -v pip)\" ]; then\n    python3 -m ensurepip ||\
+          \ python3 -m ensurepip --user || apt-get install python3-pip\nfi\n\nPIP_DISABLE_PIP_VERSION_CHECK=1\
+          \ python3 -m pip install --quiet --no-warn-script-location 'google-cloud-storage==3.1.0'\
+          \  &&  python3 -m pip install --quiet --no-warn-script-location 'kfp==2.14.6'\
+          \ '--no-deps' 'typing-extensions>=3.7.4,<5; python_version<\"3.9\"' && \"\
+          $0\" \"$@\"\n"
+        - sh
+        - -ec
+        - 'program_path=$(mktemp -d)
+
+
+          printf "%s" "$0" > "$program_path/ephemeral_component.py"
+
+          _KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         "$program_path/ephemeral_component.py"                         "$@"
+
+          '
+        - "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import\
+          \ *\n\ndef publish_challenger(\n    pipeline_run_ref: str,\n    lineage:\
+          \ dict,\n    model_name: str,\n    framework: str,\n    model: dsl.Input[dsl.Model],\n\
+          \    preprocessing: dsl.Input[dsl.Artifact],\n    input_schema: dsl.Input[dsl.Artifact],\n\
+          \    output_schema: dsl.Input[dsl.Artifact],\n    environment: dsl.Input[dsl.Artifact],\n\
+          \    challenger: dsl.Output[dsl.Artifact],\n    version_prefix: str = \"\
+          model\",\n):\n    \"\"\"Pin the published files and write the single-model\
+          \ report for ingestion.\"\"\"\n    import hashlib\n    import json\n   \
+          \ from pathlib import Path\n\n    from google.api_core.exceptions import\
+          \ PreconditionFailed\n    from google.cloud import storage\n\n    client\
+          \ = storage.Client()\n\n    def object_at(uri: str):\n        bucket, name\
+          \ = uri.removeprefix(\"gs://\").split(\"/\", 1)\n        return client.bucket(bucket).blob(name)\n\
+          \n    objects = {}\n    for role, artifact in {\n        \"model\": model,\n\
+          \        \"preprocessing\": preprocessing,\n        \"input_schema\": input_schema,\n\
+          \        \"output_schema\": output_schema,\n        \"environment\": environment,\n\
+          \    }.items():\n        blob = object_at(artifact.uri)\n        blob.reload()\n\
+          \        generation = int(blob.generation)\n        with blob.open(\"rb\"\
+          , if_generation_match=generation) as contents:\n            digest = hashlib.file_digest(contents,\
+          \ \"sha256\").hexdigest()\n        if digest != artifact.metadata[\"sha256\"\
+          ]:\n            raise ValueError(\n                f\"The published {role}\
+          \ differs from the selected artifact.\"\n            )\n        objects[role]\
+          \ = {\n            \"uri\": artifact.uri,\n            \"generation\": str(generation),\n\
+          \            \"sha256\": digest,\n        }\n\n    manifest = (json.dumps({\"\
+          objects\": objects}, sort_keys=True) + \"\\n\").encode()\n    version =\
+          \ hashlib.sha256(manifest).hexdigest()\n    uri = challenger.uri.rsplit(\"\
+          /\", 1)[0] + \"/artifacts-\" + version + \".json\"\n    blob = object_at(uri)\n\
+          \    try:\n        blob.upload_from_string(\n            manifest, content_type=\"\
+          application/json\", if_generation_match=0\n        )\n    except PreconditionFailed:\n\
+          \        blob.reload()\n        if blob.download_as_bytes(if_generation_match=int(blob.generation))\
+          \ != manifest:\n            raise ValueError(\n                \"An existing\
+          \ model manifest contains different object references.\"\n            )\n\
+          \n    report = {\n        \"schema_version\": \"1.0\",\n        \"project_id\"\
+          : lineage[\"project_id\"],\n        \"model_version_id\": version_prefix\
+          \ + \"-\" + version,\n        \"name\": model_name,\n        \"pipeline_run_ref\"\
+          : pipeline_run_ref,\n        \"artifacts\": {\n            \"model_uri\"\
+          : model.uri,\n            \"preprocessing_uri\": preprocessing.uri,\n  \
+          \          \"input_schema_uri\": input_schema.uri,\n            \"output_schema_uri\"\
+          : output_schema.uri,\n            \"manifest_uri\": uri,\n            \"\
+          manifest_generation\": str(blob.generation),\n        },\n        \"runtime\"\
+          : {\n            \"framework\": framework,\n            \"environment_uri\"\
+          : environment.uri,\n        },\n        \"training_data\": {\n         \
+          \   key: value for key, value in lineage.items() if key != \"project_id\"\
+          \n        },\n    }\n    path = Path(challenger.path)\n    path.parent.mkdir(parents=True,\
+          \ exist_ok=True)\n    contents = (json.dumps(report, indent=2) + \"\\n\"\
+          ).encode()\n    path.write_bytes(contents)\n    challenger.metadata[\"sha256\"\
+          ] = hashlib.sha256(contents).hexdigest()\n    print(\"Challenger report:\"\
+          , challenger.uri)\n\n"
+        image: python:3.11-slim
+        resources:
+          cpuLimit: 1.0
+          memoryLimit: 1.073741824
+          resourceCpuLimit: '1'
+          resourceMemoryLimit: 1Gi
+pipelineInfo:
+  name: model-lifecycle-smoke
+root:
+  dag:
+    tasks:
+      fit-sample-model:
+        cachingOptions: {}
+        componentRef:
+          name: comp-fit-sample-model
+        inputs:
+          parameters:
+            inputs_manifest:
+              componentInputParameter: inputs_manifest
+        taskInfo:
+          name: fit-sample-model
+      publish-challenger:
+        cachingOptions: {}
+        componentRef:
+          name: comp-publish-challenger
+        dependentTasks:
+        - fit-sample-model
+        inputs:
+          artifacts:
+            environment:
+              taskOutputArtifact:
+                outputArtifactKey: environment
+                producerTask: fit-sample-model
+            input_schema:
+              taskOutputArtifact:
+                outputArtifactKey: input_schema
+                producerTask: fit-sample-model
+            model:
+              taskOutputArtifact:
+                outputArtifactKey: model
+                producerTask: fit-sample-model
+            output_schema:
+              taskOutputArtifact:
+                outputArtifactKey: output_schema
+                producerTask: fit-sample-model
+            preprocessing:
+              taskOutputArtifact:
+                outputArtifactKey: preprocessing
+                producerTask: fit-sample-model
+          parameters:
+            framework:
+              runtimeValue:
+                constant: nearest-centroid
+            lineage:
+              taskOutputParameter:
+                outputParameterKey: Output
+                producerTask: fit-sample-model
+            model_name:
+              runtimeValue:
+                constant: Hospitalization centroid candidate
+            pipeline_run_ref:
+              runtimeValue:
+                constant: '{{$.pipeline_job_resource_name}}'
+            version_prefix:
+              runtimeValue:
+                constant: centroid
+        taskInfo:
+          name: publish-challenger
+  inputDefinitions:
+    parameters:
+      inputs_manifest:
+        defaultValue:
+          created_at: '2026-12-05T03:19:50.933000+00:00'
+          generation: '1796440790929213'
+          sha256: 25d040258fd5d16657151eceaaf167391430c78c487320e0359a9385760e7306
+          uri: gs://ml-lifecycle-shared-model-lifecycle-demo/hospitalization-30d/model_input_manifests/c0d0bd8c179d5d697e3f70ccf270e7ec63ac215ac5eb36f697c1d948203c958a.json
+        isOptional: true
+        parameterType: STRUCT
+schemaVersion: 2.1.0
+sdkVersion: kfp-2.14.6

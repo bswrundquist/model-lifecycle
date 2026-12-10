@@ -1,0 +1,15 @@
+**
+!data/
+!data/objects.py
+!data/population.py
+!data/recipe_scoring.py
+!data/routing.py
+!data/validate_recipe.py
+!infra/
+!infra/stage-bindings.json
+!public/
+!public/challenger-report.schema.json
+!public/contracts/
+!public/contracts/training-result-v1.schema.json
+!training_results/
+!training_results/ingest.py

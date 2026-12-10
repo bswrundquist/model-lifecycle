@@ -1,0 +1,42 @@
+{
+  "name": "model-lifecycle",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "demo": "vite --host 127.0.0.1 --open \"/?workspace=demo#/hospitalization-30d/overview\"",
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "test:python": "uv run --no-project --python 3.12 --with-requirements tests/python-requirements.txt python -m pytest -q -o pythonpath=data data vertex inference training_results",
+    "test:bigquery": "tsx --test tests/bigquery/worksheet.test.ts",
+    "preview": "vite preview --host 127.0.0.1",
+    "test:browser": "playwright test",
+    "pretest:browser": "npm run build",
+    "pipeline": "tsx server/pipelineOperator.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.0",
+    "@fontsource/ibm-plex-mono": "^5.2.0",
+    "decimal.js": "^10.6.0",
+    "lucide-react": "^0.562.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "recharts": "^3.6.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.2.0"
+  }
+}

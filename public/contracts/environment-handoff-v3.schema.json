@@ -1,0 +1,448 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "3.0"
+    },
+    "kind": {
+      "type": "string",
+      "const": "environment_handoff"
+    },
+    "mode": {
+      "type": "string",
+      "const": "live"
+    },
+    "handoff_id": {
+      "type": "string"
+    },
+    "prepared_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+    },
+    "environment": {
+      "type": "string",
+      "enum": [
+        "qa",
+        "prod"
+      ]
+    },
+    "champion": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "3.0"
+        },
+        "project_id": {
+          "type": "string"
+        },
+        "champion_revision": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "model_version_id": {
+          "type": "string"
+        },
+        "pipeline_model_version_id": {
+          "type": "string"
+        },
+        "artifacts": {
+          "type": "object",
+          "properties": {
+            "manifest_uri": {
+              "type": "string"
+            },
+            "manifest_generation": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "manifest_uri",
+            "manifest_generation"
+          ]
+        },
+        "selection": {
+          "type": "object",
+          "properties": {
+            "decision_id": {
+              "type": "string"
+            },
+            "evidence_kind": {
+              "type": "string",
+              "const": "measured"
+            }
+          },
+          "required": [
+            "decision_id",
+            "evidence_kind"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "project_id",
+        "champion_revision",
+        "model_version_id",
+        "pipeline_model_version_id",
+        "artifacts",
+        "selection"
+      ]
+    },
+    "destination": {
+      "type": "object",
+      "properties": {
+        "vertex": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string"
+            },
+            "region": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "project_id",
+            "region"
+          ]
+        },
+        "input_data": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string"
+            },
+            "bucket_uri": {
+              "type": "string"
+            },
+            "promoted_data": {
+              "type": "object",
+              "properties": {
+                "dataset": {
+                  "type": "object",
+                  "properties": {
+                    "uri": {
+                      "type": "string",
+                      "format": "starts_with",
+                      "pattern": "^gs:\\/\\/.*"
+                    },
+                    "generation": {
+                      "type": "string",
+                      "pattern": "^[1-9]\\d*$"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    }
+                  },
+                  "required": [
+                    "uri",
+                    "generation",
+                    "sha256"
+                  ]
+                },
+                "split": {
+                  "type": "object",
+                  "properties": {
+                    "uri": {
+                      "type": "string",
+                      "format": "starts_with",
+                      "pattern": "^gs:\\/\\/.*"
+                    },
+                    "generation": {
+                      "type": "string",
+                      "pattern": "^[1-9]\\d*$"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    }
+                  },
+                  "required": [
+                    "uri",
+                    "generation",
+                    "sha256"
+                  ]
+                },
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "uri": {
+                      "type": "string",
+                      "format": "starts_with",
+                      "pattern": "^gs:\\/\\/.*"
+                    },
+                    "generation": {
+                      "type": "string",
+                      "pattern": "^[1-9]\\d*$"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    }
+                  },
+                  "required": [
+                    "uri",
+                    "generation",
+                    "sha256"
+                  ]
+                },
+                "registration": {
+                  "type": "object",
+                  "properties": {
+                    "uri": {
+                      "type": "string",
+                      "format": "starts_with",
+                      "pattern": "^gs:\\/\\/.*"
+                    },
+                    "generation": {
+                      "type": "string",
+                      "pattern": "^[1-9]\\d*$"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    }
+                  },
+                  "required": [
+                    "uri",
+                    "generation",
+                    "sha256"
+                  ]
+                }
+              },
+              "required": [
+                "dataset",
+                "split"
+              ]
+            }
+          },
+          "required": [
+            "project_id",
+            "bucket_uri",
+            "promoted_data"
+          ]
+        },
+        "artifact_store": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string"
+            },
+            "planned_prefix": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "project_id",
+            "planned_prefix"
+          ]
+        }
+      },
+      "required": [
+        "vertex",
+        "input_data",
+        "artifact_store"
+      ]
+    },
+    "training_run": {
+      "type": "object",
+      "properties": {
+        "run": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "run"
+      ],
+      "additionalProperties": {}
+    },
+    "evaluation": {
+      "type": "object",
+      "properties": {
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed"
+          ]
+        },
+        "model_version_id": {
+          "type": "string"
+        },
+        "score": {
+          "type": "number"
+        },
+        "bundle": {
+          "type": "object",
+          "properties": {
+            "uri": {
+              "type": "string",
+              "format": "starts_with",
+              "pattern": "^gs:\\/\\/.*"
+            },
+            "generation": {
+              "type": "string",
+              "pattern": "^[1-9]\\d*$"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "objects": {}
+          },
+          "required": [
+            "uri",
+            "generation",
+            "sha256"
+          ],
+          "additionalProperties": {}
+        },
+        "report": {
+          "type": "object",
+          "properties": {
+            "uri": {
+              "type": "string",
+              "format": "starts_with",
+              "pattern": "^gs:\\/\\/.*"
+            },
+            "generation": {
+              "type": "string",
+              "pattern": "^[1-9]\\d*$"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "uri",
+            "generation",
+            "sha256"
+          ]
+        }
+      },
+      "required": [
+        "outcome",
+        "model_version_id",
+        "score",
+        "bundle",
+        "report"
+      ],
+      "additionalProperties": {}
+    },
+    "qa": {
+      "type": "object",
+      "properties": {
+        "handoff_id": {
+          "type": "string"
+        },
+        "training_run": {
+          "type": "object",
+          "properties": {
+            "run": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "run"
+          ],
+          "additionalProperties": {}
+        },
+        "evaluation": {
+          "type": "object",
+          "properties": {
+            "outcome": {
+              "type": "string",
+              "const": "passed"
+            },
+            "model_version_id": {
+              "type": "string"
+            },
+            "score": {
+              "type": "number"
+            },
+            "bundle": {
+              "type": "object",
+              "properties": {
+                "uri": {
+                  "type": "string",
+                  "format": "starts_with",
+                  "pattern": "^gs:\\/\\/.*"
+                },
+                "generation": {
+                  "type": "string",
+                  "pattern": "^[1-9]\\d*$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "objects": {}
+              },
+              "required": [
+                "uri",
+                "generation",
+                "sha256"
+              ],
+              "additionalProperties": {}
+            },
+            "report": {
+              "type": "object",
+              "properties": {
+                "uri": {
+                  "type": "string",
+                  "format": "starts_with",
+                  "pattern": "^gs:\\/\\/.*"
+                },
+                "generation": {
+                  "type": "string",
+                  "pattern": "^[1-9]\\d*$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "uri",
+                "generation",
+                "sha256"
+              ]
+            }
+          },
+          "required": [
+            "outcome",
+            "model_version_id",
+            "score",
+            "bundle",
+            "report"
+          ],
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "handoff_id",
+        "training_run",
+        "evaluation"
+      ],
+      "additionalProperties": {}
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "mode",
+    "handoff_id",
+    "prepared_at",
+    "environment",
+    "champion",
+    "destination",
+    "training_run",
+    "evaluation"
+  ]
+}

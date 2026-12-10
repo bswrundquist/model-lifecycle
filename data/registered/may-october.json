@@ -1,0 +1,6 @@
+{
+  "created_at": "2026-12-05T03:19:37.337000+00:00",
+  "generation": "1796440777332768",
+  "sha256": "93b16d1679d1a5a185535f8157cbe7ad63a49553a19305252d1e4370d8b73ea6",
+  "uri": "gs://ml-lifecycle-shared-model-lifecycle-demo/hospitalization-30d/datasets/93b16d1679d1a5a185535f8157cbe7ad63a49553a19305252d1e4370d8b73ea6/manifest.json"
+}

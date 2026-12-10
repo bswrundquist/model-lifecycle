@@ -1,0 +1,47 @@
+.comparison-summary {
+  display: grid;
+  gap: 14px;
+}
+.comparison-summary .between > span,
+.comparison-score small,
+.comparison-score > span {
+  color: var(--muted);
+  font-size: .8125rem;
+}
+.comparison-scores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+  gap: 10px;
+}
+.comparison-score {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 16px;
+  gap: 4px;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--page);
+  overflow-wrap: anywhere;
+}
+.comparison-score[data-leading="true"] {
+  background: var(--success-bg);
+  border-color: var(--success-line);
+}
+.comparison-score strong {
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 1.65rem;
+  font-weight: var(--weight-semibold);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.comparison-summary > p {
+  margin: 0;
+  line-height: 1.5;
+}
+.compare-models .comparison-table th[scope="row"] {
+  white-space: normal;
+}
+.evaluation-jobs .evaluation-score { flex-wrap: wrap; }

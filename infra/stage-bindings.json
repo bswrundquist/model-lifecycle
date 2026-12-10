@@ -1,0 +1,822 @@
+{
+  "schema": 1,
+  "active": {
+    "dev": "dev-standalone",
+    "qa": "qa-standalone",
+    "prod": "prod-standalone"
+  },
+  "bindings": {
+    "dev-shared": {
+      "stage": "dev",
+      "project": "ml-lifecycle-shared",
+      "number": "100000000000",
+      "region": "us-central1",
+      "dataset": "model_lifecycle_dev",
+      "jobProject": "ml-lifecycle-shared",
+      "dataBucket": "ml-lifecycle-shared-model-lifecycle-demo",
+      "artifactBucket": "ml-lifecycle-shared-ml-challenger-dev",
+      "runner": "ml-challenger-runner@ml-lifecycle-shared.iam.gserviceaccount.com",
+      "root": "gs://ml-lifecycle-shared-ml-challenger-dev/{model}/vertex/",
+      "template": "local:sha256:81276a6b72fc276bf7a1752f3a3b323e396e3ccd9a1ded6da135228cfdb6bf3d",
+      "horizons": {
+        "hospitalization-30d": {
+          "receipt": {
+            "created_at": "2026-12-05T03:19:45.204000+00:00",
+            "generation": "1796440785198556",
+            "sha256": "1ae420884553a8c670d108ed2a8f0cddd699f6f5309ac0850e0be04500cf5224",
+            "uri": "gs://ml-lifecycle-shared-model-lifecycle-demo/hospitalization-30d/registrations/1ae420884553a8c670d108ed2a8f0cddd699f6f5309ac0850e0be04500cf5224.json"
+          },
+          "url": "/datasets/patient-observations.json",
+          "input": {
+            "created_at": "2026-12-05T03:19:50.933000+00:00",
+            "generation": "1796440790929213",
+            "sha256": "25d040258fd5d16657151eceaaf167391430c78c487320e0359a9385760e7306",
+            "uri": "gs://ml-lifecycle-shared-model-lifecycle-demo/hospitalization-30d/model_input_manifests/c0d0bd8c179d5d697e3f70ccf270e7ec63ac215ac5eb36f697c1d948203c958a.json"
+          },
+          "dataset": {
+            "created_at": "2026-12-05T03:19:37.337000+00:00",
+            "generation": "1796440777332768",
+            "sha256": "93b16d1679d1a5a185535f8157cbe7ad63a49553a19305252d1e4370d8b73ea6",
+            "uri": "gs://ml-lifecycle-shared-model-lifecycle-demo/hospitalization-30d/datasets/93b16d1679d1a5a185535f8157cbe7ad63a49553a19305252d1e4370d8b73ea6/manifest.json"
+          },
+          "assignment": {
+            "created_at": "2026-12-05T03:19:45.009000+00:00",
+            "generation": "1796440785003741",
+            "sha256": "8e78109c3dda7ca9b8318c42901bf6a7df1919f87ff53dcec3fe665a8720dd47",
+            "uri": "gs://ml-lifecycle-shared-model-lifecycle-demo/hospitalization-30d/assignments/c0d0bd8c179d5d697e3f70ccf270e7ec63ac215ac5eb36f697c1d948203c958a/manifest.json"
+          }
+        },
+        "hospitalization-60d": {
+          "receipt": {
+            "created_at": "2026-12-06T19:40:20.077000+00:00",
+            "generation": "1796586020070738",
+            "sha256": "2fb3bc44f0c05739d0ebae170d647108952d5e786b853688102cdbe73faaa0fa",
+            "uri": "gs://ml-lifecycle-shared-model-lifecycle-demo/hospitalization-60d/registrations/2fb3bc44f0c05739d0ebae170d647108952d5e786b853688102cdbe73faaa0fa.json"
+          },
+          "url": "/datasets/patient-observations-60d.json",
+          "input": {
+            "created_at": "2026-12-06T19:40:22.841000+00:00",
+            "generation": "1796586022836181",
+            "sha256": "1c902627bf5be3fba776f6d399b0ffa932e0829925b60ee11e1461c76fb94f72",
+            "uri": "gs://ml-lifecycle-shared-model-lifecycle-demo/hospitalization-60d/model_input_manifests/9342d94cce40c72af5cbce02ee298dc0f43a1e5046ace1f31e2497fea360bc13.json"
+          },
+          "dataset": {
+            "created_at": "2026-12-06T19:40:14.434000+00:00",
+            "generation": "1796586014428007",
+            "sha256": "b9fa85e39db3d53ef64bda01b3a03b5f24367697478e44f036aa86ff649389a9",
+            "uri": "gs://ml-lifecycle-shared-model-lifecycle-demo/hospitalization-60d/datasets/b9fa85e39db3d53ef64bda01b3a03b5f24367697478e44f036aa86ff649389a9/manifest.json"
+          },
+          "assignment": {
+            "created_at": "2026-12-06T19:40:19.864000+00:00",
+            "generation": "1796586019858975",
+            "sha256": "7d8b2f27e74772969525c923f133668ebdd4250e863046083b61dcc08ee5a7bd",
+            "uri": "gs://ml-lifecycle-shared-model-lifecycle-demo/hospitalization-60d/assignments/9342d94cce40c72af5cbce02ee298dc0f43a1e5046ace1f31e2497fea360bc13/manifest.json"
+          }
+        },
+        "hospitalization-90d": {
+          "receipt": {
+            "created_at": "2026-12-06T19:40:25.550000+00:00",
+            "generation": "1796586025544625",
+            "sha256": "acdc04e6d2bcbdc3c2bdc1f40e92ee952b1c717162e8561d9b93b7920625ef4a",
+            "uri": "gs://ml-lifecycle-shared-model-lifecycle-demo/hospitalization-90d/registrations/acdc04e6d2bcbdc3c2bdc1f40e92ee952b1c717162e8561d9b93b7920625ef4a.json"
+          },
+          "url": "/datasets/patient-observations-90d.json",
+          "input": {
+            "created_at": "2026-12-06T19:40:28.414000+00:00",
+            "generation": "1796586028410191",
+            "sha256": "15cedc4c51eb0d55895f4d3cdae5400bd67cc7404e51cd4afab97141c86b2d67",
+            "uri": "gs://ml-lifecycle-shared-model-lifecycle-demo/hospitalization-90d/model_input_manifests/505c46b594f11d6584f68dc00629ca5cc080bf35f3fb4b670507ada5a785038b.json"
+          },
+          "dataset": {
+            "created_at": "2026-12-06T19:40:20.268000+00:00",
+            "generation": "1796586020263268",
+            "sha256": "48710f1cb3efac621890b64a2f5c4fde1735adbf0dfe89f7f11d2998a55ed446",
+            "uri": "gs://ml-lifecycle-shared-model-lifecycle-demo/hospitalization-90d/datasets/48710f1cb3efac621890b64a2f5c4fde1735adbf0dfe89f7f11d2998a55ed446/manifest.json"
+          },
+          "assignment": {
+            "created_at": "2026-12-06T19:40:25.317000+00:00",
+            "generation": "1796586025311205",
+            "sha256": "022b71a118ed89e2b3f48f018cae4fbde2f4c07e7c9fa5d21b932a7965b27547",
+            "uri": "gs://ml-lifecycle-shared-model-lifecycle-demo/hospitalization-90d/assignments/505c46b594f11d6584f68dc00629ca5cc080bf35f3fb4b670507ada5a785038b/manifest.json"
+          }
+        }
+      },
+      "revision": "dev-shared-dee3ada5c6620531"
+    },
+    "dev-standalone": {
+      "stage": "dev",
+      "project": "ml-lifecycle-dev",
+      "number": "100000000001",
+      "region": "us-central1",
+      "dataset": "model_lifecycle",
+      "jobProject": "ml-lifecycle-dev",
+      "dataBucket": "ml-lifecycle-dev-data",
+      "artifactBucket": "ml-lifecycle-dev-artifacts",
+      "runner": "ml-challenger-runner@ml-lifecycle-dev.iam.gserviceaccount.com",
+      "root": "gs://ml-lifecycle-dev-pipeline-runs/pipelines/{model}/",
+      "template": "https://us-central1-kfp.pkg.dev/ml-lifecycle-dev/model-lifecycle/model-lifecycle-smoke/sha256:d21f00140205347f26f24aed1c6cd6278172494caa79de18957599f9f1837eed",
+      "horizons": {
+        "hospitalization-30d": {
+          "receipt": {
+            "created_at": "2026-12-07T00:01:28.036000+00:00",
+            "generation": "1796601688030709",
+            "sha256": "2876ed0b9fd0036f83de189e938065129580781b8d43f43ac22ce9ac6a0f2723",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-30d/registrations/2876ed0b9fd0036f83de189e938065129580781b8d43f43ac22ce9ac6a0f2723.json"
+          },
+          "url": "/datasets/dev/patient-observations.json",
+          "input": {
+            "created_at": "2026-12-07T00:01:27.768000+00:00",
+            "generation": "1796601687763638",
+            "sha256": "7a1a1438c3a750245ea905f622b2dfbab828f2e232694908e0d0a14938459cbe",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-30d/model_input_manifests/089574424e755edb27cd1b252a46a7f43389ebd3078da48adbf709cc65b1751a.json"
+          },
+          "dataset": {
+            "created_at": "2026-12-07T00:01:20.164000+00:00",
+            "generation": "1796601680160413",
+            "sha256": "1d90c0f11f6b24d1a224ecff6e0cdf698663c6c0249bbaf5eebfe0f6b8ac9bc0",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-30d/datasets/1d90c0f11f6b24d1a224ecff6e0cdf698663c6c0249bbaf5eebfe0f6b8ac9bc0/manifest.json"
+          },
+          "assignment": {
+            "created_at": "2026-12-07T00:01:26.016000+00:00",
+            "generation": "1796601686009885",
+            "sha256": "47d7aaa33ee0d0208df96482bf98a74f41617917635eccedf081962d636d7021",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-30d/assignments/089574424e755edb27cd1b252a46a7f43389ebd3078da48adbf709cc65b1751a/manifest.json"
+          }
+        },
+        "hospitalization-60d": {
+          "receipt": {
+            "created_at": "2026-12-07T00:00:58.155000+00:00",
+            "generation": "1796601658150238",
+            "sha256": "188463f2d269af6b065f63addb6ea79625853684d4576c1964a6f24d809ba9fa",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-60d/registrations/188463f2d269af6b065f63addb6ea79625853684d4576c1964a6f24d809ba9fa.json"
+          },
+          "url": "/datasets/dev/patient-observations-60d.json",
+          "input": {
+            "created_at": "2026-12-07T00:00:57.908000+00:00",
+            "generation": "1796601657903145",
+            "sha256": "c2534b5e6c31f93cbcfb5f61dc07d8524633b15fecd20a7aaf0c1e2738e3ee96",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-60d/model_input_manifests/d16df0b63bd299d2442573b6c643f87393c38cfc60fdd14d68dd775521682766.json"
+          },
+          "dataset": {
+            "created_at": "2026-12-07T00:00:50.020000+00:00",
+            "generation": "1796601650015241",
+            "sha256": "e4d9941718bb8b231d488616025a003d800762621c0dfbd4c745b7d0b46b2915",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-60d/datasets/e4d9941718bb8b231d488616025a003d800762621c0dfbd4c745b7d0b46b2915/manifest.json"
+          },
+          "assignment": {
+            "created_at": "2026-12-07T00:00:56.448000+00:00",
+            "generation": "1796601656443333",
+            "sha256": "18d0b23a8d7769e5f3935fc9bd11420e1abb4027e02a706e55eb65d376c80379",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-60d/assignments/d16df0b63bd299d2442573b6c643f87393c38cfc60fdd14d68dd775521682766/manifest.json"
+          }
+        },
+        "hospitalization-90d": {
+          "receipt": {
+            "created_at": "2026-12-07T00:01:10.541000+00:00",
+            "generation": "1796601670536835",
+            "sha256": "4a2813d3a87f3b7acb787618613b49b6a4901c1dc3243ba2c9c0b8011260d727",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-90d/registrations/4a2813d3a87f3b7acb787618613b49b6a4901c1dc3243ba2c9c0b8011260d727.json"
+          },
+          "url": "/datasets/dev/patient-observations-90d.json",
+          "input": {
+            "created_at": "2026-12-07T00:01:10.311000+00:00",
+            "generation": "1796601670307185",
+            "sha256": "3122583847d41f2946f08a15638c1126a7b4767d16e90f6c3f7fea8c169aea63",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-90d/model_input_manifests/dc9d5214b6d76e65fc3269c81a943b63b6728124548bb7b183710b575dbbc3d5.json"
+          },
+          "dataset": {
+            "created_at": "2026-12-07T00:01:02.708000+00:00",
+            "generation": "1796601662703342",
+            "sha256": "e273bf3071870d811d3e7c18e78da97fa8893799a9d9808cc53417087d8205a1",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-90d/datasets/e273bf3071870d811d3e7c18e78da97fa8893799a9d9808cc53417087d8205a1/manifest.json"
+          },
+          "assignment": {
+            "created_at": "2026-12-07T00:01:09.006000+00:00",
+            "generation": "1796601668995149",
+            "sha256": "1da7750b460efff1e1e69264c95b62a4facf5edfb75ade0de2eb59f305b96e3c",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-90d/assignments/dc9d5214b6d76e65fc3269c81a943b63b6728124548bb7b183710b575dbbc3d5/manifest.json"
+          }
+        }
+      },
+      "evaluator": "ml-model-evaluator@ml-lifecycle-dev.iam.gserviceaccount.com",
+      "revision": "dev-standalone-ceda43025b8c3e4b"
+    },
+    "qa-shared": {
+      "stage": "qa",
+      "project": "ml-lifecycle-shared",
+      "number": "100000000000",
+      "region": "us-central1",
+      "dataset": "model_lifecycle_qa",
+      "jobProject": "ml-lifecycle-shared",
+      "dataBucket": "ml-lifecycle-shared-ml-data-qa",
+      "artifactBucket": "ml-lifecycle-shared-ml-challenger-qa",
+      "runner": "ml-challenger-runner@ml-lifecycle-shared.iam.gserviceaccount.com",
+      "root": "gs://ml-lifecycle-shared-ml-challenger-qa/{model}/vertex/",
+      "template": "local:sha256:81276a6b72fc276bf7a1752f3a3b323e396e3ccd9a1ded6da135228cfdb6bf3d",
+      "horizons": {},
+      "revision": "qa-shared-e83334a14f19cd36"
+    },
+    "qa-standalone": {
+      "stage": "qa",
+      "project": "ml-lifecycle-qa",
+      "number": "100000000002",
+      "region": "us-central1",
+      "dataset": "model_lifecycle",
+      "jobProject": "ml-lifecycle-qa",
+      "dataBucket": "ml-lifecycle-qa-data",
+      "artifactBucket": "ml-lifecycle-qa-artifacts",
+      "runner": "ml-challenger-runner@ml-lifecycle-qa.iam.gserviceaccount.com",
+      "root": "gs://ml-lifecycle-qa-artifacts/pipelines/{model}/",
+      "template": "https://us-central1-kfp.pkg.dev/ml-lifecycle-qa/model-lifecycle/model-lifecycle-smoke/sha256:d21f00140205347f26f24aed1c6cd6278172494caa79de18957599f9f1837eed",
+      "horizons": {
+        "hospitalization-30d": {
+          "receipt": {
+            "created_at": "2026-12-07T00:01:29.812000+00:00",
+            "generation": "1796601689807149",
+            "sha256": "6430f057f19650d3682238e902157d84dd80d0473d5769910625d687dd93c972",
+            "uri": "gs://ml-lifecycle-qa-data/hospitalization-30d/registrations/6430f057f19650d3682238e902157d84dd80d0473d5769910625d687dd93c972.json"
+          },
+          "url": "/datasets/qa/patient-observations.json",
+          "input": {
+            "created_at": "2026-12-07T00:01:29.561000+00:00",
+            "generation": "1796601689557003",
+            "sha256": "62b4db0dc05b92cf2db86e66c96eb7c8353f0ffb215c3ab7dc46127eeb737cec",
+            "uri": "gs://ml-lifecycle-qa-data/hospitalization-30d/model_input_manifests/47e9479404ed487a7dc3e5ef94ae516d78362f7dd1d8495834cbc2636e1ccbf5.json"
+          },
+          "dataset": {
+            "created_at": "2026-12-07T00:01:22.576000+00:00",
+            "generation": "1796601682570447",
+            "sha256": "e1a550069e1c3c2631db15dfa8e660f57257afae9613a3e1a601d17a3d1df869",
+            "uri": "gs://ml-lifecycle-qa-data/hospitalization-30d/datasets/e1a550069e1c3c2631db15dfa8e660f57257afae9613a3e1a601d17a3d1df869/manifest.json"
+          },
+          "assignment": {
+            "created_at": "2026-12-07T00:01:27.998000+00:00",
+            "generation": "1796601687993338",
+            "sha256": "6c87c0ec48bc2063b85f322849ed8119a6dde100ba8a893e8a78be59f8ab68da",
+            "uri": "gs://ml-lifecycle-qa-data/hospitalization-30d/assignments/47e9479404ed487a7dc3e5ef94ae516d78362f7dd1d8495834cbc2636e1ccbf5/manifest.json"
+          }
+        },
+        "hospitalization-60d": {
+          "receipt": {
+            "created_at": "2026-12-07T00:01:02.757000+00:00",
+            "generation": "1796601662752343",
+            "sha256": "59350ba6ed3c11e7a4c19910f811ac730a473fe59c1800bad1c3d243c6d28d58",
+            "uri": "gs://ml-lifecycle-qa-data/hospitalization-60d/registrations/59350ba6ed3c11e7a4c19910f811ac730a473fe59c1800bad1c3d243c6d28d58.json"
+          },
+          "url": "/datasets/qa/patient-observations-60d.json",
+          "input": {
+            "created_at": "2026-12-07T00:01:02.537000+00:00",
+            "generation": "1796601662532214",
+            "sha256": "1d75400dc4bc858d48d0210e13665b5c0c87492bd75bea75ddafab4309ccfcbf",
+            "uri": "gs://ml-lifecycle-qa-data/hospitalization-60d/model_input_manifests/c894afdc0eb629b03a4eb0817fbc55e98eb9186acd481985517ba6d70fe64422.json"
+          },
+          "dataset": {
+            "created_at": "2026-12-07T00:00:55.366000+00:00",
+            "generation": "1796601655360925",
+            "sha256": "7f1526295a3c8030d556996e61a15273f36fb98a120a4382521a15199e6111bd",
+            "uri": "gs://ml-lifecycle-qa-data/hospitalization-60d/datasets/7f1526295a3c8030d556996e61a15273f36fb98a120a4382521a15199e6111bd/manifest.json"
+          },
+          "assignment": {
+            "created_at": "2026-12-07T00:01:01.316000+00:00",
+            "generation": "1796601661311199",
+            "sha256": "c228580f69a94a4123a5ce995879c88e7f90378945b4747db9807bbd769f452b",
+            "uri": "gs://ml-lifecycle-qa-data/hospitalization-60d/assignments/c894afdc0eb629b03a4eb0817fbc55e98eb9186acd481985517ba6d70fe64422/manifest.json"
+          }
+        },
+        "hospitalization-90d": {
+          "receipt": {
+            "created_at": "2026-12-07T00:01:14.155000+00:00",
+            "generation": "1796601674147783",
+            "sha256": "9e3851e16b8a527df4bbe496bd3b86d03e73c6c41ab2e0a7352bc655b34853d7",
+            "uri": "gs://ml-lifecycle-qa-data/hospitalization-90d/registrations/9e3851e16b8a527df4bbe496bd3b86d03e73c6c41ab2e0a7352bc655b34853d7.json"
+          },
+          "url": "/datasets/qa/patient-observations-90d.json",
+          "input": {
+            "created_at": "2026-12-07T00:01:13.918000+00:00",
+            "generation": "1796601673914080",
+            "sha256": "08a36f6f52c822e65796bd743cd24864983d3d7dbb63b5eb323ba5be8d1fd6b9",
+            "uri": "gs://ml-lifecycle-qa-data/hospitalization-90d/model_input_manifests/d7bccc9ee160b23d14cd00a444db286692e0af04e96009290506c747da1018d4.json"
+          },
+          "dataset": {
+            "created_at": "2026-12-07T00:01:07.121000+00:00",
+            "generation": "1796601667116866",
+            "sha256": "836b9eb89d52646be7fd2b8f708e756e39eb9d1209672871e6239716c1a15824",
+            "uri": "gs://ml-lifecycle-qa-data/hospitalization-90d/datasets/836b9eb89d52646be7fd2b8f708e756e39eb9d1209672871e6239716c1a15824/manifest.json"
+          },
+          "assignment": {
+            "created_at": "2026-12-07T00:01:12.736000+00:00",
+            "generation": "1796601672729954",
+            "sha256": "94bb967a1bf1c598b6dadcd3187f33cb341ef41b067c5878d682cebdf52e8eab",
+            "uri": "gs://ml-lifecycle-qa-data/hospitalization-90d/assignments/d7bccc9ee160b23d14cd00a444db286692e0af04e96009290506c747da1018d4/manifest.json"
+          }
+        }
+      },
+      "evaluator": "ml-model-evaluator@ml-lifecycle-qa.iam.gserviceaccount.com",
+      "revision": "qa-standalone-fda0dc47703cecb9"
+    },
+    "prod-shared": {
+      "stage": "prod",
+      "project": "ml-lifecycle-shared",
+      "number": "100000000000",
+      "region": "us-central1",
+      "dataset": "model_lifecycle_prod",
+      "jobProject": "ml-lifecycle-shared",
+      "dataBucket": "ml-lifecycle-shared-ml-data-prod",
+      "artifactBucket": "ml-lifecycle-shared-ml-challenger-prod",
+      "runner": "ml-challenger-runner@ml-lifecycle-shared.iam.gserviceaccount.com",
+      "root": "gs://ml-lifecycle-shared-ml-challenger-prod/{model}/vertex/",
+      "template": "local:sha256:81276a6b72fc276bf7a1752f3a3b323e396e3ccd9a1ded6da135228cfdb6bf3d",
+      "horizons": {},
+      "revision": "prod-shared-7c6869ff572a8f2e"
+    },
+    "prod-standalone": {
+      "stage": "prod",
+      "project": "ml-lifecycle-prod",
+      "number": "100000000003",
+      "region": "us-central1",
+      "dataset": "model_lifecycle",
+      "jobProject": "ml-lifecycle-prod",
+      "dataBucket": "ml-lifecycle-prod-data",
+      "artifactBucket": "ml-lifecycle-prod-artifacts",
+      "runner": "ml-challenger-runner@ml-lifecycle-prod.iam.gserviceaccount.com",
+      "root": "gs://ml-lifecycle-prod-artifacts/pipelines/{model}/",
+      "template": "https://us-central1-kfp.pkg.dev/ml-lifecycle-prod/model-lifecycle/model-lifecycle-smoke/sha256:d21f00140205347f26f24aed1c6cd6278172494caa79de18957599f9f1837eed",
+      "horizons": {
+        "hospitalization-30d": {
+          "receipt": {
+            "created_at": "2026-12-07T00:01:29.816000+00:00",
+            "generation": "1796601689810052",
+            "sha256": "84cc10c75de01f0272150ce5e2ba30f5def485244fbeed8dcba6d557dc17ef1f",
+            "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/registrations/84cc10c75de01f0272150ce5e2ba30f5def485244fbeed8dcba6d557dc17ef1f.json"
+          },
+          "url": "/datasets/prod/patient-observations.json",
+          "input": {
+            "created_at": "2026-12-07T00:01:29.568000+00:00",
+            "generation": "1796601689564220",
+            "sha256": "346ed83faa764235c0d17907cd8611b10b0e2eb82a2c28d47ed613656905e020",
+            "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_input_manifests/05d8a1a9edcbb3aff3b487d9710a17136c752c73e9d5d3f0a1e1be1143edda29.json"
+          },
+          "dataset": {
+            "created_at": "2026-12-07T00:01:22.769000+00:00",
+            "generation": "1796601682763833",
+            "sha256": "2850e167742803775c0eef0d31724063237ea2b01027c5e8d2d2517b77524946",
+            "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/datasets/2850e167742803775c0eef0d31724063237ea2b01027c5e8d2d2517b77524946/manifest.json"
+          },
+          "assignment": {
+            "created_at": "2026-12-07T00:01:28.062000+00:00",
+            "generation": "1796601688058184",
+            "sha256": "98c2f33bf23a0ee860c8362b8f8f837048f2d1f549b3bd3c3044ce12b1358f60",
+            "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/assignments/05d8a1a9edcbb3aff3b487d9710a17136c752c73e9d5d3f0a1e1be1143edda29/manifest.json"
+          }
+        },
+        "hospitalization-60d": {
+          "receipt": {
+            "created_at": "2026-12-07T00:01:02.029000+00:00",
+            "generation": "1796601662024349",
+            "sha256": "501caa5a931a4f26ceb4543f5021b5c88227360213d6d9919af84cb7ca03565e",
+            "uri": "gs://ml-lifecycle-prod-data/hospitalization-60d/registrations/501caa5a931a4f26ceb4543f5021b5c88227360213d6d9919af84cb7ca03565e.json"
+          },
+          "url": "/datasets/prod/patient-observations-60d.json",
+          "input": {
+            "created_at": "2026-12-07T00:01:01.767000+00:00",
+            "generation": "1796601661760353",
+            "sha256": "0e5a618f989e7fba40af1554026b09a9b9ae63009b39e1a3f70317005d3578d8",
+            "uri": "gs://ml-lifecycle-prod-data/hospitalization-60d/model_input_manifests/773cd1b0fadc9d355c7cb0cbdc630000c77e73452df74e5cf5d7f5d04dfabdc1.json"
+          },
+          "dataset": {
+            "created_at": "2026-12-07T00:00:54.834000+00:00",
+            "generation": "1796601654829569",
+            "sha256": "48071e93889bb34cf4752fa9ebc077955a1964b66b73e2ebcc21accf87ae5eda",
+            "uri": "gs://ml-lifecycle-prod-data/hospitalization-60d/datasets/48071e93889bb34cf4752fa9ebc077955a1964b66b73e2ebcc21accf87ae5eda/manifest.json"
+          },
+          "assignment": {
+            "created_at": "2026-12-07T00:01:00.555000+00:00",
+            "generation": "1796601660548777",
+            "sha256": "645a1ce3673f379bce02e1cd44be31e96e5d2de900b17db1d3c2d31ff19ac7de",
+            "uri": "gs://ml-lifecycle-prod-data/hospitalization-60d/assignments/773cd1b0fadc9d355c7cb0cbdc630000c77e73452df74e5cf5d7f5d04dfabdc1/manifest.json"
+          }
+        },
+        "hospitalization-90d": {
+          "receipt": {
+            "created_at": "2026-12-07T00:01:13.739000+00:00",
+            "generation": "1796601673735263",
+            "sha256": "9c30ea1aa1cd014fff27d32453ef559733c5d6542c359e58aae1500be4b55c73",
+            "uri": "gs://ml-lifecycle-prod-data/hospitalization-90d/registrations/9c30ea1aa1cd014fff27d32453ef559733c5d6542c359e58aae1500be4b55c73.json"
+          },
+          "url": "/datasets/prod/patient-observations-90d.json",
+          "input": {
+            "created_at": "2026-12-07T00:01:13.490000+00:00",
+            "generation": "1796601673484877",
+            "sha256": "9604a802b9b35b22605393b350ffb8c5bbe87de16b76662e235de8eb10176c0d",
+            "uri": "gs://ml-lifecycle-prod-data/hospitalization-90d/model_input_manifests/1daa3a295b23d2c06a973bb9a2e340d82c8f53ee524886b39d492c14ffdee796.json"
+          },
+          "dataset": {
+            "created_at": "2026-12-07T00:01:06.530000+00:00",
+            "generation": "1796601666524762",
+            "sha256": "95fda40227475c623932c59023f7e468d04b2619d9d0fdba4f0c12bfec784c9a",
+            "uri": "gs://ml-lifecycle-prod-data/hospitalization-90d/datasets/95fda40227475c623932c59023f7e468d04b2619d9d0fdba4f0c12bfec784c9a/manifest.json"
+          },
+          "assignment": {
+            "created_at": "2026-12-07T00:01:12.205000+00:00",
+            "generation": "1796601672200594",
+            "sha256": "72eeac6c8f5f5316bd06ab7c3240a0500cb8cfc2d80bfd048dcc34fd0e3668c4",
+            "uri": "gs://ml-lifecycle-prod-data/hospitalization-90d/assignments/1daa3a295b23d2c06a973bb9a2e340d82c8f53ee524886b39d492c14ffdee796/manifest.json"
+          }
+        }
+      },
+      "evaluator": "ml-model-evaluator@ml-lifecycle-prod.iam.gserviceaccount.com",
+      "revision": "prod-standalone-c96a9af17ad28832"
+    }
+  },
+  "archive": {
+    "dev-standalone-76e3d8a7af627ac6": {
+      "stage": "dev",
+      "project": "ml-lifecycle-dev",
+      "number": "100000000001",
+      "region": "us-central1",
+      "dataset": "model_lifecycle",
+      "jobProject": "ml-lifecycle-dev",
+      "dataBucket": "ml-lifecycle-dev-data",
+      "artifactBucket": "ml-lifecycle-dev-artifacts",
+      "runner": "ml-challenger-runner@ml-lifecycle-dev.iam.gserviceaccount.com",
+      "root": "gs://ml-lifecycle-dev-artifacts/pipelines/{model}/",
+      "template": "https://us-central1-kfp.pkg.dev/ml-lifecycle-dev/model-lifecycle/model-lifecycle-smoke/sha256:d21f00140205347f26f24aed1c6cd6278172494caa79de18957599f9f1837eed",
+      "horizons": {
+        "hospitalization-30d": {
+          "receipt": {
+            "created_at": "2026-12-07T00:01:28.036000+00:00",
+            "generation": "1796601688030709",
+            "sha256": "2876ed0b9fd0036f83de189e938065129580781b8d43f43ac22ce9ac6a0f2723",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-30d/registrations/2876ed0b9fd0036f83de189e938065129580781b8d43f43ac22ce9ac6a0f2723.json"
+          },
+          "url": "/datasets/dev/patient-observations.json",
+          "input": {
+            "created_at": "2026-12-07T00:01:27.768000+00:00",
+            "generation": "1796601687763638",
+            "sha256": "7a1a1438c3a750245ea905f622b2dfbab828f2e232694908e0d0a14938459cbe",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-30d/model_input_manifests/089574424e755edb27cd1b252a46a7f43389ebd3078da48adbf709cc65b1751a.json"
+          },
+          "dataset": {
+            "created_at": "2026-12-07T00:01:20.164000+00:00",
+            "generation": "1796601680160413",
+            "sha256": "1d90c0f11f6b24d1a224ecff6e0cdf698663c6c0249bbaf5eebfe0f6b8ac9bc0",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-30d/datasets/1d90c0f11f6b24d1a224ecff6e0cdf698663c6c0249bbaf5eebfe0f6b8ac9bc0/manifest.json"
+          },
+          "assignment": {
+            "created_at": "2026-12-07T00:01:26.016000+00:00",
+            "generation": "1796601686009885",
+            "sha256": "47d7aaa33ee0d0208df96482bf98a74f41617917635eccedf081962d636d7021",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-30d/assignments/089574424e755edb27cd1b252a46a7f43389ebd3078da48adbf709cc65b1751a/manifest.json"
+          }
+        },
+        "hospitalization-60d": {
+          "receipt": {
+            "created_at": "2026-12-07T00:00:58.155000+00:00",
+            "generation": "1796601658150238",
+            "sha256": "188463f2d269af6b065f63addb6ea79625853684d4576c1964a6f24d809ba9fa",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-60d/registrations/188463f2d269af6b065f63addb6ea79625853684d4576c1964a6f24d809ba9fa.json"
+          },
+          "url": "/datasets/dev/patient-observations-60d.json",
+          "input": {
+            "created_at": "2026-12-07T00:00:57.908000+00:00",
+            "generation": "1796601657903145",
+            "sha256": "c2534b5e6c31f93cbcfb5f61dc07d8524633b15fecd20a7aaf0c1e2738e3ee96",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-60d/model_input_manifests/d16df0b63bd299d2442573b6c643f87393c38cfc60fdd14d68dd775521682766.json"
+          },
+          "dataset": {
+            "created_at": "2026-12-07T00:00:50.020000+00:00",
+            "generation": "1796601650015241",
+            "sha256": "e4d9941718bb8b231d488616025a003d800762621c0dfbd4c745b7d0b46b2915",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-60d/datasets/e4d9941718bb8b231d488616025a003d800762621c0dfbd4c745b7d0b46b2915/manifest.json"
+          },
+          "assignment": {
+            "created_at": "2026-12-07T00:00:56.448000+00:00",
+            "generation": "1796601656443333",
+            "sha256": "18d0b23a8d7769e5f3935fc9bd11420e1abb4027e02a706e55eb65d376c80379",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-60d/assignments/d16df0b63bd299d2442573b6c643f87393c38cfc60fdd14d68dd775521682766/manifest.json"
+          }
+        },
+        "hospitalization-90d": {
+          "receipt": {
+            "created_at": "2026-12-07T00:01:10.541000+00:00",
+            "generation": "1796601670536835",
+            "sha256": "4a2813d3a87f3b7acb787618613b49b6a4901c1dc3243ba2c9c0b8011260d727",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-90d/registrations/4a2813d3a87f3b7acb787618613b49b6a4901c1dc3243ba2c9c0b8011260d727.json"
+          },
+          "url": "/datasets/dev/patient-observations-90d.json",
+          "input": {
+            "created_at": "2026-12-07T00:01:10.311000+00:00",
+            "generation": "1796601670307185",
+            "sha256": "3122583847d41f2946f08a15638c1126a7b4767d16e90f6c3f7fea8c169aea63",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-90d/model_input_manifests/dc9d5214b6d76e65fc3269c81a943b63b6728124548bb7b183710b575dbbc3d5.json"
+          },
+          "dataset": {
+            "created_at": "2026-12-07T00:01:02.708000+00:00",
+            "generation": "1796601662703342",
+            "sha256": "e273bf3071870d811d3e7c18e78da97fa8893799a9d9808cc53417087d8205a1",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-90d/datasets/e273bf3071870d811d3e7c18e78da97fa8893799a9d9808cc53417087d8205a1/manifest.json"
+          },
+          "assignment": {
+            "created_at": "2026-12-07T00:01:09.006000+00:00",
+            "generation": "1796601668995149",
+            "sha256": "1da7750b460efff1e1e69264c95b62a4facf5edfb75ade0de2eb59f305b96e3c",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-90d/assignments/dc9d5214b6d76e65fc3269c81a943b63b6728124548bb7b183710b575dbbc3d5/manifest.json"
+          }
+        }
+      },
+      "revision": "dev-standalone-76e3d8a7af627ac6"
+    },
+    "qa-standalone-73a8bb9a69630a53": {
+      "stage": "qa",
+      "project": "ml-lifecycle-qa",
+      "number": "100000000002",
+      "region": "us-central1",
+      "dataset": "model_lifecycle",
+      "jobProject": "ml-lifecycle-qa",
+      "dataBucket": "ml-lifecycle-qa-data",
+      "artifactBucket": "ml-lifecycle-qa-artifacts",
+      "runner": "ml-challenger-runner@ml-lifecycle-qa.iam.gserviceaccount.com",
+      "root": "gs://ml-lifecycle-qa-artifacts/pipelines/{model}/",
+      "template": "https://us-central1-kfp.pkg.dev/ml-lifecycle-qa/model-lifecycle/model-lifecycle-smoke/sha256:d21f00140205347f26f24aed1c6cd6278172494caa79de18957599f9f1837eed",
+      "horizons": {
+        "hospitalization-30d": {
+          "receipt": {
+            "created_at": "2026-12-07T00:01:29.812000+00:00",
+            "generation": "1796601689807149",
+            "sha256": "6430f057f19650d3682238e902157d84dd80d0473d5769910625d687dd93c972",
+            "uri": "gs://ml-lifecycle-qa-data/hospitalization-30d/registrations/6430f057f19650d3682238e902157d84dd80d0473d5769910625d687dd93c972.json"
+          },
+          "url": "/datasets/qa/patient-observations.json",
+          "input": {
+            "created_at": "2026-12-07T00:01:29.561000+00:00",
+            "generation": "1796601689557003",
+            "sha256": "62b4db0dc05b92cf2db86e66c96eb7c8353f0ffb215c3ab7dc46127eeb737cec",
+            "uri": "gs://ml-lifecycle-qa-data/hospitalization-30d/model_input_manifests/47e9479404ed487a7dc3e5ef94ae516d78362f7dd1d8495834cbc2636e1ccbf5.json"
+          },
+          "dataset": {
+            "created_at": "2026-12-07T00:01:22.576000+00:00",
+            "generation": "1796601682570447",
+            "sha256": "e1a550069e1c3c2631db15dfa8e660f57257afae9613a3e1a601d17a3d1df869",
+            "uri": "gs://ml-lifecycle-qa-data/hospitalization-30d/datasets/e1a550069e1c3c2631db15dfa8e660f57257afae9613a3e1a601d17a3d1df869/manifest.json"
+          },
+          "assignment": {
+            "created_at": "2026-12-07T00:01:27.998000+00:00",
+            "generation": "1796601687993338",
+            "sha256": "6c87c0ec48bc2063b85f322849ed8119a6dde100ba8a893e8a78be59f8ab68da",
+            "uri": "gs://ml-lifecycle-qa-data/hospitalization-30d/assignments/47e9479404ed487a7dc3e5ef94ae516d78362f7dd1d8495834cbc2636e1ccbf5/manifest.json"
+          }
+        },
+        "hospitalization-60d": {
+          "receipt": {
+            "created_at": "2026-12-07T00:01:02.757000+00:00",
+            "generation": "1796601662752343",
+            "sha256": "59350ba6ed3c11e7a4c19910f811ac730a473fe59c1800bad1c3d243c6d28d58",
+            "uri": "gs://ml-lifecycle-qa-data/hospitalization-60d/registrations/59350ba6ed3c11e7a4c19910f811ac730a473fe59c1800bad1c3d243c6d28d58.json"
+          },
+          "url": "/datasets/qa/patient-observations-60d.json",
+          "input": {
+            "created_at": "2026-12-07T00:01:02.537000+00:00",
+            "generation": "1796601662532214",
+            "sha256": "1d75400dc4bc858d48d0210e13665b5c0c87492bd75bea75ddafab4309ccfcbf",
+            "uri": "gs://ml-lifecycle-qa-data/hospitalization-60d/model_input_manifests/c894afdc0eb629b03a4eb0817fbc55e98eb9186acd481985517ba6d70fe64422.json"
+          },
+          "dataset": {
+            "created_at": "2026-12-07T00:00:55.366000+00:00",
+            "generation": "1796601655360925",
+            "sha256": "7f1526295a3c8030d556996e61a15273f36fb98a120a4382521a15199e6111bd",
+            "uri": "gs://ml-lifecycle-qa-data/hospitalization-60d/datasets/7f1526295a3c8030d556996e61a15273f36fb98a120a4382521a15199e6111bd/manifest.json"
+          },
+          "assignment": {
+            "created_at": "2026-12-07T00:01:01.316000+00:00",
+            "generation": "1796601661311199",
+            "sha256": "c228580f69a94a4123a5ce995879c88e7f90378945b4747db9807bbd769f452b",
+            "uri": "gs://ml-lifecycle-qa-data/hospitalization-60d/assignments/c894afdc0eb629b03a4eb0817fbc55e98eb9186acd481985517ba6d70fe64422/manifest.json"
+          }
+        },
+        "hospitalization-90d": {
+          "receipt": {
+            "created_at": "2026-12-07T00:01:14.155000+00:00",
+            "generation": "1796601674147783",
+            "sha256": "9e3851e16b8a527df4bbe496bd3b86d03e73c6c41ab2e0a7352bc655b34853d7",
+            "uri": "gs://ml-lifecycle-qa-data/hospitalization-90d/registrations/9e3851e16b8a527df4bbe496bd3b86d03e73c6c41ab2e0a7352bc655b34853d7.json"
+          },
+          "url": "/datasets/qa/patient-observations-90d.json",
+          "input": {
+            "created_at": "2026-12-07T00:01:13.918000+00:00",
+            "generation": "1796601673914080",
+            "sha256": "08a36f6f52c822e65796bd743cd24864983d3d7dbb63b5eb323ba5be8d1fd6b9",
+            "uri": "gs://ml-lifecycle-qa-data/hospitalization-90d/model_input_manifests/d7bccc9ee160b23d14cd00a444db286692e0af04e96009290506c747da1018d4.json"
+          },
+          "dataset": {
+            "created_at": "2026-12-07T00:01:07.121000+00:00",
+            "generation": "1796601667116866",
+            "sha256": "836b9eb89d52646be7fd2b8f708e756e39eb9d1209672871e6239716c1a15824",
+            "uri": "gs://ml-lifecycle-qa-data/hospitalization-90d/datasets/836b9eb89d52646be7fd2b8f708e756e39eb9d1209672871e6239716c1a15824/manifest.json"
+          },
+          "assignment": {
+            "created_at": "2026-12-07T00:01:12.736000+00:00",
+            "generation": "1796601672729954",
+            "sha256": "94bb967a1bf1c598b6dadcd3187f33cb341ef41b067c5878d682cebdf52e8eab",
+            "uri": "gs://ml-lifecycle-qa-data/hospitalization-90d/assignments/d7bccc9ee160b23d14cd00a444db286692e0af04e96009290506c747da1018d4/manifest.json"
+          }
+        }
+      },
+      "revision": "qa-standalone-73a8bb9a69630a53"
+    },
+    "prod-standalone-67f9ddbc0b3de74e": {
+      "stage": "prod",
+      "project": "ml-lifecycle-prod",
+      "number": "100000000003",
+      "region": "us-central1",
+      "dataset": "model_lifecycle",
+      "jobProject": "ml-lifecycle-prod",
+      "dataBucket": "ml-lifecycle-prod-data",
+      "artifactBucket": "ml-lifecycle-prod-artifacts",
+      "runner": "ml-challenger-runner@ml-lifecycle-prod.iam.gserviceaccount.com",
+      "root": "gs://ml-lifecycle-prod-artifacts/pipelines/{model}/",
+      "template": "https://us-central1-kfp.pkg.dev/ml-lifecycle-prod/model-lifecycle/model-lifecycle-smoke/sha256:d21f00140205347f26f24aed1c6cd6278172494caa79de18957599f9f1837eed",
+      "horizons": {
+        "hospitalization-30d": {
+          "receipt": {
+            "created_at": "2026-12-07T00:01:29.816000+00:00",
+            "generation": "1796601689810052",
+            "sha256": "84cc10c75de01f0272150ce5e2ba30f5def485244fbeed8dcba6d557dc17ef1f",
+            "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/registrations/84cc10c75de01f0272150ce5e2ba30f5def485244fbeed8dcba6d557dc17ef1f.json"
+          },
+          "url": "/datasets/prod/patient-observations.json",
+          "input": {
+            "created_at": "2026-12-07T00:01:29.568000+00:00",
+            "generation": "1796601689564220",
+            "sha256": "346ed83faa764235c0d17907cd8611b10b0e2eb82a2c28d47ed613656905e020",
+            "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_input_manifests/05d8a1a9edcbb3aff3b487d9710a17136c752c73e9d5d3f0a1e1be1143edda29.json"
+          },
+          "dataset": {
+            "created_at": "2026-12-07T00:01:22.769000+00:00",
+            "generation": "1796601682763833",
+            "sha256": "2850e167742803775c0eef0d31724063237ea2b01027c5e8d2d2517b77524946",
+            "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/datasets/2850e167742803775c0eef0d31724063237ea2b01027c5e8d2d2517b77524946/manifest.json"
+          },
+          "assignment": {
+            "created_at": "2026-12-07T00:01:28.062000+00:00",
+            "generation": "1796601688058184",
+            "sha256": "98c2f33bf23a0ee860c8362b8f8f837048f2d1f549b3bd3c3044ce12b1358f60",
+            "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/assignments/05d8a1a9edcbb3aff3b487d9710a17136c752c73e9d5d3f0a1e1be1143edda29/manifest.json"
+          }
+        },
+        "hospitalization-60d": {
+          "receipt": {
+            "created_at": "2026-12-07T00:01:02.029000+00:00",
+            "generation": "1796601662024349",
+            "sha256": "501caa5a931a4f26ceb4543f5021b5c88227360213d6d9919af84cb7ca03565e",
+            "uri": "gs://ml-lifecycle-prod-data/hospitalization-60d/registrations/501caa5a931a4f26ceb4543f5021b5c88227360213d6d9919af84cb7ca03565e.json"
+          },
+          "url": "/datasets/prod/patient-observations-60d.json",
+          "input": {
+            "created_at": "2026-12-07T00:01:01.767000+00:00",
+            "generation": "1796601661760353",
+            "sha256": "0e5a618f989e7fba40af1554026b09a9b9ae63009b39e1a3f70317005d3578d8",
+            "uri": "gs://ml-lifecycle-prod-data/hospitalization-60d/model_input_manifests/773cd1b0fadc9d355c7cb0cbdc630000c77e73452df74e5cf5d7f5d04dfabdc1.json"
+          },
+          "dataset": {
+            "created_at": "2026-12-07T00:00:54.834000+00:00",
+            "generation": "1796601654829569",
+            "sha256": "48071e93889bb34cf4752fa9ebc077955a1964b66b73e2ebcc21accf87ae5eda",
+            "uri": "gs://ml-lifecycle-prod-data/hospitalization-60d/datasets/48071e93889bb34cf4752fa9ebc077955a1964b66b73e2ebcc21accf87ae5eda/manifest.json"
+          },
+          "assignment": {
+            "created_at": "2026-12-07T00:01:00.555000+00:00",
+            "generation": "1796601660548777",
+            "sha256": "645a1ce3673f379bce02e1cd44be31e96e5d2de900b17db1d3c2d31ff19ac7de",
+            "uri": "gs://ml-lifecycle-prod-data/hospitalization-60d/assignments/773cd1b0fadc9d355c7cb0cbdc630000c77e73452df74e5cf5d7f5d04dfabdc1/manifest.json"
+          }
+        },
+        "hospitalization-90d": {
+          "receipt": {
+            "created_at": "2026-12-07T00:01:13.739000+00:00",
+            "generation": "1796601673735263",
+            "sha256": "9c30ea1aa1cd014fff27d32453ef559733c5d6542c359e58aae1500be4b55c73",
+            "uri": "gs://ml-lifecycle-prod-data/hospitalization-90d/registrations/9c30ea1aa1cd014fff27d32453ef559733c5d6542c359e58aae1500be4b55c73.json"
+          },
+          "url": "/datasets/prod/patient-observations-90d.json",
+          "input": {
+            "created_at": "2026-12-07T00:01:13.490000+00:00",
+            "generation": "1796601673484877",
+            "sha256": "9604a802b9b35b22605393b350ffb8c5bbe87de16b76662e235de8eb10176c0d",
+            "uri": "gs://ml-lifecycle-prod-data/hospitalization-90d/model_input_manifests/1daa3a295b23d2c06a973bb9a2e340d82c8f53ee524886b39d492c14ffdee796.json"
+          },
+          "dataset": {
+            "created_at": "2026-12-07T00:01:06.530000+00:00",
+            "generation": "1796601666524762",
+            "sha256": "95fda40227475c623932c59023f7e468d04b2619d9d0fdba4f0c12bfec784c9a",
+            "uri": "gs://ml-lifecycle-prod-data/hospitalization-90d/datasets/95fda40227475c623932c59023f7e468d04b2619d9d0fdba4f0c12bfec784c9a/manifest.json"
+          },
+          "assignment": {
+            "created_at": "2026-12-07T00:01:12.205000+00:00",
+            "generation": "1796601672200594",
+            "sha256": "72eeac6c8f5f5316bd06ab7c3240a0500cb8cfc2d80bfd048dcc34fd0e3668c4",
+            "uri": "gs://ml-lifecycle-prod-data/hospitalization-90d/assignments/1daa3a295b23d2c06a973bb9a2e340d82c8f53ee524886b39d492c14ffdee796/manifest.json"
+          }
+        }
+      },
+      "revision": "prod-standalone-67f9ddbc0b3de74e"
+    },
+    "dev-standalone-a2cc0198bfbab459": {
+      "stage": "dev",
+      "project": "ml-lifecycle-dev",
+      "number": "100000000001",
+      "region": "us-central1",
+      "dataset": "model_lifecycle",
+      "jobProject": "ml-lifecycle-dev",
+      "dataBucket": "ml-lifecycle-dev-data",
+      "artifactBucket": "ml-lifecycle-dev-artifacts",
+      "runner": "ml-challenger-runner@ml-lifecycle-dev.iam.gserviceaccount.com",
+      "root": "gs://ml-lifecycle-dev-artifacts/pipelines/{model}/",
+      "template": "https://us-central1-kfp.pkg.dev/ml-lifecycle-dev/model-lifecycle/model-lifecycle-smoke/sha256:d21f00140205347f26f24aed1c6cd6278172494caa79de18957599f9f1837eed",
+      "horizons": {
+        "hospitalization-30d": {
+          "receipt": {
+            "created_at": "2026-12-07T00:01:28.036000+00:00",
+            "generation": "1796601688030709",
+            "sha256": "2876ed0b9fd0036f83de189e938065129580781b8d43f43ac22ce9ac6a0f2723",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-30d/registrations/2876ed0b9fd0036f83de189e938065129580781b8d43f43ac22ce9ac6a0f2723.json"
+          },
+          "url": "/datasets/dev/patient-observations.json",
+          "input": {
+            "created_at": "2026-12-07T00:01:27.768000+00:00",
+            "generation": "1796601687763638",
+            "sha256": "7a1a1438c3a750245ea905f622b2dfbab828f2e232694908e0d0a14938459cbe",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-30d/model_input_manifests/089574424e755edb27cd1b252a46a7f43389ebd3078da48adbf709cc65b1751a.json"
+          },
+          "dataset": {
+            "created_at": "2026-12-07T00:01:20.164000+00:00",
+            "generation": "1796601680160413",
+            "sha256": "1d90c0f11f6b24d1a224ecff6e0cdf698663c6c0249bbaf5eebfe0f6b8ac9bc0",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-30d/datasets/1d90c0f11f6b24d1a224ecff6e0cdf698663c6c0249bbaf5eebfe0f6b8ac9bc0/manifest.json"
+          },
+          "assignment": {
+            "created_at": "2026-12-07T00:01:26.016000+00:00",
+            "generation": "1796601686009885",
+            "sha256": "47d7aaa33ee0d0208df96482bf98a74f41617917635eccedf081962d636d7021",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-30d/assignments/089574424e755edb27cd1b252a46a7f43389ebd3078da48adbf709cc65b1751a/manifest.json"
+          }
+        },
+        "hospitalization-60d": {
+          "receipt": {
+            "created_at": "2026-12-07T00:00:58.155000+00:00",
+            "generation": "1796601658150238",
+            "sha256": "188463f2d269af6b065f63addb6ea79625853684d4576c1964a6f24d809ba9fa",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-60d/registrations/188463f2d269af6b065f63addb6ea79625853684d4576c1964a6f24d809ba9fa.json"
+          },
+          "url": "/datasets/dev/patient-observations-60d.json",
+          "input": {
+            "created_at": "2026-12-07T00:00:57.908000+00:00",
+            "generation": "1796601657903145",
+            "sha256": "c2534b5e6c31f93cbcfb5f61dc07d8524633b15fecd20a7aaf0c1e2738e3ee96",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-60d/model_input_manifests/d16df0b63bd299d2442573b6c643f87393c38cfc60fdd14d68dd775521682766.json"
+          },
+          "dataset": {
+            "created_at": "2026-12-07T00:00:50.020000+00:00",
+            "generation": "1796601650015241",
+            "sha256": "e4d9941718bb8b231d488616025a003d800762621c0dfbd4c745b7d0b46b2915",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-60d/datasets/e4d9941718bb8b231d488616025a003d800762621c0dfbd4c745b7d0b46b2915/manifest.json"
+          },
+          "assignment": {
+            "created_at": "2026-12-07T00:00:56.448000+00:00",
+            "generation": "1796601656443333",
+            "sha256": "18d0b23a8d7769e5f3935fc9bd11420e1abb4027e02a706e55eb65d376c80379",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-60d/assignments/d16df0b63bd299d2442573b6c643f87393c38cfc60fdd14d68dd775521682766/manifest.json"
+          }
+        },
+        "hospitalization-90d": {
+          "receipt": {
+            "created_at": "2026-12-07T00:01:10.541000+00:00",
+            "generation": "1796601670536835",
+            "sha256": "4a2813d3a87f3b7acb787618613b49b6a4901c1dc3243ba2c9c0b8011260d727",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-90d/registrations/4a2813d3a87f3b7acb787618613b49b6a4901c1dc3243ba2c9c0b8011260d727.json"
+          },
+          "url": "/datasets/dev/patient-observations-90d.json",
+          "input": {
+            "created_at": "2026-12-07T00:01:10.311000+00:00",
+            "generation": "1796601670307185",
+            "sha256": "3122583847d41f2946f08a15638c1126a7b4767d16e90f6c3f7fea8c169aea63",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-90d/model_input_manifests/dc9d5214b6d76e65fc3269c81a943b63b6728124548bb7b183710b575dbbc3d5.json"
+          },
+          "dataset": {
+            "created_at": "2026-12-07T00:01:02.708000+00:00",
+            "generation": "1796601662703342",
+            "sha256": "e273bf3071870d811d3e7c18e78da97fa8893799a9d9808cc53417087d8205a1",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-90d/datasets/e273bf3071870d811d3e7c18e78da97fa8893799a9d9808cc53417087d8205a1/manifest.json"
+          },
+          "assignment": {
+            "created_at": "2026-12-07T00:01:09.006000+00:00",
+            "generation": "1796601668995149",
+            "sha256": "1da7750b460efff1e1e69264c95b62a4facf5edfb75ade0de2eb59f305b96e3c",
+            "uri": "gs://ml-lifecycle-dev-data/hospitalization-90d/assignments/dc9d5214b6d76e65fc3269c81a943b63b6728124548bb7b183710b575dbbc3d5/manifest.json"
+          }
+        }
+      },
+      "evaluator": "ml-model-evaluator@ml-lifecycle-dev.iam.gserviceaccount.com",
+      "revision": "dev-standalone-a2cc0198bfbab459"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "patient_salt": "model-lifecycle/hospitalization-30d/patients-v1",
+  "training_basis_points": 7000,
+  "validation_basis_points": 1500,
+  "windows": {
+    "training": ["2026-05-01", "2026-06-30"],
+    "validation": ["2026-08-01", "2026-08-31"],
+    "held_out_evaluation": ["2026-10-01", "2026-10-31"]
+  }
+}

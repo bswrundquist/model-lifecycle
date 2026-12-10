@@ -1,0 +1,26 @@
+node_modules/
+dist/
+test-results/
+.DS_Store
+.env
+.env.*
+!.env.example
+
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.sqlite
+*.sqlite-*
+*.sqlite.datasets/
+*.sqlite.models/
+
+.terraform/
+/infra/.binding-write.lock
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+# The Dev inputs define the model project and runner names.
+!/infra/dev/terraform.tfvars.json

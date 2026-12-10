@@ -1,0 +1,51 @@
+{
+  "dev-shared": {
+    "dataset_snapshots": null,
+    "split_assignments": null,
+    "model_submissions": null,
+    "evaluation_results": null,
+    "data_deliveries": null
+  },
+  "dev-standalone": {
+    "dataset_snapshots": 3,
+    "split_assignments": 9,
+    "model_submissions": 0,
+    "evaluation_results": 0,
+    "data_deliveries": 0
+  },
+  "qa-shared": {
+    "dataset_snapshots": null,
+    "split_assignments": null,
+    "model_submissions": null,
+    "evaluation_results": null,
+    "data_deliveries": null
+  },
+  "qa-standalone": {
+    "dataset_snapshots": 3,
+    "split_assignments": 9,
+    "model_submissions": 0,
+    "evaluation_results": 0,
+    "data_deliveries": 0
+  },
+  "prod-shared": {
+    "dataset_snapshots": null,
+    "split_assignments": null,
+    "model_submissions": null,
+    "evaluation_results": null,
+    "data_deliveries": null
+  },
+  "prod-standalone": {
+    "dataset_snapshots": 3,
+    "split_assignments": 9,
+    "model_submissions": 0,
+    "evaluation_results": 0,
+    "data_deliveries": 0
+  },
+  "named-trial": {
+    "dataset_snapshots": 1,
+    "split_assignments": 3,
+    "model_submissions": 1,
+    "evaluation_results": 1,
+    "data_deliveries": 0
+  }
+}

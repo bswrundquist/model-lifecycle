@@ -1,0 +1,77 @@
+.training-workflow.card {
+  padding: 0;
+  overflow: hidden;
+  margin-bottom: var(--section-gap);
+}
+.training-workflow header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .65rem;
+  padding: .9rem 1.2rem;
+}
+.training-workflow header label {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+.training-workflow select {
+  max-width: 100%;
+  width: auto;
+}
+.training-workflow nav {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-top: var(--border);
+}
+.training-workflow nav > :is(a, button) {
+  text-align: left;
+  background: transparent;
+  border: 0;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 1rem 1.1rem;
+}
+.training-workflow nav > * + * {
+  border-left: var(--border);
+}
+.training-workflow nav svg {
+  width: 1.2rem;
+  flex: none;
+  color: var(--accent);
+}
+.training-workflow strong, .training-workflow small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.training-workflow strong {
+  font-size: var(--text-ui);
+}
+.training-workflow small {
+  margin-top: .2rem;
+  font-size: .8125rem;
+  color: var(--muted);
+}
+.training-workflow nav > :is(a, button):is(:hover, :focus-visible) {
+  background: var(--success-bg);
+}
+.training-workflow nav > :focus-visible {
+  outline-offset: -3px;
+}
+@media (max-width: 900px) {
+  .training-workflow nav { grid-template-columns: 1fr; }
+  .training-workflow nav > * + * { border-left: 0; border-top: var(--border); }
+}
+@media (max-width: 520px) {
+  .training-workflow header label { width: 100%; flex-wrap: wrap; }
+}
+.training-workflow small.monitor-alert { font-weight: var(--weight-medium); }
+.training-workflow small.monitor-alert.drift { color: var(--danger); }
+.training-workflow small.monitor-alert.watch,
+.training-workflow small.monitor-alert.investigate { color: var(--warning); }

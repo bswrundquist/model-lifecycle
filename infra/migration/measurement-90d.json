@@ -1,0 +1,77 @@
+{
+  "binding": {
+    "project": "ml-lifecycle-shared",
+    "region": "us-central1",
+    "modelProject": "hospitalization-90d",
+    "runner": "ml-challenger-runner@ml-lifecycle-shared.iam.gserviceaccount.com",
+    "root": "gs://ml-lifecycle-shared-ml-challenger-dev/hospitalization-90d/vertex/",
+    "binding": "dev-shared-dee3ada5c6620531"
+  },
+  "nomination": {
+    "run": "projects/100000000000/locations/us-central1/pipelineJobs/ml-ui-4cda18c8-140b-4061-acac-bb12c4547a21",
+    "uri": "gs://ml-lifecycle-shared-ml-challenger-dev/hospitalization-90d/vertex/100000000000/ml-ui-4cda18c8-140b-4061-acac-bb12c4547a21/publish-challenger_2135312002740912128/challenger",
+    "generation": "1796586669229174",
+    "sha256": "6f9cec0894d3e8ff15a7016f79cbd07caacd53ec48029b7281846ee1dabaf0ee",
+    "completedAt": "2026-12-06T19:51:17.122159Z",
+    "binding": "dev-shared-dee3ada5c6620531"
+  },
+  "measurement": {
+    "modelVersion": "centroid-846cc52dfbb84eb56383f8588f8180564b4fc33ffe8ccd90d808d1db65a18b20",
+    "datasetId": "gcs-dataset-48710f1cb3efac621890b64a2f5c4fde1735adbf0dfe89f7f11d2998a55ed446",
+    "splitId": "gcs-split-505c46b594f11d6584f68dc00629ca5cc080bf35f3fb4b670507ada5a785038b",
+    "metric": "roc_auc",
+    "scoringId": "scoring-v1",
+    "rows": 81,
+    "score": 0.7844387755102041,
+    "proof": {
+      "scoringSpec": {
+        "uri": "gs://ml-lifecycle-shared-ml-challenger-dev/evaluations/hospitalization-90d/specifications/15e294bc9d6ceecc489f4783eac2a7ab58c29d86098534d93090b333dc404cfc.json",
+        "generation": "1796602410442121",
+        "sha256": "15e294bc9d6ceecc489f4783eac2a7ab58c29d86098534d93090b333dc404cfc"
+      },
+      "artifact": {
+        "uri": "gs://ml-lifecycle-shared-ml-challenger-dev/hospitalization-90d/vertex/100000000000/ml-ui-4cda18c8-140b-4061-acac-bb12c4547a21/publish-challenger_2135312002740912128/artifacts-846cc52dfbb84eb56383f8588f8180564b4fc33ffe8ccd90d808d1db65a18b20.json",
+        "generation": "1796586669128873",
+        "sha256": "846cc52dfbb84eb56383f8588f8180564b4fc33ffe8ccd90d808d1db65a18b20"
+      },
+      "objects": {
+        "environment": {
+          "generation": "1796586500318237",
+          "sha256": "69eb76880402c9518397cd1412a42f64752f179d0afcdd58b6fc91a9a4209e86",
+          "uri": "gs://ml-lifecycle-shared-ml-challenger-dev/hospitalization-90d/vertex/100000000000/ml-ui-4cda18c8-140b-4061-acac-bb12c4547a21/fit-sample-model_-1323452511079628800/environment"
+        },
+        "input_schema": {
+          "generation": "1796586500080547",
+          "sha256": "8352692ba665aa5ae287e5589eb6fb8d048fcde91fd37e295d4d7e6a1eb7fbed",
+          "uri": "gs://ml-lifecycle-shared-ml-challenger-dev/hospitalization-90d/vertex/100000000000/ml-ui-4cda18c8-140b-4061-acac-bb12c4547a21/fit-sample-model_-1323452511079628800/input_schema"
+        },
+        "model": {
+          "generation": "1796586499734351",
+          "sha256": "d110c1ddbbcd3e1238daacda86dcf8f87d739215fdbae727fac1e2d4711643ab",
+          "uri": "gs://ml-lifecycle-shared-ml-challenger-dev/hospitalization-90d/vertex/100000000000/ml-ui-4cda18c8-140b-4061-acac-bb12c4547a21/fit-sample-model_-1323452511079628800/model"
+        },
+        "output_schema": {
+          "generation": "1796586500199588",
+          "sha256": "cb2e038afced70d420503385d7b19fc0e112fe78dae2422f22986b4698c9b9cf",
+          "uri": "gs://ml-lifecycle-shared-ml-challenger-dev/hospitalization-90d/vertex/100000000000/ml-ui-4cda18c8-140b-4061-acac-bb12c4547a21/fit-sample-model_-1323452511079628800/output_schema"
+        },
+        "preprocessing": {
+          "generation": "1796586499902704",
+          "sha256": "c6f62ad69337705bc571694420cb604bb440277f738a947574ab243acf3792f3",
+          "uri": "gs://ml-lifecycle-shared-ml-challenger-dev/hospitalization-90d/vertex/100000000000/ml-ui-4cda18c8-140b-4061-acac-bb12c4547a21/fit-sample-model_-1323452511079628800/preprocessing"
+        }
+      },
+      "populationSha256": "642f655acfd72646e66bac1578e557dd4963b0853d0f0bfebbfe093fce6c99e8",
+      "modelProject": "hospitalization-90d",
+      "target": "hospitalized_90d",
+      "horizon": 90,
+      "producer": "model-lifecycle/builtin-centroid-v1",
+      "run": "projects/100000000000/locations/us-central1/pipelineJobs/ml-ui-4cda18c8-140b-4061-acac-bb12c4547a21",
+      "report": {
+        "uri": "gs://ml-lifecycle-shared-ml-challenger-dev/evaluations/hospitalization-90d/reports/814c9f24deca97fadb27deaba96507585d80c407ffafe318fa1b18a6ee0893b1.json",
+        "generation": "1796602410671531",
+        "sha256": "814c9f24deca97fadb27deaba96507585d80c407ffafe318fa1b18a6ee0893b1"
+      }
+    }
+  }
+}

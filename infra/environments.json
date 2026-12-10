@@ -1,0 +1,20 @@
+{
+  "project_id": "ml-lifecycle-shared",
+  "project_number": "100000000000",
+  "region": "us-central1",
+  "bigquery_dataset_base": "model_lifecycle",
+  "environments": {
+    "dev": {
+      "data_bucket": "ml-lifecycle-shared-model-lifecycle-demo",
+      "artifact_bucket": "ml-lifecycle-shared-ml-challenger-dev"
+    },
+    "qa": {
+      "data_bucket": "ml-lifecycle-shared-ml-data-qa",
+      "artifact_bucket": "ml-lifecycle-shared-ml-challenger-qa"
+    },
+    "prod": {
+      "data_bucket": "ml-lifecycle-shared-ml-data-prod",
+      "artifact_bucket": "ml-lifecycle-shared-ml-challenger-prod"
+    }
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "date": "2026-12-07",
+  "history": "Isolated local live workspace",
+  "project": "ml-lifecycle-dev",
+  "region": "us-central1",
+  "runner": "ml-challenger-runner@ml-lifecycle-dev.iam.gserviceaccount.com",
+  "outputRoot": "gs://ml-lifecycle-dev-pipeline-runs/pipelines/hospitalization-60d/",
+  "binding": "dev-standalone-ceda43025b8c3e4b",
+  "modelProject": "hospitalization-60d",
+  "target": "hospitalized_60d",
+  "horizonDays": 60,
+  "inputManifest": {
+    "created_at": "2026-12-07T00:00:57.908000+00:00",
+    "generation": "1796601657903145",
+    "sha256": "c2534b5e6c31f93cbcfb5f61dc07d8524633b15fecd20a7aaf0c1e2738e3ee96",
+    "uri": "gs://ml-lifecycle-dev-data/hospitalization-60d/model_input_manifests/d16df0b63bd299d2442573b6c643f87393c38cfc60fdd14d68dd775521682766.json"
+  },
+  "dataset": {
+    "created_at": "2026-12-07T00:00:50.020000+00:00",
+    "generation": "1796601650015241",
+    "sha256": "e4d9941718bb8b231d488616025a003d800762621c0dfbd4c745b7d0b46b2915",
+    "uri": "gs://ml-lifecycle-dev-data/hospitalization-60d/datasets/e4d9941718bb8b231d488616025a003d800762621c0dfbd4c745b7d0b46b2915/manifest.json"
+  },
+  "split": {
+    "created_at": "2026-12-07T00:00:56.448000+00:00",
+    "generation": "1796601656443333",
+    "sha256": "18d0b23a8d7769e5f3935fc9bd11420e1abb4027e02a706e55eb65d376c80379",
+    "uri": "gs://ml-lifecycle-dev-data/hospitalization-60d/assignments/d16df0b63bd299d2442573b6c643f87393c38cfc60fdd14d68dd775521682766/manifest.json"
+  },
+  "qualification": {
+    "job": "projects/100000000001/locations/us-central1/pipelineJobs/ml-qual-20261207-forest-60d-19xxvh-b",
+    "status": "verified",
+    "template": "https://us-central1-kfp.pkg.dev/ml-lifecycle-dev/model-lifecycle/model-lifecycle-random-forest/sha256:970da6efeb5df796c3a11f194f43ab3363705a567cbee4c6bfec8fd5c919d82a",
+    "report": {
+      "uri": "gs://ml-lifecycle-dev-pipeline-runs/pipelines/hospitalization-60d/100000000001/ml-qual-20261207-forest-60d-19xxvh-b/publish-challenger_-8085774477343850496/challenger",
+      "generation": "1796678803038666",
+      "sha256": "fdaf19cc0fb7d694f490ce2f7e7b6cae9a371feaa2e460ba3f9b025f4a2a1d79"
+    },
+    "bundle": {
+      "uri": "gs://ml-lifecycle-dev-pipeline-runs/pipelines/hospitalization-60d/100000000001/ml-qual-20261207-forest-60d-19xxvh-b/publish-challenger_-8085774477343850496/artifacts-647636cb1421e5e661b6073d953cd6a031516eeca18d40cfcc681d71c7ebdb6d.json",
+      "generation": "1796678802908061",
+      "sha256": "647636cb1421e5e661b6073d953cd6a031516eeca18d40cfcc681d71c7ebdb6d"
+    },
+    "validationRocAuc": 0.734192037470726
+  },
+  "priorQualification": {
+    "id": "ml-qual-20261207-forest-60d-19xxvh",
+    "state": "failed",
+    "binding": "dev-standalone-a2cc0198bfbab459",
+    "template": "https://us-central1-kfp.pkg.dev/ml-lifecycle-dev/model-lifecycle/model-lifecycle-random-forest/sha256:d6f92ee4f3a85848a7fe4f947b5c19fa57ec65489909d375c7a239fa9ff0b66b",
+    "reason": "Vertex rejected the pipeline-output bucket permission check before fitting.",
+    "retired": true
+  },
+  "exploration": {
+    "id": "c723498d-3a74-4154-9410-81e52984840d",
+    "startedAt": "2026-12-07T21:27:08.420000Z",
+    "budget": {
+      "trialsPerFamily": 1,
+      "concurrency": 2,
+      "minutes": 45
+    },
+    "seed": 42,
+    "metric": "roc_auc",
+    "direction": "maximize",
+    "scorer": "scoring-v1",
+    "validation": {
+      "rows": 75,
+      "patients": 56,
+      "positives": 14,
+      "populationSha256": "6a492f91717bb0a21d5cf387fca906105e571dd643acafb13671775364b3691d"
+    },
+    "trials": [
+      {
+        "job": "projects/100000000001/locations/us-central1/pipelineJobs/ml-trial-987745e4d38185cc06a8e922d945a9dc423f8e77",
+        "state": "succeeded",
+        "recipe": {
+          "id": "baseline-dev-standalone-ceda43025b8c3e4b",
+          "name": "Hospitalization baseline",
+          "version": "v1",
+          "owner": "Model Lifecycle",
+          "source": "Built-in",
+          "family": "nearest-centroid",
+          "template": "https://us-central1-kfp.pkg.dev/ml-lifecycle-dev/model-lifecycle/model-lifecycle-smoke/sha256:d21f00140205347f26f24aed1c6cd6278172494caa79de18957599f9f1837eed",
+          "digest": "d21f00140205347f26f24aed1c6cd6278172494caa79de18957599f9f1837eed"
+        },
+        "parameters": {},
+        "fitSeconds": 174.119,
+        "jobSeconds": 360.536,
+        "validationRocAuc": 0.5433255269320844,
+        "modelVersion": "centroid-1c09c3ecf2bc6521ff5312ebfa7da2a6b865900dadea478b3ee54ca9c59a6eeb",
+        "bundle": {
+          "uri": "gs://ml-lifecycle-dev-pipeline-runs/pipelines/hospitalization-60d/100000000001/ml-trial-987745e4d38185cc06a8e922d945a9dc423f8e77/publish-challenger_-9149749889310130176/artifacts-1c09c3ecf2bc6521ff5312ebfa7da2a6b865900dadea478b3ee54ca9c59a6eeb.json",
+          "generation": "1796679185300077",
+          "sha256": "1c09c3ecf2bc6521ff5312ebfa7da2a6b865900dadea478b3ee54ca9c59a6eeb"
+        },
+        "report": {
+          "uri": "gs://ml-lifecycle-dev-pipeline-runs/pipelines/hospitalization-60d/100000000001/ml-trial-987745e4d38185cc06a8e922d945a9dc423f8e77/publish-challenger_-9149749889310130176/challenger",
+          "generation": "1796679185424482",
+          "sha256": "2d0f61eea0e287172f9e1f06283dd9bd07aa8087a3484901e4fca202b5e955ac"
+        }
+      },
+      {
+        "job": "projects/100000000001/locations/us-central1/pipelineJobs/ml-trial-94d4a4272276abe1b82af770a2ae96688b30655e",
+        "state": "succeeded",
+        "recipe": {
+          "id": "template-fd1d7d7271d8a4587db4d18d4522ab7d6db51b2861d37b645fda7eaf05a1e57a",
+          "name": "Hospitalization Random Forest",
+          "version": "v1.1",
+          "owner": "Model Lifecycle",
+          "source": "Artifact Registry",
+          "family": "random-forest",
+          "template": "https://us-central1-kfp.pkg.dev/ml-lifecycle-dev/model-lifecycle/model-lifecycle-random-forest/sha256:970da6efeb5df796c3a11f194f43ab3363705a567cbee4c6bfec8fd5c919d82a",
+          "digest": "970da6efeb5df796c3a11f194f43ab3363705a567cbee4c6bfec8fd5c919d82a"
+        },
+        "parameters": {
+          "depth": 4,
+          "seed": 42,
+          "trees": 64
+        },
+        "fitSeconds": 255.669,
+        "jobSeconds": 350.504,
+        "validationRocAuc": 0.734192037470726,
+        "modelVersion": "forest-a1cb3c7be3c5dc123535aa8b06b0aba7342c85c71d3fb491d933200150b379d9",
+        "bundle": {
+          "uri": "gs://ml-lifecycle-dev-pipeline-runs/pipelines/hospitalization-60d/100000000001/ml-trial-94d4a4272276abe1b82af770a2ae96688b30655e/publish-challenger_-5207974315454103552/artifacts-a1cb3c7be3c5dc123535aa8b06b0aba7342c85c71d3fb491d933200150b379d9.json",
+          "generation": "1796679172118617",
+          "sha256": "a1cb3c7be3c5dc123535aa8b06b0aba7342c85c71d3fb491d933200150b379d9"
+        },
+        "report": {
+          "uri": "gs://ml-lifecycle-dev-pipeline-runs/pipelines/hospitalization-60d/100000000001/ml-trial-94d4a4272276abe1b82af770a2ae96688b30655e/publish-challenger_-5207974315454103552/challenger",
+          "generation": "1796679172235100",
+          "sha256": "e4c2178b55d42bcf9e83886532b0d654680bcb90c951ef7aed92125b47732f8d"
+        }
+      }
+    ]
+  },
+  "decision": {
+    "id": "decision-bccc0712-718",
+    "selectedAt": "2026-12-07T21:35:12.717000Z",
+    "policy": {
+      "metric": "roc_auc",
+      "label": "ROC AUC",
+      "direction": "maximize",
+      "mode": "absolute",
+      "threshold": 0.01,
+      "evaluationId": "eval-56d437d0-a92",
+      "id": "policy-33d84aed-eac",
+      "projectId": "hospitalization-60d",
+      "version": 2,
+      "createdAt": 1796677597687
+    },
+    "previousChampion": null,
+    "championRevision": 1,
+    "nominatedJob": "projects/100000000001/locations/us-central1/pipelineJobs/ml-trial-94d4a4272276abe1b82af770a2ae96688b30655e",
+    "modelVersion": "forest-a1cb3c7be3c5dc123535aa8b06b0aba7342c85c71d3fb491d933200150b379d9",
+    "reason": "First champion selected with a held-out ROC AUC of 0.6221428571428571.",
+    "heldOut": {
+      "rows": 81,
+      "patients": 62,
+      "positives": 25,
+      "score": 0.6221428571428571,
+      "populationSha256": "f0cece4f9d0c1287407825a30615619a7fd56bbc81c589ec50e45dc8ca0e2de0",
+      "scoringSpec": {
+        "uri": "gs://ml-lifecycle-dev-artifacts/evaluations/hospitalization-60d/specifications/54fb40037ef6b56fd8bb693c243bfa0390c51012251adb903a8bd411478fa28d.json",
+        "generation": "1796679271169303",
+        "sha256": "54fb40037ef6b56fd8bb693c243bfa0390c51012251adb903a8bd411478fa28d"
+      },
+      "report": {
+        "uri": "gs://ml-lifecycle-dev-artifacts/evaluations/hospitalization-60d/reports/cf297f6181e759ef7f36180019cfbba091fd47a6ae997d4f1ee6f8ac1283d3c5.json",
+        "generation": "1796679271697175",
+        "sha256": "cf297f6181e759ef7f36180019cfbba091fd47a6ae997d4f1ee6f8ac1283d3c5"
+      },
+      "evaluator": "ml-model-evaluator@ml-lifecycle-dev.iam.gserviceaccount.com"
+    }
+  },
+  "recovery": {
+    "exactMatchConfirmed": [
+      "projects/100000000001/locations/us-central1/pipelineJobs/ml-qual-20261207-forest-60d-19xxvh-b",
+      "projects/100000000001/locations/us-central1/pipelineJobs/ml-trial-987745e4d38185cc06a8e922d945a9dc423f8e77",
+      "projects/100000000001/locations/us-central1/pipelineJobs/ml-trial-94d4a4272276abe1b82af770a2ae96688b30655e"
+    ],
+    "coordinatorRestartedDuringComparison": true,
+    "rollback": {
+      "time": "2026-12-07T21:31:24.149Z",
+      "project": "hospitalization-60d",
+      "disabledTeamAndRestoredBaseline": true,
+      "restoredQualifiedForest": true,
+      "retiredVersion": "template-79977cbbc2a2406045b52792be1840c29dde98dded45ae5e11a0ceae299e9168",
+      "failedReceiptPreserved": "ml-qual-20261207-forest-60d-19xxvh",
+      "childReceiptsPreserved": [
+        "projects/100000000001/locations/us-central1/pipelineJobs/ml-trial-987745e4d38185cc06a8e922d945a9dc423f8e77",
+        "projects/100000000001/locations/us-central1/pipelineJobs/ml-trial-94d4a4272276abe1b82af770a2ae96688b30655e"
+      ]
+    },
+    "evaluatorGrantRemovedAt": "2026-12-07T21:35:35.201454+00:00"
+  }
+}

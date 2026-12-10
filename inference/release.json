@@ -1,0 +1,33 @@
+{
+  "binding": "dev-shared-dee3ada5c6620531",
+  "bundle": {
+    "generation": "1796586699648052",
+    "sha256": "2d180e92c615b032c26c42c20e93ccb42f17cc0bfa5a7cd8e08af73f1812859e",
+    "uri": "gs://ml-lifecycle-shared-ml-challenger-dev/hospitalization-60d/vertex/100000000000/ml-ui-2cb7b319-f1d5-46ad-abe0-5ecf4b2b86e8/publish-challenger_7827861931737219072/artifacts-2d180e92c615b032c26c42c20e93ccb42f17cc0bfa5a7cd8e08af73f1812859e.json"
+  },
+  "canary": {
+    "features": {
+      "admissions_90d": 0,
+      "age_years": 46,
+      "chronic_conditions": 0,
+      "ed_visits_30d": 0,
+      "outpatient_visits_90d": 1
+    },
+    "risk_score": -25.020501117557103
+  },
+  "expected": 299,
+  "image": "us-central1-docker.pkg.dev/ml-lifecycle-shared/dev/ml-dev-inference@sha256:7c8db347916eeecf4e60854ece0c0d8b0d81ed8b5d174b6b553251e0f7d04137",
+  "job": "ml-dev-inference-60d",
+  "modelVersion": "centroid-2d180e92c615b032c26c42c20e93ccb42f17cc0bfa5a7cd8e08af73f1812859e",
+  "predictionDate": "2026-10-29",
+  "project": "ml-lifecycle-shared",
+  "receiptRoot": "gs://ml-lifecycle-shared-ml-challenger-dev/inference/hospitalization-60d/receipts/94e4aeb471a90b75fd666a2148970ee05eb5cf81c0daf38a6e208752819952c5",
+  "region": "us-central1",
+  "snapshot": {
+    "created_at": "2026-12-07T19:53:33.714000+00:00",
+    "generation": "1796673213703382",
+    "sha256": "4cb39e09056709fe58b660b348e6385472f4d46ede3c9acb90a2bcefc3d01b05",
+    "uri": "gs://ml-lifecycle-shared-ml-challenger-dev/inference/hospitalization-60d/snapshots/4cb39e09056709fe58b660b348e6385472f4d46ede3c9acb90a2bcefc3d01b05.json"
+  },
+  "table": "ml-lifecycle-shared.model_lifecycle_dev.predictions_60d_94e4aeb471a90b75fd666a21"
+}

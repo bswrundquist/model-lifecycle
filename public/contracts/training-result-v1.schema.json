@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Model Lifecycle training result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "report", "training_metrics"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "report": { "$ref": "../challenger-report.schema.json" },
+    "training_metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rows", "positives"],
+      "properties": {
+        "rows": { "type": "integer", "minimum": 1 },
+        "positives": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

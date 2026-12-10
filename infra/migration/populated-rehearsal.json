@@ -1,0 +1,18 @@
+{
+  "scope": "isolated copy of the live shared workspace",
+  "model": "hospitalization-60d",
+  "decision": "decision-f55d6ff8-a65",
+  "route": "#/hospitalization-60d/decisions/decision-f55d6ff8-a65",
+  "champion": "mdl-f3099923-b36",
+  "revision": 1,
+  "originalDecisionUnchanged": true,
+  "profiles": 2,
+  "run": "projects/100000000000/locations/us-central1/pipelineJobs/ml-ui-2cb7b319-f1d5-46ad-abe0-5ecf4b2b86e8",
+  "score": 0.8,
+  "rows": 81,
+  "report": {
+    "uri": "gs://ml-lifecycle-shared-ml-challenger-dev/evaluations/hospitalization-60d/reports/49a2a9afae10c663d3ccfa8ab37b6ca4efb34e63a9670add6ee248234ed52700.json",
+    "generation": "1796602296744386",
+    "sha256": "49a2a9afae10c663d3ccfa8ab37b6ca4efb34e63a9670add6ee248234ed52700"
+  }
+}

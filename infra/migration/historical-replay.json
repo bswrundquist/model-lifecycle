@@ -1,0 +1,22 @@
+{
+  "model_lifecycle_schema_trial_01": {
+    "counts": {
+      "snapshots": 1,
+      "splits": 3,
+      "submissions": 1,
+      "scores": 1,
+      "deliveries": 0
+    },
+    "verified_pins": 11
+  },
+  "model_lifecycle_dev": {
+    "counts": {
+      "snapshots": 2,
+      "splits": 6,
+      "submissions": 2,
+      "scores": 2,
+      "deliveries": 0
+    },
+    "verified_pins": 20
+  }
+}

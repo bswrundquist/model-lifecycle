@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pipeline_run_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable training run identity. Use the full resource name for a Vertex pipeline job."
+    },
+    "model_version_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifacts": {
+      "type": "object",
+      "properties": {
+        "model_uri": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^gs:\\/\\/[a-z0-9][a-z0-9._-]*\\/[^/\\s*?\\[\\]][^\\s*?\\[\\]]*$"
+        },
+        "preprocessing_uri": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^gs:\\/\\/[a-z0-9][a-z0-9._-]*\\/[^/\\s*?\\[\\]][^\\s*?\\[\\]]*$"
+        },
+        "manifest_uri": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^gs:\\/\\/[a-z0-9][a-z0-9._-]*\\/(?:[^\\s*?\\[\\]]*\\/)?[^/\\s*?\\[\\]]+$"
+        },
+        "manifest_generation": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[1-9]\\d{0,19}$",
+          "description": "Generation of the manifest that pins the model, preprocessing, environment, and schema objects."
+        },
+        "input_schema_uri": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^gs:\\/\\/[a-z0-9][a-z0-9._-]*\\/(?:[^\\s*?\\[\\]]*\\/)?[^/\\s*?\\[\\]]+$"
+        },
+        "output_schema_uri": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^gs:\\/\\/[a-z0-9][a-z0-9._-]*\\/(?:[^\\s*?\\[\\]]*\\/)?[^/\\s*?\\[\\]]+$"
+        }
+      },
+      "required": [
+        "model_uri",
+        "preprocessing_uri",
+        "manifest_uri",
+        "manifest_generation",
+        "input_schema_uri",
+        "output_schema_uri"
+      ],
+      "additionalProperties": false
+    },
+    "runtime": {
+      "type": "object",
+      "properties": {
+        "framework": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment_uri": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^gs:\\/\\/[a-z0-9][a-z0-9._-]*\\/(?:[^\\s*?\\[\\]]*\\/)?[^/\\s*?\\[\\]]+$"
+        }
+      },
+      "required": [
+        "framework",
+        "environment_uri"
+      ],
+      "additionalProperties": false
+    },
+    "training_data": {
+      "description": "Original training lineage. Held-out evaluation waits until the registered snapshot and assignment can be verified.",
+      "type": "object",
+      "properties": {
+        "dataset_version_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "split_version_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction_horizon_days": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "dataset_version_id",
+        "split_version_id",
+        "target",
+        "prediction_horizon_days"
+      ],
+      "additionalProperties": false
+    },
+    "notebook_uri": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^gs:\\/\\/[a-z0-9][a-z0-9._-]*\\/(?:[^\\s*?\\[\\]]*\\/)?[^/\\s*?\\[\\]]+$"
+    },
+    "code_version_ref": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "project_id",
+    "pipeline_run_ref",
+    "model_version_id",
+    "artifacts",
+    "runtime"
+  ],
+  "additionalProperties": false,
+  "title": "Model Lifecycle challenger report",
+  "description": "One training-selected model per pipeline run. Model Lifecycle applies the project promotion policy."
+}

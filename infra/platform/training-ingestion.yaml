@@ -1,0 +1,36 @@
+main:
+  params: [event]
+  steps:
+    - read_event:
+        assign:
+          - attrs: $${map.get(event, ["data", "message", "attributes"])}
+    - filter:
+        switch:
+          - condition: $${attrs != null and map.get(attrs, "eventType") == "OBJECT_FINALIZE" and map.get(attrs, "bucketId") == "${bucket}" and map.get(attrs, "objectGeneration") != null and map.get(attrs, "objectId") != null}
+            next: check_path
+        next: ignored
+    - check_path:
+        switch:
+          - condition: $${text.match_regex(attrs.objectId, "^training-results/v1/[a-z][a-z0-9-]{0,127}/results[.]json$")}
+            next: ingest
+        next: ignored
+    - ingest:
+        call: googleapis.run.v2.projects.locations.jobs.run
+        args:
+          name: ${job}
+          body:
+            overrides:
+              containerOverrides:
+                - name: ingestor
+                  env:
+                    - name: ML_EVENT_BUCKET
+                      value: $${attrs.bucketId}
+                    - name: ML_EVENT_OBJECT
+                      value: $${attrs.objectId}
+                    - name: ML_EVENT_GENERATION
+                      value: $${attrs.objectGeneration}
+        result: execution
+    - completed:
+        return: $${execution}
+    - ignored:
+        return: "Ignored a notification outside the training results prefix."

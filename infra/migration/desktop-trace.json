@@ -1,0 +1,60 @@
+[
+  {
+    "decisions": 0,
+    "viewport": [
+      1440,
+      900
+    ],
+    "uncompressedJavaScript": 620541,
+    "requests": [
+      {
+        "name": "/assets/files-BVHH-I_T.js",
+        "bytes": 225465
+      },
+      {
+        "name": "/assets/index-B_AtWAUj.js",
+        "bytes": 395076
+      }
+    ]
+  },
+  {
+    "decisions": 1,
+    "viewport": [
+      1440,
+      900
+    ],
+    "uncompressedJavaScript": 620541,
+    "requests": [
+      {
+        "name": "/assets/files-BVHH-I_T.js",
+        "bytes": 225465
+      },
+      {
+        "name": "/assets/index-B_AtWAUj.js",
+        "bytes": 395076
+      }
+    ]
+  },
+  {
+    "decisions": 2,
+    "viewport": [
+      1440,
+      900
+    ],
+    "uncompressedJavaScript": 1061794,
+    "requests": [
+      {
+        "name": "/assets/files-BVHH-I_T.js",
+        "bytes": 225465
+      },
+      {
+        "name": "/assets/index-B_AtWAUj.js",
+        "bytes": 395076
+      },
+      {
+        "name": "/assets/charts-DpyZZ1IN.js",
+        "bytes": 441253
+      }
+    ]
+  }
+]

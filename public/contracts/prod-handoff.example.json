@@ -1,0 +1,285 @@
+{
+  "schema_version": "3.0",
+  "mode": "live",
+  "kind": "environment_handoff",
+  "handoff_id": "handoff-0c9522bd-442",
+  "prepared_at": "1970-01-01T00:00:00.500Z",
+  "environment": "prod",
+  "champion": {
+    "schema_version": "3.0",
+    "project_id": "hospitalization-60d",
+    "champion_revision": 1,
+    "model_version_id": "mdl-c7e35013-d09",
+    "pipeline_model_version_id": "contract-centroid",
+    "artifacts": {
+      "model_uri": "gs://contract-fixtures/bundle/model",
+      "preprocessing_uri": "gs://contract-fixtures/bundle/preprocessor",
+      "manifest_uri": "gs://contract-fixtures/bundle/manifest",
+      "manifest_generation": "1",
+      "input_schema_uri": "gs://contract-fixtures/bundle/input-schema",
+      "output_schema_uri": "gs://contract-fixtures/bundle/output-schema",
+      "object_generations": {
+        "model": "1",
+        "preprocessing": "1",
+        "environment": "1",
+        "input_schema": "1",
+        "output_schema": "1"
+      }
+    },
+    "runtime": {
+      "framework": "nearest-centroid",
+      "environment_uri": "gs://contract-fixtures/bundle/runtime"
+    },
+    "training_data": {
+      "dataset_version_id": "gcs-dataset-b9fa85e39db3d53ef64bda01b3a03b5f24367697478e44f036aa86ff649389a9",
+      "snapshot_manifest_uri": "gs://ml-lifecycle-shared-model-lifecycle-demo/hospitalization-60d/datasets/b9fa85e39db3d53ef64bda01b3a03b5f24367697478e44f036aa86ff649389a9/manifest.json",
+      "snapshot_manifest_generation": "1796586014428007",
+      "split_definition_id": "gcs-def-d28576d5a80659cff983b31e39d84d216ab9c22c59f5ef1615b8113268fdb484-patient_time",
+      "split_version_id": "gcs-split-9342d94cce40c72af5cbce02ee298dc0f43a1e5046ace1f31e2497fea360bc13",
+      "split_manifest_uri": "gs://ml-lifecycle-shared-model-lifecycle-demo/hospitalization-60d/assignments/9342d94cce40c72af5cbce02ee298dc0f43a1e5046ace1f31e2497fea360bc13/manifest.json",
+      "split_manifest_generation": "1796586019858975"
+    },
+    "evaluation": {
+      "version_id": "eval-e5e736ac-996",
+      "dataset_version_id": "gcs-dataset-b9fa85e39db3d53ef64bda01b3a03b5f24367697478e44f036aa86ff649389a9",
+      "snapshot_manifest_uri": "gs://ml-lifecycle-shared-model-lifecycle-demo/hospitalization-60d/datasets/b9fa85e39db3d53ef64bda01b3a03b5f24367697478e44f036aa86ff649389a9/manifest.json",
+      "snapshot_manifest_generation": "1796586014428007",
+      "split_version_id": "gcs-split-9342d94cce40c72af5cbce02ee298dc0f43a1e5046ace1f31e2497fea360bc13",
+      "split_manifest_generation": "1796586019858975",
+      "split_manifest_uri": "gs://ml-lifecycle-shared-model-lifecycle-demo/hospitalization-60d/assignments/9342d94cce40c72af5cbce02ee298dc0f43a1e5046ace1f31e2497fea360bc13/manifest.json",
+      "scoring_version_id": "scoring-v1",
+      "target": "hospitalized_60d",
+      "prediction_horizon_days": 60
+    },
+    "selection": {
+      "evidence_kind": "measured",
+      "evidence": {
+        "challenger": {
+          "kind": "measured",
+          "modelId": "mdl-c7e35013-d09",
+          "modelVersion": "contract-centroid",
+          "score": 0.75,
+          "evaluationId": "eval-e5e736ac-996",
+          "metric": "roc_auc",
+          "measurement": {
+            "modelVersion": "contract-centroid",
+            "datasetId": "gcs-dataset-b9fa85e39db3d53ef64bda01b3a03b5f24367697478e44f036aa86ff649389a9",
+            "splitId": "gcs-split-9342d94cce40c72af5cbce02ee298dc0f43a1e5046ace1f31e2497fea360bc13",
+            "scoringId": "scoring-v1",
+            "metric": "roc_auc",
+            "score": 0.75,
+            "rows": 81,
+            "proof": {
+              "modelProject": "hospitalization-60d",
+              "run": "projects/example-dev/locations/us-central1/pipelineJobs/contract-training",
+              "producer": "test-evaluator",
+              "target": "hospitalized_60d",
+              "horizon": 60,
+              "populationSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "report": {
+                "uri": "gs://test-evidence/reports/contract-centroid",
+                "generation": "1",
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "scoringSpec": {
+                "uri": "gs://test-evidence/spec",
+                "generation": "1",
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "artifact": {
+                "uri": "gs://contract-fixtures/bundle/manifest",
+                "generation": "1",
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "objects": {
+                "model": {
+                  "uri": "gs://contract-fixtures/bundle/model",
+                  "generation": "1",
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                },
+                "preprocessing": {
+                  "uri": "gs://contract-fixtures/bundle/preprocessor",
+                  "generation": "1",
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                },
+                "environment": {
+                  "uri": "gs://contract-fixtures/bundle/runtime",
+                  "generation": "1",
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                },
+                "input_schema": {
+                  "uri": "gs://contract-fixtures/bundle/input-schema",
+                  "generation": "1",
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                },
+                "output_schema": {
+                  "uri": "gs://contract-fixtures/bundle/output-schema",
+                  "generation": "1",
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+              }
+            }
+          }
+        },
+        "incumbent": null
+      },
+      "decision_id": "decision-25bb7dac-684",
+      "policy_version_id": "policy-13ad807d-5ce",
+      "metric": "roc_auc",
+      "direction": "maximize",
+      "score": 0.75,
+      "previous_champion_score": null,
+      "previous_champion_id": null,
+      "minimum_improvement": {
+        "mode": "absolute",
+        "value": 0.01
+      },
+      "observed_improvement": null,
+      "relative_improvement_pct": null,
+      "selected_at": "1970-01-01T00:00:00.200Z"
+    },
+    "provenance": {
+      "pipeline_run_ref": "projects/example-dev/locations/us-central1/pipelineJobs/contract-training"
+    },
+    "exported_at": "1970-01-01T00:00:00.300Z"
+  },
+  "destination": {
+    "vertex": {
+      "project_id": "ml-lifecycle-shared",
+      "region": "us-central1"
+    },
+    "input_data": {
+      "project_id": "ml-lifecycle-shared",
+      "bucket_uri": "gs://ml-lifecycle-shared-ml-data-prod",
+      "promoted_data": {
+        "dataset": {
+          "uri": "gs://ml-lifecycle-shared-ml-data-prod/hospitalization-60d/datasets/fixture/manifest.json",
+          "generation": "1",
+          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "split": {
+          "uri": "gs://ml-lifecycle-shared-ml-data-prod/hospitalization-60d/assignments/fixture/manifest.json",
+          "generation": "1",
+          "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      }
+    },
+    "artifact_store": {
+      "project_id": "ml-lifecycle-shared",
+      "planned_prefix": "gs://ml-lifecycle-shared-ml-challenger-prod/releases/hospitalization-60d/r1/prod/"
+    },
+    "bigquery": {
+      "dataset_project_id": "ml-lifecycle-shared",
+      "dataset_id": "model_lifecycle_prod",
+      "job_project_id": "ml-lifecycle-shared"
+    }
+  },
+  "training_run": {
+    "run": "projects/100000000003/locations/us-central1/pipelineJobs/ml-ui-prod-example",
+    "submitted_at": "2026-12-09T15:00:00.000Z",
+    "recipe": {
+      "id": "baseline-prod-standalone-r1",
+      "name": "Hospitalization baseline",
+      "version": "nearest-centroid-v1",
+      "owner": "Model Lifecycle",
+      "source": "Built-in",
+      "family": "nearest-centroid",
+      "template": "us-central1-docker.pkg.dev/ml-lifecycle-prod/pipelines/challenger@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "parameters": {}
+  },
+  "evaluation": {
+    "outcome": "passed",
+    "reason": "First Prod champion. Held-out ROC AUC 0.6650.",
+    "metric": "roc_auc",
+    "model_version_id": "mdl-c7e35013-d09-prod",
+    "score": 0.665,
+    "rows": 2417,
+    "dataset_version_id": "gcs-dataset-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "split_version_id": "gcs-split-assignment-bbbbbbbbbbbb",
+    "bundle": {
+      "uri": "gs://ml-lifecycle-prod-artifacts/pipelines/hospitalization-60d/ml-ui-prod-example/bundle/manifest.json",
+      "generation": "1765292400000001",
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    "report": {
+      "uri": "gs://ml-lifecycle-prod-artifacts/evaluations/ml-ui-prod-example/report.json",
+      "generation": "1765292400000002",
+      "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    },
+    "dev_score": 0.659,
+    "recorded_at": "2026-12-09T15:40:00.000Z"
+  },
+  "qa": {
+    "handoff_id": "handoff-a52e74f2-bab",
+    "destination": {
+      "vertex": {
+        "project_id": "ml-lifecycle-shared",
+        "region": "us-central1"
+      },
+      "input_data": {
+        "project_id": "ml-lifecycle-shared",
+        "bucket_uri": "gs://ml-lifecycle-shared-ml-data-qa",
+        "promoted_data": {
+          "dataset": {
+            "uri": "gs://ml-lifecycle-shared-ml-data-qa/hospitalization-60d/datasets/fixture/manifest.json",
+            "generation": "1",
+            "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "split": {
+            "uri": "gs://ml-lifecycle-shared-ml-data-qa/hospitalization-60d/assignments/fixture/manifest.json",
+            "generation": "1",
+            "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          }
+        }
+      },
+      "artifact_store": {
+        "project_id": "ml-lifecycle-shared",
+        "planned_prefix": "gs://ml-lifecycle-shared-ml-challenger-qa/releases/hospitalization-60d/r1/qa/"
+      },
+      "bigquery": {
+        "dataset_project_id": "ml-lifecycle-shared",
+        "dataset_id": "model_lifecycle_qa",
+        "job_project_id": "ml-lifecycle-shared"
+      }
+    },
+    "training_run": {
+      "run": "projects/100000000002/locations/us-central1/pipelineJobs/ml-ui-qa-example",
+      "submitted_at": "2026-12-09T15:00:00.000Z",
+      "recipe": {
+        "id": "baseline-qa-standalone-r1",
+        "name": "Hospitalization baseline",
+        "version": "nearest-centroid-v1",
+        "owner": "Model Lifecycle",
+        "source": "Built-in",
+        "family": "nearest-centroid",
+        "template": "us-central1-docker.pkg.dev/ml-lifecycle-qa/pipelines/challenger@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      },
+      "parameters": {}
+    },
+    "evaluation": {
+      "outcome": "passed",
+      "reason": "First QA champion. Held-out ROC AUC 0.6712.",
+      "metric": "roc_auc",
+      "model_version_id": "mdl-c7e35013-d09-qa",
+      "score": 0.6712,
+      "rows": 2417,
+      "dataset_version_id": "gcs-dataset-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "split_version_id": "gcs-split-assignment-bbbbbbbbbbbb",
+      "bundle": {
+        "uri": "gs://ml-lifecycle-qa-artifacts/pipelines/hospitalization-60d/ml-ui-qa-example/bundle/manifest.json",
+        "generation": "1765292400000001",
+        "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      "report": {
+        "uri": "gs://ml-lifecycle-qa-artifacts/evaluations/ml-ui-qa-example/report.json",
+        "generation": "1765292400000002",
+        "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "dev_score": 0.659,
+      "recorded_at": "2026-12-09T15:40:00.000Z"
+    }
+  }
+}

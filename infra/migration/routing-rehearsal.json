@@ -1,0 +1,47 @@
+{
+  "scope": "isolated registry copy",
+  "switches": [
+    {
+      "stage": "dev",
+      "previous": "dev-shared",
+      "active": "dev-standalone",
+      "revision": "dev-standalone-a2cc0198bfbab459"
+    },
+    {
+      "stage": "dev",
+      "previous": "dev-standalone",
+      "active": "dev-shared",
+      "revision": "dev-shared-dee3ada5c6620531"
+    },
+    {
+      "stage": "qa",
+      "previous": "qa-shared",
+      "active": "qa-standalone",
+      "revision": "qa-standalone-fda0dc47703cecb9"
+    },
+    {
+      "stage": "qa",
+      "previous": "qa-standalone",
+      "active": "qa-shared",
+      "revision": "qa-shared-e83334a14f19cd36"
+    },
+    {
+      "stage": "prod",
+      "previous": "prod-shared",
+      "active": "prod-standalone",
+      "revision": "prod-standalone-c96a9af17ad28832"
+    },
+    {
+      "stage": "prod",
+      "previous": "prod-standalone",
+      "active": "prod-shared",
+      "revision": "prod-shared-7c6869ff572a8f2e"
+    }
+  ],
+  "restored_byte_for_byte": true,
+  "live_write_bindings": {
+    "dev": "dev-shared",
+    "qa": "qa-shared",
+    "prod": "prod-shared"
+  }
+}

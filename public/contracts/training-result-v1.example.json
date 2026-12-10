@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "report": {
+    "schema_version": "1.0",
+    "project_id": "hospitalization-60d",
+    "pipeline_run_ref": "projects/ml-lifecycle-dev/locations/us-central1/pipelineJobs/example-fit",
+    "model_version_id": "centroid-example",
+    "name": "Hospitalization centroid candidate",
+    "artifacts": {
+      "model_uri": "gs://ml-lifecycle-dev-pipeline-runs/pipelines/hospitalization-60d/example-fit/model",
+      "preprocessing_uri": "gs://ml-lifecycle-dev-pipeline-runs/pipelines/hospitalization-60d/example-fit/preprocessing",
+      "manifest_uri": "gs://ml-lifecycle-dev-pipeline-runs/pipelines/hospitalization-60d/example-fit/artifacts.json",
+      "manifest_generation": "1796586014428007",
+      "input_schema_uri": "gs://ml-lifecycle-dev-pipeline-runs/pipelines/hospitalization-60d/example-fit/input-schema",
+      "output_schema_uri": "gs://ml-lifecycle-dev-pipeline-runs/pipelines/hospitalization-60d/example-fit/output-schema"
+    },
+    "runtime": {
+      "framework": "nearest-centroid",
+      "environment_uri": "gs://ml-lifecycle-dev-pipeline-runs/pipelines/hospitalization-60d/example-fit/environment"
+    },
+    "training_data": {
+      "dataset_version_id": "gcs-dataset-example",
+      "split_version_id": "gcs-split-example",
+      "target": "hospitalized_60d",
+      "prediction_horizon_days": 60
+    }
+  },
+  "training_metrics": {
+    "rows": 1000,
+    "positives": 143
+  }
+}

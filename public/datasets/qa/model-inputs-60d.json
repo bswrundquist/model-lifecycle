@@ -1,0 +1,100 @@
+{
+  "assignment": {
+    "created_at": "2026-12-07T00:01:01.316000+00:00",
+    "generation": "1796601661311199",
+    "sha256": "c228580f69a94a4123a5ce995879c88e7f90378945b4747db9807bbd769f452b",
+    "uri": "gs://ml-lifecycle-qa-data/hospitalization-60d/assignments/c894afdc0eb629b03a4eb0817fbc55e98eb9186acd481985517ba6d70fe64422/manifest.json"
+  },
+  "audit": {
+    "counts": {
+      "held_out_evaluation": {
+        "first_date": "2026-08-20",
+        "last_date": "2026-08-27",
+        "last_label_date": "2026-10-26",
+        "patients": 62,
+        "positives": 25,
+        "rows": 81
+      },
+      "training": {
+        "first_date": "2026-01-01",
+        "last_date": "2026-01-29",
+        "last_label_date": "2026-03-30",
+        "patients": 363,
+        "positives": 202,
+        "rows": 872
+      },
+      "validation": {
+        "first_date": "2026-05-07",
+        "last_date": "2026-05-14",
+        "last_label_date": "2026-07-13",
+        "patients": 56,
+        "positives": 14,
+        "rows": 75
+      }
+    },
+    "excluded_rows": 0,
+    "exclusions": [],
+    "row_key_overlap": 0,
+    "shared_patients": {
+      "training__held_out_evaluation": 0,
+      "training__validation": 0,
+      "validation__held_out_evaluation": 0
+    },
+    "shared_prediction_dates": {
+      "training__held_out_evaluation": 0,
+      "training__validation": 0,
+      "validation__held_out_evaluation": 0
+    }
+  },
+  "dataset": {
+    "created_at": "2026-12-07T00:00:55.366000+00:00",
+    "generation": "1796601655360925",
+    "sha256": "7f1526295a3c8030d556996e61a15273f36fb98a120a4382521a15199e6111bd",
+    "uri": "gs://ml-lifecycle-qa-data/hospitalization-60d/datasets/7f1526295a3c8030d556996e61a15273f36fb98a120a4382521a15199e6111bd/manifest.json"
+  },
+  "features": [
+    "age_years",
+    "chronic_conditions",
+    "outpatient_visits_90d",
+    "ed_visits_30d",
+    "admissions_90d"
+  ],
+  "format": "model-lifecycle-model-inputs/v1",
+  "manifest": {
+    "created_at": "2026-12-07T00:01:02.537000+00:00",
+    "generation": "1796601662532214",
+    "sha256": "1d75400dc4bc858d48d0210e13665b5c0c87492bd75bea75ddafab4309ccfcbf",
+    "uri": "gs://ml-lifecycle-qa-data/hospitalization-60d/model_input_manifests/c894afdc0eb629b03a4eb0817fbc55e98eb9186acd481985517ba6d70fe64422.json"
+  },
+  "objects": [
+    {
+      "created_at": "2026-12-07T00:01:01.680000+00:00",
+      "event_month": "2026-01-01",
+      "generation": "1796601661661258",
+      "rows": 872,
+      "sha256": "87a0cadc8da0eb627f69116b59a1e3ef99dbe052b880f3f333d41ea522734ea4",
+      "split": "training",
+      "uri": "gs://ml-lifecycle-qa-data/hospitalization-60d/model_inputs/assignment_version=c894afdc0eb629b03a4eb0817fbc55e98eb9186acd481985517ba6d70fe64422/split=training/event_month=2026-01-01/part-00000.parquet"
+    },
+    {
+      "created_at": "2026-12-07T00:01:02.010000+00:00",
+      "event_month": "2026-05-01",
+      "generation": "1796601662005420",
+      "rows": 75,
+      "sha256": "8e434b685a964d0c2307f0de1c6a34136cb62bb0713554534c638ec0d7eab66a",
+      "split": "validation",
+      "uri": "gs://ml-lifecycle-qa-data/hospitalization-60d/model_inputs/assignment_version=c894afdc0eb629b03a4eb0817fbc55e98eb9186acd481985517ba6d70fe64422/split=validation/event_month=2026-05-01/part-00000.parquet"
+    },
+    {
+      "created_at": "2026-12-07T00:01:02.312000+00:00",
+      "event_month": "2026-08-01",
+      "generation": "1796601662307442",
+      "rows": 81,
+      "sha256": "58ae8551d97ae41c99edc66383fbbf15ab90c66dd973b4d706235910e9ad0c0f",
+      "split": "held_out_evaluation",
+      "uri": "gs://ml-lifecycle-qa-data/hospitalization-60d/model_inputs/assignment_version=c894afdc0eb629b03a4eb0817fbc55e98eb9186acd481985517ba6d70fe64422/split=held_out_evaluation/event_month=2026-08-01/part-00000.parquet"
+    }
+  ],
+  "strategy": "patient_time",
+  "target": "hospitalized_60d"
+}

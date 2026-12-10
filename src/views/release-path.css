@@ -1,0 +1,64 @@
+.stage-grid .release-stage {
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+
+.release-stage .stage-heading {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--border);
+}
+
+.release-stage-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-control);
+  background: var(--pale);
+  color: var(--accent);
+}
+
+.release-stage .stage-identity {
+  padding: var(--space-4);
+  margin: 0;
+}
+
+.release-stage .stage-actions {
+  padding: 0 var(--space-4) var(--space-4);
+}
+
+.release-stage .stage-actions:empty {
+  padding: 0;
+}
+
+.release-stage .release-resources {
+  border: 0;
+  border-top: var(--border);
+  border-radius: 0;
+  padding: var(--space-3) var(--space-4);
+}
+
+.release-resources summary {
+  font-size: var(--text-small);
+}
+
+.release-resources .key-values > div {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.release-stage .stage-status {
+  display: inline-block;
+}
+
+.release-evidence {
+  padding: var(--space-4);
+  border: var(--border);
+  border-radius: var(--radius-control);
+  overflow-wrap: anywhere;
+}
+
+.release-evidence h3 {
+  margin-bottom: var(--space-2);
+}

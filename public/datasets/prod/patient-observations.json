@@ -1,0 +1,1819 @@
+{
+  "assignments": [
+    {
+      "audit": {
+        "counts": {
+          "held_out_evaluation": {
+            "first_date": "2026-05-01",
+            "last_date": "2026-10-31",
+            "last_label_date": "2026-11-30",
+            "patients": 80,
+            "positives": 994,
+            "rows": 7104
+          },
+          "training": {
+            "first_date": "2026-05-01",
+            "last_date": "2026-10-31",
+            "last_label_date": "2026-11-30",
+            "patients": 404,
+            "positives": 4489,
+            "rows": 35295
+          },
+          "validation": {
+            "first_date": "2026-05-01",
+            "last_date": "2026-10-31",
+            "last_label_date": "2026-11-30",
+            "patients": 92,
+            "positives": 852,
+            "rows": 7713
+          }
+        },
+        "excluded_rows": 0,
+        "exclusions": [],
+        "row_key_overlap": 0,
+        "shared_patients": {
+          "training__held_out_evaluation": 0,
+          "training__validation": 0,
+          "validation__held_out_evaluation": 0
+        },
+        "shared_prediction_dates": {
+          "training__held_out_evaluation": 184,
+          "training__validation": 184,
+          "validation__held_out_evaluation": 184
+        }
+      },
+      "id": "a529eddba32f383be71c234599eac3135b7363a7808c76ff1e8351f49a14781a",
+      "manifest": {
+        "created_at": "2026-12-07T00:01:24.862000+00:00",
+        "generation": "1796601684855287",
+        "sha256": "f96233abb3ff5505e2cc0bc13ad52141f4f1ca36b2534296d31c5b7148f3e87e",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/assignments/a529eddba32f383be71c234599eac3135b7363a7808c76ff1e8351f49a14781a/manifest.json"
+      },
+      "method": "patient"
+    },
+    {
+      "audit": {
+        "counts": {
+          "held_out_evaluation": {
+            "first_date": "2026-10-01",
+            "last_date": "2026-10-31",
+            "last_label_date": "2026-11-30",
+            "patients": 576,
+            "positives": 1029,
+            "rows": 9408
+          },
+          "training": {
+            "first_date": "2026-05-01",
+            "last_date": "2026-06-30",
+            "last_label_date": "2026-07-30",
+            "patients": 512,
+            "positives": 2101,
+            "rows": 16171
+          },
+          "validation": {
+            "first_date": "2026-08-01",
+            "last_date": "2026-08-31",
+            "last_label_date": "2026-09-30",
+            "patients": 512,
+            "positives": 1053,
+            "rows": 8106
+          }
+        },
+        "excluded_rows": 16427,
+        "exclusions": [
+          {
+            "len": 16427,
+            "reason": "outside_windows"
+          }
+        ],
+        "row_key_overlap": 0,
+        "shared_patients": {
+          "training__held_out_evaluation": 512,
+          "training__validation": 512,
+          "validation__held_out_evaluation": 512
+        },
+        "shared_prediction_dates": {
+          "training__held_out_evaluation": 0,
+          "training__validation": 0,
+          "validation__held_out_evaluation": 0
+        }
+      },
+      "id": "593962f9aac6c1d2c7ae265bf42eae0f72dd8a3edc555ce6104f7869e44c1a8f",
+      "manifest": {
+        "created_at": "2026-12-07T00:01:26.468000+00:00",
+        "generation": "1796601686463656",
+        "sha256": "90c5c528a3476345609ef303957f91d762d4cf7a19db12c3462174eec15fd05d",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/assignments/593962f9aac6c1d2c7ae265bf42eae0f72dd8a3edc555ce6104f7869e44c1a8f/manifest.json"
+      },
+      "method": "time"
+    },
+    {
+      "audit": {
+        "counts": {
+          "held_out_evaluation": {
+            "first_date": "2026-10-01",
+            "last_date": "2026-10-31",
+            "last_label_date": "2026-11-30",
+            "patients": 80,
+            "positives": 186,
+            "rows": 1340
+          },
+          "training": {
+            "first_date": "2026-05-01",
+            "last_date": "2026-06-30",
+            "last_label_date": "2026-07-30",
+            "patients": 363,
+            "positives": 1591,
+            "rows": 11428
+          },
+          "validation": {
+            "first_date": "2026-08-01",
+            "last_date": "2026-08-31",
+            "last_label_date": "2026-09-30",
+            "patients": 78,
+            "positives": 166,
+            "rows": 1222
+          }
+        },
+        "excluded_rows": 36122,
+        "exclusions": [
+          {
+            "len": 16427,
+            "reason": "outside_windows"
+          },
+          {
+            "len": 19695,
+            "reason": "patient_window_mismatch"
+          }
+        ],
+        "row_key_overlap": 0,
+        "shared_patients": {
+          "training__held_out_evaluation": 0,
+          "training__validation": 0,
+          "validation__held_out_evaluation": 0
+        },
+        "shared_prediction_dates": {
+          "training__held_out_evaluation": 0,
+          "training__validation": 0,
+          "validation__held_out_evaluation": 0
+        }
+      },
+      "id": "05d8a1a9edcbb3aff3b487d9710a17136c752c73e9d5d3f0a1e1be1143edda29",
+      "manifest": {
+        "created_at": "2026-12-07T00:01:28.062000+00:00",
+        "generation": "1796601688058184",
+        "sha256": "98c2f33bf23a0ee860c8362b8f8f837048f2d1f549b3bd3c3044ce12b1358f60",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/assignments/05d8a1a9edcbb3aff3b487d9710a17136c752c73e9d5d3f0a1e1be1143edda29/manifest.json"
+      },
+      "method": "patient_time"
+    }
+  ],
+  "dataset": {
+    "created_at": "2026-12-07T00:01:22.769000+00:00",
+    "generation": "1796601682763833",
+    "sha256": "2850e167742803775c0eef0d31724063237ea2b01027c5e8d2d2517b77524946",
+    "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/datasets/2850e167742803775c0eef0d31724063237ea2b01027c5e8d2d2517b77524946/manifest.json"
+  },
+  "definition": {
+    "created_at": "2026-12-07T00:01:23.272000+00:00",
+    "generation": "1796601683266567",
+    "sha256": "6c24ea6b0cd649ccd4bb019fc8009e2f3feb00302bf8e04ac48333b0f3d0b09d",
+    "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/definitions/6c24ea6b0cd649ccd4bb019fc8009e2f3feb00302bf8e04ac48333b0f3d0b09d.json"
+  },
+  "format": "model-lifecycle-gcs/v1",
+  "patient_assignment": {
+    "created_at": "2026-12-07T00:01:23.578000+00:00",
+    "generation": "1796601683572348",
+    "sha256": "0107d11e67dcb5f507302ddafbd37f7731680441df679249a9d4881b5b2d51d8",
+    "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/patient_assignments/0107d11e67dcb5f507302ddafbd37f7731680441df679249a9d4881b5b2d51d8.parquet"
+  },
+  "policy": {
+    "patient_salt": "model-lifecycle/hospitalization-30d/patients-v1",
+    "schema_version": 1,
+    "training_basis_points": 7000,
+    "validation_basis_points": 1500,
+    "windows": {
+      "held_out_evaluation": [
+        "2026-10-01",
+        "2026-10-31"
+      ],
+      "training": [
+        "2026-05-01",
+        "2026-06-30"
+      ],
+      "validation": [
+        "2026-08-01",
+        "2026-08-31"
+      ]
+    }
+  },
+  "registration": {
+    "created_at": "2026-12-07T00:01:29.816000+00:00",
+    "generation": "1796601689810052",
+    "sha256": "84cc10c75de01f0272150ce5e2ba30f5def485244fbeed8dcba6d557dc17ef1f",
+    "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/registrations/84cc10c75de01f0272150ce5e2ba30f5def485244fbeed8dcba6d557dc17ef1f.json"
+  },
+  "snapshot": {
+    "batch": [
+      {
+        "generation": "1796440767669121",
+        "sha256": "d46b66b528bc39e7f7e320aea73e213fc87449401f4e61c7bc365196018bc310",
+        "uri": "gs://ml-lifecycle-shared-model-lifecycle-demo/hospitalization-30d/incoming/batch=2026-10/observations.parquet"
+      }
+    ],
+    "features": [
+      "age_years",
+      "chronic_conditions",
+      "outpatient_visits_90d",
+      "ed_visits_30d",
+      "admissions_90d"
+    ],
+    "format": "model-lifecycle-dataset/v1",
+    "grain": [
+      "patient_id",
+      "prediction_date"
+    ],
+    "labels_through": "2026-11-30",
+    "objects": [
+      {
+        "created_at": "2026-12-07T00:01:17.260000+00:00",
+        "event_date": "2026-05-01",
+        "generation": "1796601677255909",
+        "rows": 171,
+        "sha256": "227c6aa65022de6b18cdec4d892fb56a8a4d6b4438b94dfcda96d9f00c573d7e",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-05-01/part-227c6aa65022de6b18cdec4d892fb56a8a4d6b4438b94dfcda96d9f00c573d7e.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.264000+00:00",
+        "event_date": "2026-05-02",
+        "generation": "1796601677258770",
+        "rows": 299,
+        "sha256": "ec26b494aa77fbd8bc593ebf0f4e985d010015acabac2bf6d69339e27ec2aed9",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-05-02/part-ec26b494aa77fbd8bc593ebf0f4e985d010015acabac2bf6d69339e27ec2aed9.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.260000+00:00",
+        "event_date": "2026-05-03",
+        "generation": "1796601677253770",
+        "rows": 170,
+        "sha256": "32bbab41476ce3f2622377e1be612782674725f74c96f1cf94406216c8ecb8bc",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-05-03/part-32bbab41476ce3f2622377e1be612782674725f74c96f1cf94406216c8ecb8bc.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:16.963000+00:00",
+        "event_date": "2026-05-04",
+        "generation": "1796601676958357",
+        "rows": 427,
+        "sha256": "63d059e61f2f46c998f2327a66bc9567808e0b7b4f376ddebce27db2c251b2cd",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-05-04/part-63d059e61f2f46c998f2327a66bc9567808e0b7b4f376ddebce27db2c251b2cd.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.270000+00:00",
+        "event_date": "2026-05-05",
+        "generation": "1796601677266194",
+        "rows": 171,
+        "sha256": "c68c89c233c193882ef838a2c90873c6ce63a025f6bb7161f0dfca51273a8d4c",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-05-05/part-c68c89c233c193882ef838a2c90873c6ce63a025f6bb7161f0dfca51273a8d4c.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.249000+00:00",
+        "event_date": "2026-05-06",
+        "generation": "1796601677245639",
+        "rows": 298,
+        "sha256": "b3967855fa8698666ca6f5c65d6f94d4b5ec7ffb3e023921bdc03a95af2d8b93",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-05-06/part-b3967855fa8698666ca6f5c65d6f94d4b5ec7ffb3e023921bdc03a95af2d8b93.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.170000+00:00",
+        "event_date": "2026-05-07",
+        "generation": "1796601677165050",
+        "rows": 171,
+        "sha256": "ce5bc80cd282f5319d7c67986bc23e46f2bb390197f09de49245a95e825c1612",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-05-07/part-ce5bc80cd282f5319d7c67986bc23e46f2bb390197f09de49245a95e825c1612.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.140000+00:00",
+        "event_date": "2026-05-08",
+        "generation": "1796601677136198",
+        "rows": 427,
+        "sha256": "bc6e266249d72158bbd87d7a128536d2be28fd43d26877782258bad38f63cbe6",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-05-08/part-bc6e266249d72158bbd87d7a128536d2be28fd43d26877782258bad38f63cbe6.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.121000+00:00",
+        "event_date": "2026-05-09",
+        "generation": "1796601677116023",
+        "rows": 170,
+        "sha256": "1b2e558016b2663475a2b408a0e086ec2466d750d17dc4b0d12d6f58a509ed52",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-05-09/part-1b2e558016b2663475a2b408a0e086ec2466d750d17dc4b0d12d6f58a509ed52.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.277000+00:00",
+        "event_date": "2026-05-10",
+        "generation": "1796601677271947",
+        "rows": 299,
+        "sha256": "0b43d32f66eb54769e38a465cccd7997d94fc2e8ef555eaaca1255189b77a2e6",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-05-10/part-0b43d32f66eb54769e38a465cccd7997d94fc2e8ef555eaaca1255189b77a2e6.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.046000+00:00",
+        "event_date": "2026-05-11",
+        "generation": "1796601677035903",
+        "rows": 171,
+        "sha256": "d956a38ee805d8ee1159233f14fe3b7a9c753d191d11d08f47a44a2a643ad7da",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-05-11/part-d956a38ee805d8ee1159233f14fe3b7a9c753d191d11d08f47a44a2a643ad7da.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.255000+00:00",
+        "event_date": "2026-05-12",
+        "generation": "1796601677249957",
+        "rows": 426,
+        "sha256": "1328748b3e43280230b7343de60d73345528afb0a5fe4cde2aecffc1cb4d2e0f",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-05-12/part-1328748b3e43280230b7343de60d73345528afb0a5fe4cde2aecffc1cb4d2e0f.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.284000+00:00",
+        "event_date": "2026-05-13",
+        "generation": "1796601677279078",
+        "rows": 171,
+        "sha256": "f2113d55cb2e88621e90852b3d5693f3b8f870f9ddc185e40dd6515a56ac764b",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-05-13/part-f2113d55cb2e88621e90852b3d5693f3b8f870f9ddc185e40dd6515a56ac764b.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.387000+00:00",
+        "event_date": "2026-05-14",
+        "generation": "1796601677383893",
+        "rows": 299,
+        "sha256": "f4706c03056c7e31e5457edea9287eff4462215b54b2f1c61b0886efd356aec2",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-05-14/part-f4706c03056c7e31e5457edea9287eff4462215b54b2f1c61b0886efd356aec2.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.433000+00:00",
+        "event_date": "2026-05-15",
+        "generation": "1796601677428463",
+        "rows": 170,
+        "sha256": "65aec7351239127592b2e14b8a2ea66e5df3ccf033504c36f453f9f2a0f23f8d",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-05-15/part-65aec7351239127592b2e14b8a2ea66e5df3ccf033504c36f453f9f2a0f23f8d.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.462000+00:00",
+        "event_date": "2026-05-16",
+        "generation": "1796601677457351",
+        "rows": 427,
+        "sha256": "a4bf68ef5a42d31a5145d583c688eddc02ca4c7fab69a3c7689b22c065b08793",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-05-16/part-a4bf68ef5a42d31a5145d583c688eddc02ca4c7fab69a3c7689b22c065b08793.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.543000+00:00",
+        "event_date": "2026-05-17",
+        "generation": "1796601677537928",
+        "rows": 171,
+        "sha256": "2595a1304f886e9ac49e1e8990442860c71158d73cc0cc10ef91e496e3661ff4",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-05-17/part-2595a1304f886e9ac49e1e8990442860c71158d73cc0cc10ef91e496e3661ff4.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.570000+00:00",
+        "event_date": "2026-05-18",
+        "generation": "1796601677565663",
+        "rows": 298,
+        "sha256": "5146a20bcd3c5e53ef5724e3253374b6f7b655f2a6d934b0b0ea8524f6576d04",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-05-18/part-5146a20bcd3c5e53ef5724e3253374b6f7b655f2a6d934b0b0ea8524f6576d04.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.576000+00:00",
+        "event_date": "2026-05-19",
+        "generation": "1796601677569569",
+        "rows": 171,
+        "sha256": "47014c243ccd393178f5faec50498ab6f03e28332185b44d7c7ab586c9988166",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-05-19/part-47014c243ccd393178f5faec50498ab6f03e28332185b44d7c7ab586c9988166.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.575000+00:00",
+        "event_date": "2026-05-20",
+        "generation": "1796601677567403",
+        "rows": 427,
+        "sha256": "bd76a1084ba594e3bd225c8190ab2dc573a7555f77dd19c88cbb32f3bee95f7a",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-05-20/part-bd76a1084ba594e3bd225c8190ab2dc573a7555f77dd19c88cbb32f3bee95f7a.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.581000+00:00",
+        "event_date": "2026-05-21",
+        "generation": "1796601677577187",
+        "rows": 170,
+        "sha256": "6e50839ebb29b00550e65a1b6496c0f889a2d11d1d59d983dc7e83408a90a201",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-05-21/part-6e50839ebb29b00550e65a1b6496c0f889a2d11d1d59d983dc7e83408a90a201.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.598000+00:00",
+        "event_date": "2026-05-22",
+        "generation": "1796601677592767",
+        "rows": 299,
+        "sha256": "9299569bf4847deccff49ade9a2b748503f38d6f324d933c92f960038dd0346b",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-05-22/part-9299569bf4847deccff49ade9a2b748503f38d6f324d933c92f960038dd0346b.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.620000+00:00",
+        "event_date": "2026-05-23",
+        "generation": "1796601677615715",
+        "rows": 171,
+        "sha256": "64874b9406a8e4fb90ec1b568f12f9c9b1db22c650b550b316238c751efc5601",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-05-23/part-64874b9406a8e4fb90ec1b568f12f9c9b1db22c650b550b316238c751efc5601.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.594000+00:00",
+        "event_date": "2026-05-24",
+        "generation": "1796601677589688",
+        "rows": 426,
+        "sha256": "22ff15394ae2f54f2f21aa24c3fcbff3b715a8d2ef71f75e0e9d6a239d32f18d",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-05-24/part-22ff15394ae2f54f2f21aa24c3fcbff3b715a8d2ef71f75e0e9d6a239d32f18d.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.608000+00:00",
+        "event_date": "2026-05-25",
+        "generation": "1796601677603382",
+        "rows": 171,
+        "sha256": "675cba3706510fc050d6319921666124b0ff34e94bb064d7cc5334078fe6049f",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-05-25/part-675cba3706510fc050d6319921666124b0ff34e94bb064d7cc5334078fe6049f.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.701000+00:00",
+        "event_date": "2026-05-26",
+        "generation": "1796601677696228",
+        "rows": 299,
+        "sha256": "df4d226defac5efc465340e91f30deda9747ad32f4d6260bfc7fa2f87981c12f",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-05-26/part-df4d226defac5efc465340e91f30deda9747ad32f4d6260bfc7fa2f87981c12f.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.761000+00:00",
+        "event_date": "2026-05-27",
+        "generation": "1796601677752319",
+        "rows": 170,
+        "sha256": "d119983ac721558eed9c272499ef3fcbaa1ccf5db237177a40bd97ae9fd861f5",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-05-27/part-d119983ac721558eed9c272499ef3fcbaa1ccf5db237177a40bd97ae9fd861f5.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.815000+00:00",
+        "event_date": "2026-05-28",
+        "generation": "1796601677810416",
+        "rows": 427,
+        "sha256": "b0ba548827b92aada614e2de70f1498354980c7d17730de0df8ea7b985d41b19",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-05-28/part-b0ba548827b92aada614e2de70f1498354980c7d17730de0df8ea7b985d41b19.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.846000+00:00",
+        "event_date": "2026-05-29",
+        "generation": "1796601677841806",
+        "rows": 171,
+        "sha256": "67c6d27ddfdde46b8dc8ef48b1c1d729c274768f1cdba76c5ac4299cd6c27da3",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-05-29/part-67c6d27ddfdde46b8dc8ef48b1c1d729c274768f1cdba76c5ac4299cd6c27da3.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.912000+00:00",
+        "event_date": "2026-05-30",
+        "generation": "1796601677907513",
+        "rows": 298,
+        "sha256": "4cc533e5bb0f006c3922bd94b9857d1bd6fd9fcae05d2288fb1fbee5c32bf31c",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-05-30/part-4cc533e5bb0f006c3922bd94b9857d1bd6fd9fcae05d2288fb1fbee5c32bf31c.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.900000+00:00",
+        "event_date": "2026-05-31",
+        "generation": "1796601677895246",
+        "rows": 171,
+        "sha256": "5aa1bdfd28dd15b6301c98df11763599ea93d3c7953b29cffdd0d30dc7ca9ff1",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-05-31/part-5aa1bdfd28dd15b6301c98df11763599ea93d3c7953b29cffdd0d30dc7ca9ff1.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.907000+00:00",
+        "event_date": "2026-06-01",
+        "generation": "1796601677895479",
+        "rows": 427,
+        "sha256": "177c74b86b750cbb55cff249771a84f4572e95d14da01b3462eb31c0b9db7b10",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-06-01/part-177c74b86b750cbb55cff249771a84f4572e95d14da01b3462eb31c0b9db7b10.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.913000+00:00",
+        "event_date": "2026-06-02",
+        "generation": "1796601677907837",
+        "rows": 170,
+        "sha256": "95117ac4bfa638759451c737d1c1a084517d1b09b1448cea3b87d7d71edc6ee2",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-06-02/part-95117ac4bfa638759451c737d1c1a084517d1b09b1448cea3b87d7d71edc6ee2.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.928000+00:00",
+        "event_date": "2026-06-03",
+        "generation": "1796601677923794",
+        "rows": 299,
+        "sha256": "27bd47e0d22a9ccc1e28bc8c9059d6e77269526fc8af2365dfc698f1db62ea3d",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-06-03/part-27bd47e0d22a9ccc1e28bc8c9059d6e77269526fc8af2365dfc698f1db62ea3d.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.913000+00:00",
+        "event_date": "2026-06-04",
+        "generation": "1796601677907453",
+        "rows": 171,
+        "sha256": "f55a4de05deece30576fae0d3c82782b27084cbae62cbfc5834abcf4c78a22ca",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-06-04/part-f55a4de05deece30576fae0d3c82782b27084cbae62cbfc5834abcf4c78a22ca.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.950000+00:00",
+        "event_date": "2026-06-05",
+        "generation": "1796601677946266",
+        "rows": 426,
+        "sha256": "ba02cb7ea25457184dcf95c25ae013df90519946df4b518eb2a0329f1b7d87b1",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-06-05/part-ba02cb7ea25457184dcf95c25ae013df90519946df4b518eb2a0329f1b7d87b1.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:17.947000+00:00",
+        "event_date": "2026-06-06",
+        "generation": "1796601677939791",
+        "rows": 171,
+        "sha256": "98a17e76b14469fd3aa268f3842940317da29887135872956c8e3220a5d6d227",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-06-06/part-98a17e76b14469fd3aa268f3842940317da29887135872956c8e3220a5d6d227.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.019000+00:00",
+        "event_date": "2026-06-07",
+        "generation": "1796601678014767",
+        "rows": 299,
+        "sha256": "f3aa8eb9cba147b864950d429d904a2ff842a0f5f06e782967eb2faac4b444b9",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-06-07/part-f3aa8eb9cba147b864950d429d904a2ff842a0f5f06e782967eb2faac4b444b9.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.091000+00:00",
+        "event_date": "2026-06-08",
+        "generation": "1796601678085393",
+        "rows": 170,
+        "sha256": "8e673284bfab72fd0ed2e9aa420fbf59eeaf836fc708d11a867768f5d31067d1",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-06-08/part-8e673284bfab72fd0ed2e9aa420fbf59eeaf836fc708d11a867768f5d31067d1.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.150000+00:00",
+        "event_date": "2026-06-09",
+        "generation": "1796601678145032",
+        "rows": 427,
+        "sha256": "e8d7315e918f9a745b3d70b24fe5651f92759296902a91eab053fd281004e8a6",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-06-09/part-e8d7315e918f9a745b3d70b24fe5651f92759296902a91eab053fd281004e8a6.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.167000+00:00",
+        "event_date": "2026-06-10",
+        "generation": "1796601678162655",
+        "rows": 171,
+        "sha256": "b0291f4e7faf0a9028b4519ae042147c8d0432937073a4f33955416c79d26428",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-06-10/part-b0291f4e7faf0a9028b4519ae042147c8d0432937073a4f33955416c79d26428.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.256000+00:00",
+        "event_date": "2026-06-11",
+        "generation": "1796601678246220",
+        "rows": 298,
+        "sha256": "f5d8562b9cb92a368178518d4c958ca8d85906796b494ea021f71bce2b09c3b9",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-06-11/part-f5d8562b9cb92a368178518d4c958ca8d85906796b494ea021f71bce2b09c3b9.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.244000+00:00",
+        "event_date": "2026-06-12",
+        "generation": "1796601678239356",
+        "rows": 171,
+        "sha256": "2026d4addeff33871a5dbdb95042be8a068b8fa43bf41c61fcba166bae56a854",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-06-12/part-2026d4addeff33871a5dbdb95042be8a068b8fa43bf41c61fcba166bae56a854.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.237000+00:00",
+        "event_date": "2026-06-13",
+        "generation": "1796601678231830",
+        "rows": 427,
+        "sha256": "59c7c748cfc6a0a05e711a997fe2a121999ac9f8378ea70eb5cf6580ef051b7f",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-06-13/part-59c7c748cfc6a0a05e711a997fe2a121999ac9f8378ea70eb5cf6580ef051b7f.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.250000+00:00",
+        "event_date": "2026-06-14",
+        "generation": "1796601678246032",
+        "rows": 170,
+        "sha256": "e390ec57563c8169cbf9b078b26e781b11e3a65440382f4f765193e315ace4ca",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-06-14/part-e390ec57563c8169cbf9b078b26e781b11e3a65440382f4f765193e315ace4ca.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.236000+00:00",
+        "event_date": "2026-06-15",
+        "generation": "1796601678231568",
+        "rows": 299,
+        "sha256": "796e129d075bb2c6567bfd7dbc36bed96e32395e0e18700710bac24c92ab5aa3",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-06-15/part-796e129d075bb2c6567bfd7dbc36bed96e32395e0e18700710bac24c92ab5aa3.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.254000+00:00",
+        "event_date": "2026-06-16",
+        "generation": "1796601678249555",
+        "rows": 171,
+        "sha256": "23804595842d7a0f545cc822905a18343459a2b7cbb2730a8c13e2f2811a9300",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-06-16/part-23804595842d7a0f545cc822905a18343459a2b7cbb2730a8c13e2f2811a9300.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.291000+00:00",
+        "event_date": "2026-06-17",
+        "generation": "1796601678286226",
+        "rows": 426,
+        "sha256": "d1f1cdb48e6c9a79a15ea6cca625d5853379fd85a37a3bff53d2e2cb95a8790d",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-06-17/part-d1f1cdb48e6c9a79a15ea6cca625d5853379fd85a37a3bff53d2e2cb95a8790d.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.291000+00:00",
+        "event_date": "2026-06-18",
+        "generation": "1796601678286212",
+        "rows": 171,
+        "sha256": "fc0f701ec04ed955b4665ae725ebe500b9fb252229fb91f4540f858162867700",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-06-18/part-fc0f701ec04ed955b4665ae725ebe500b9fb252229fb91f4540f858162867700.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.347000+00:00",
+        "event_date": "2026-06-19",
+        "generation": "1796601678342132",
+        "rows": 299,
+        "sha256": "b5dd0ca2769b0d23b7fcd65d032f0c84e76bf13b584e19aa612ca95b931adfe0",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-06-19/part-b5dd0ca2769b0d23b7fcd65d032f0c84e76bf13b584e19aa612ca95b931adfe0.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.414000+00:00",
+        "event_date": "2026-06-20",
+        "generation": "1796601678409122",
+        "rows": 170,
+        "sha256": "bbc3493d90e536f761d2fae6488422d146fc4d331846b8e47d7c9b6c0e7d4f98",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-06-20/part-bbc3493d90e536f761d2fae6488422d146fc4d331846b8e47d7c9b6c0e7d4f98.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.467000+00:00",
+        "event_date": "2026-06-21",
+        "generation": "1796601678462726",
+        "rows": 427,
+        "sha256": "4a1d4f3cddd140ca5b604a2ba7376501a6c7e0c4d0459f039da94e6dea52dea6",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-06-21/part-4a1d4f3cddd140ca5b604a2ba7376501a6c7e0c4d0459f039da94e6dea52dea6.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.499000+00:00",
+        "event_date": "2026-06-22",
+        "generation": "1796601678494182",
+        "rows": 171,
+        "sha256": "6d6470d8eddf4c047e26a661d30dabb072239207b576bc845c386166eb9e6a28",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-06-22/part-6d6470d8eddf4c047e26a661d30dabb072239207b576bc845c386166eb9e6a28.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.567000+00:00",
+        "event_date": "2026-06-23",
+        "generation": "1796601678560371",
+        "rows": 298,
+        "sha256": "1a286f89afc1ad7d215a842ec3fed07cf70abd40ca48f9e98c77390f56b381ed",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-06-23/part-1a286f89afc1ad7d215a842ec3fed07cf70abd40ca48f9e98c77390f56b381ed.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.574000+00:00",
+        "event_date": "2026-06-24",
+        "generation": "1796601678569576",
+        "rows": 171,
+        "sha256": "1c0c36b7a1deda257b026f57eb51935b1525436a430e4f8a76b5e75a7f7e1e28",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-06-24/part-1c0c36b7a1deda257b026f57eb51935b1525436a430e4f8a76b5e75a7f7e1e28.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.581000+00:00",
+        "event_date": "2026-06-25",
+        "generation": "1796601678576460",
+        "rows": 427,
+        "sha256": "4b09a3695b06728d9da05745e9f57a9299ed302e8eb8108747e620bbbfd97c17",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-06-25/part-4b09a3695b06728d9da05745e9f57a9299ed302e8eb8108747e620bbbfd97c17.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.586000+00:00",
+        "event_date": "2026-06-26",
+        "generation": "1796601678581163",
+        "rows": 170,
+        "sha256": "b502f2addd23188464f7de343b99aff437c7ed19670c13183b7ad1d248b48150",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-06-26/part-b502f2addd23188464f7de343b99aff437c7ed19670c13183b7ad1d248b48150.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.569000+00:00",
+        "event_date": "2026-06-27",
+        "generation": "1796601678564572",
+        "rows": 299,
+        "sha256": "92835b6652ba01d371d346c0139de251bab3ad7016068e45f833e9136398a570",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-06-27/part-92835b6652ba01d371d346c0139de251bab3ad7016068e45f833e9136398a570.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.581000+00:00",
+        "event_date": "2026-06-28",
+        "generation": "1796601678577800",
+        "rows": 171,
+        "sha256": "beafc9bf55208fad8bf31a6d5b4998acfacc622350eb73b17ae49ab00921bf53",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-06-28/part-beafc9bf55208fad8bf31a6d5b4998acfacc622350eb73b17ae49ab00921bf53.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.607000+00:00",
+        "event_date": "2026-06-29",
+        "generation": "1796601678602194",
+        "rows": 426,
+        "sha256": "aa7bbe148cf0f0aa4923e4d8e2a3b07ce8a5df5b49a0b690b77ada4e69fd214e",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-06-29/part-aa7bbe148cf0f0aa4923e4d8e2a3b07ce8a5df5b49a0b690b77ada4e69fd214e.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.629000+00:00",
+        "event_date": "2026-06-30",
+        "generation": "1796601678623759",
+        "rows": 171,
+        "sha256": "49101c2fb56e229edb73687fddfe44826bbd89782e036caa86439049c077cab0",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-06-30/part-49101c2fb56e229edb73687fddfe44826bbd89782e036caa86439049c077cab0.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.677000+00:00",
+        "event_date": "2026-07-01",
+        "generation": "1796601678671501",
+        "rows": 299,
+        "sha256": "d8c61f9eea4ee17a47ca900a91eebc6208d012adb486afd6a475fc72572c3dc2",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-07-01/part-d8c61f9eea4ee17a47ca900a91eebc6208d012adb486afd6a475fc72572c3dc2.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.729000+00:00",
+        "event_date": "2026-07-02",
+        "generation": "1796601678724456",
+        "rows": 170,
+        "sha256": "7f836077ddf16520d677d7040976f6ecddccfa9d77ff39a257edd65fed3f1834",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-07-02/part-7f836077ddf16520d677d7040976f6ecddccfa9d77ff39a257edd65fed3f1834.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.819000+00:00",
+        "event_date": "2026-07-03",
+        "generation": "1796601678813438",
+        "rows": 427,
+        "sha256": "dc7b7bcd5684c84a4f16903d5b39f157ee39e6b58f3ccf446a59674674860744",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-07-03/part-dc7b7bcd5684c84a4f16903d5b39f157ee39e6b58f3ccf446a59674674860744.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.807000+00:00",
+        "event_date": "2026-07-04",
+        "generation": "1796601678803239",
+        "rows": 171,
+        "sha256": "a16e3ca5628e151208bb7845183ea16dc05bbac35034fb68ff34ee278f3a9b09",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-07-04/part-a16e3ca5628e151208bb7845183ea16dc05bbac35034fb68ff34ee278f3a9b09.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.908000+00:00",
+        "event_date": "2026-07-05",
+        "generation": "1796601678903329",
+        "rows": 298,
+        "sha256": "ab140a2e14b08c52b7944578dc9d5a204700f23d8e0e2ceff76c9a488e679a35",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-07-05/part-ab140a2e14b08c52b7944578dc9d5a204700f23d8e0e2ceff76c9a488e679a35.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.922000+00:00",
+        "event_date": "2026-07-06",
+        "generation": "1796601678916753",
+        "rows": 171,
+        "sha256": "0e741a53fba6b0f120ff587d12a4785f0b6d726065ddfbae8f381e7fa7030856",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-07-06/part-0e741a53fba6b0f120ff587d12a4785f0b6d726065ddfbae8f381e7fa7030856.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.913000+00:00",
+        "event_date": "2026-07-07",
+        "generation": "1796601678908686",
+        "rows": 427,
+        "sha256": "9327ce5283dfb4ea13f9a23996d15d489876fa76d3bf4a76899f41bf9c876439",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-07-07/part-9327ce5283dfb4ea13f9a23996d15d489876fa76d3bf4a76899f41bf9c876439.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.912000+00:00",
+        "event_date": "2026-07-08",
+        "generation": "1796601678908297",
+        "rows": 170,
+        "sha256": "7cefd342869cacd7bbd98aa714b93bd3ff800eb76b667b6837ae265c5dd46670",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-07-08/part-7cefd342869cacd7bbd98aa714b93bd3ff800eb76b667b6837ae265c5dd46670.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.921000+00:00",
+        "event_date": "2026-07-09",
+        "generation": "1796601678916170",
+        "rows": 299,
+        "sha256": "36b8ff18fbdbca4a9519141875bc4f80bb72a50cb3ccd07480a480b441fa1097",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-07-09/part-36b8ff18fbdbca4a9519141875bc4f80bb72a50cb3ccd07480a480b441fa1097.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.920000+00:00",
+        "event_date": "2026-07-10",
+        "generation": "1796601678914589",
+        "rows": 171,
+        "sha256": "1dac405bf077ad6ebae52c062cb3c1767350f2b0484abd7ba9f6a7ff5561f3a9",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-07-10/part-1dac405bf077ad6ebae52c062cb3c1767350f2b0484abd7ba9f6a7ff5561f3a9.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.915000+00:00",
+        "event_date": "2026-07-11",
+        "generation": "1796601678909697",
+        "rows": 426,
+        "sha256": "67623385f1d626fa212421f4bc4e78bbc0025e02e7fae9d310b019fba11baf40",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-07-11/part-67623385f1d626fa212421f4bc4e78bbc0025e02e7fae9d310b019fba11baf40.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:18.943000+00:00",
+        "event_date": "2026-07-12",
+        "generation": "1796601678938954",
+        "rows": 171,
+        "sha256": "d3ae630eabb72d638671ea160a3e5db25777cfe93a673785563eadb068f51160",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-07-12/part-d3ae630eabb72d638671ea160a3e5db25777cfe93a673785563eadb068f51160.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.005000+00:00",
+        "event_date": "2026-07-13",
+        "generation": "1796601679001629",
+        "rows": 299,
+        "sha256": "39601299af556dcb42f78aafa2056489c41a2904a611293d3c8191af1bf8d3d3",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-07-13/part-39601299af556dcb42f78aafa2056489c41a2904a611293d3c8191af1bf8d3d3.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.053000+00:00",
+        "event_date": "2026-07-14",
+        "generation": "1796601679048497",
+        "rows": 170,
+        "sha256": "1823fd074c2fb6cadf81f5bbbd47688dbf259ebc841adbd95b2464b4bdc5d54e",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-07-14/part-1823fd074c2fb6cadf81f5bbbd47688dbf259ebc841adbd95b2464b4bdc5d54e.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.125000+00:00",
+        "event_date": "2026-07-15",
+        "generation": "1796601679122301",
+        "rows": 427,
+        "sha256": "8e86f12f9ee862ab19e7397b06562c9404a294bafc3093b96e0914d70cce5e09",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-07-15/part-8e86f12f9ee862ab19e7397b06562c9404a294bafc3093b96e0914d70cce5e09.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.131000+00:00",
+        "event_date": "2026-07-16",
+        "generation": "1796601679127035",
+        "rows": 171,
+        "sha256": "e3b9737821b20ba666d612a6290eac5d493048ac14e0f8556d85f0a71b1ada8d",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-07-16/part-e3b9737821b20ba666d612a6290eac5d493048ac14e0f8556d85f0a71b1ada8d.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.214000+00:00",
+        "event_date": "2026-07-17",
+        "generation": "1796601679209587",
+        "rows": 298,
+        "sha256": "7f969c799c667f0e0984ee7f4a4f30a89358ce7ee7787ed518ce1e96b6c730cb",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-07-17/part-7f969c799c667f0e0984ee7f4a4f30a89358ce7ee7787ed518ce1e96b6c730cb.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.239000+00:00",
+        "event_date": "2026-07-18",
+        "generation": "1796601679232200",
+        "rows": 171,
+        "sha256": "02e4d6c579947064a74a2d6563b2b6b04eff1432007d7c0fde628caf6598012a",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-07-18/part-02e4d6c579947064a74a2d6563b2b6b04eff1432007d7c0fde628caf6598012a.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.248000+00:00",
+        "event_date": "2026-07-19",
+        "generation": "1796601679243604",
+        "rows": 427,
+        "sha256": "807de47b293888e231408d54c481d77816d3a65b9bd7ee33bb1067e8d524507b",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-07-19/part-807de47b293888e231408d54c481d77816d3a65b9bd7ee33bb1067e8d524507b.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.233000+00:00",
+        "event_date": "2026-07-20",
+        "generation": "1796601679228948",
+        "rows": 170,
+        "sha256": "62b4e17803583a082c74b2c21effcbe3d2eb49603dbc9e56793b32c3eba5a289",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-07-20/part-62b4e17803583a082c74b2c21effcbe3d2eb49603dbc9e56793b32c3eba5a289.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.245000+00:00",
+        "event_date": "2026-07-21",
+        "generation": "1796601679239811",
+        "rows": 299,
+        "sha256": "84c54ee547d44b55eb4f15c37c43e06bad001866849ef1a23646b6cb174dac29",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-07-21/part-84c54ee547d44b55eb4f15c37c43e06bad001866849ef1a23646b6cb174dac29.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.241000+00:00",
+        "event_date": "2026-07-22",
+        "generation": "1796601679234766",
+        "rows": 171,
+        "sha256": "d37d4496916f4580a73a8d4399082208d862c2745fd5f7e2586c39559f674a55",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-07-22/part-d37d4496916f4580a73a8d4399082208d862c2745fd5f7e2586c39559f674a55.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.253000+00:00",
+        "event_date": "2026-07-23",
+        "generation": "1796601679248324",
+        "rows": 426,
+        "sha256": "e2e9034808d33e6570d07478f873c1e7c363caa94fcb1caecddd70834132def9",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-07-23/part-e2e9034808d33e6570d07478f873c1e7c363caa94fcb1caecddd70834132def9.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.276000+00:00",
+        "event_date": "2026-07-24",
+        "generation": "1796601679270265",
+        "rows": 171,
+        "sha256": "9f1d50f421cae30bbae26074809e536a0fc716737a8f814e1acb1940e3325240",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-07-24/part-9f1d50f421cae30bbae26074809e536a0fc716737a8f814e1acb1940e3325240.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.320000+00:00",
+        "event_date": "2026-07-25",
+        "generation": "1796601679314721",
+        "rows": 299,
+        "sha256": "829231da7ef627af52c93fb39ad6d764740c6b616aa007a5bca272df54f30730",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-07-25/part-829231da7ef627af52c93fb39ad6d764740c6b616aa007a5bca272df54f30730.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.377000+00:00",
+        "event_date": "2026-07-26",
+        "generation": "1796601679372194",
+        "rows": 170,
+        "sha256": "a096158f3e6314980fc0b60028e92821984abb569a85615a027f2ceec678fec5",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-07-26/part-a096158f3e6314980fc0b60028e92821984abb569a85615a027f2ceec678fec5.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.435000+00:00",
+        "event_date": "2026-07-27",
+        "generation": "1796601679430268",
+        "rows": 427,
+        "sha256": "c3ac4f3a6da58abf2a4767751b7dd106a15ad97416da7b16b4a972c787de5669",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-07-27/part-c3ac4f3a6da58abf2a4767751b7dd106a15ad97416da7b16b4a972c787de5669.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.439000+00:00",
+        "event_date": "2026-07-28",
+        "generation": "1796601679435519",
+        "rows": 171,
+        "sha256": "a63a0fcc224fee45057ab078a42075531a84e60271c970debdf154e0c431a17f",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-07-28/part-a63a0fcc224fee45057ab078a42075531a84e60271c970debdf154e0c431a17f.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.537000+00:00",
+        "event_date": "2026-07-29",
+        "generation": "1796601679532310",
+        "rows": 298,
+        "sha256": "f12e7488871bb09669acd2193c972375ac2c4342471d036c061a43d6c961f03d",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-07-29/part-f12e7488871bb09669acd2193c972375ac2c4342471d036c061a43d6c961f03d.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.558000+00:00",
+        "event_date": "2026-07-30",
+        "generation": "1796601679554540",
+        "rows": 171,
+        "sha256": "00d6eef1dd303ae5cab4038d5b64c03bf818e78ad12ce8141bb08dac9dccaeb1",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-07-30/part-00d6eef1dd303ae5cab4038d5b64c03bf818e78ad12ce8141bb08dac9dccaeb1.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.568000+00:00",
+        "event_date": "2026-07-31",
+        "generation": "1796601679562987",
+        "rows": 427,
+        "sha256": "fc1c09ed1e6409685fc47d96568f29dcec4850af22cdf6016073b0ecef8128d7",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-07-31/part-fc1c09ed1e6409685fc47d96568f29dcec4850af22cdf6016073b0ecef8128d7.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.553000+00:00",
+        "event_date": "2026-08-01",
+        "generation": "1796601679548628",
+        "rows": 170,
+        "sha256": "ad4ee8dcdcb6e8dcc3269bba0741b966b931e763f94d236336e91112acea2728",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-08-01/part-ad4ee8dcdcb6e8dcc3269bba0741b966b931e763f94d236336e91112acea2728.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.567000+00:00",
+        "event_date": "2026-08-02",
+        "generation": "1796601679562413",
+        "rows": 299,
+        "sha256": "0ae33c6351e92a6f47b38e35555d3827f8103cd21652ff59395ab7a3228f905b",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-08-02/part-0ae33c6351e92a6f47b38e35555d3827f8103cd21652ff59395ab7a3228f905b.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.574000+00:00",
+        "event_date": "2026-08-03",
+        "generation": "1796601679565105",
+        "rows": 171,
+        "sha256": "b0a1f93b605bac116fd1bee69dac64d826ca883c84316d4221a34f2f5ecefe7c",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-08-03/part-b0a1f93b605bac116fd1bee69dac64d826ca883c84316d4221a34f2f5ecefe7c.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.577000+00:00",
+        "event_date": "2026-08-04",
+        "generation": "1796601679572342",
+        "rows": 426,
+        "sha256": "d70477b1cc2d97a67d97ab3a98c9bfb5812f07be6414bb96d9f293812c7fa9b2",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-08-04/part-d70477b1cc2d97a67d97ab3a98c9bfb5812f07be6414bb96d9f293812c7fa9b2.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.607000+00:00",
+        "event_date": "2026-08-05",
+        "generation": "1796601679601421",
+        "rows": 171,
+        "sha256": "7edff9acd01a8808d15b5eb012e42307fba510178c6cb9b46064007baa754ae2",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-08-05/part-7edff9acd01a8808d15b5eb012e42307fba510178c6cb9b46064007baa754ae2.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.643000+00:00",
+        "event_date": "2026-08-06",
+        "generation": "1796601679637816",
+        "rows": 299,
+        "sha256": "e08b85f06025734f285846b9295664ca93985d91d1f68bd48f66ac9a202838c1",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-08-06/part-e08b85f06025734f285846b9295664ca93985d91d1f68bd48f66ac9a202838c1.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.699000+00:00",
+        "event_date": "2026-08-07",
+        "generation": "1796601679695111",
+        "rows": 170,
+        "sha256": "3b77838b1020c3b21e99f09b70cd53247166646d184b577d28f2e41d6306e3a0",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-08-07/part-3b77838b1020c3b21e99f09b70cd53247166646d184b577d28f2e41d6306e3a0.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.756000+00:00",
+        "event_date": "2026-08-08",
+        "generation": "1796601679752226",
+        "rows": 427,
+        "sha256": "92952e842be6798cfd2a80fb0f2947ef8aefa435f0fba6721ab9d6b29bf48bbb",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-08-08/part-92952e842be6798cfd2a80fb0f2947ef8aefa435f0fba6721ab9d6b29bf48bbb.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.750000+00:00",
+        "event_date": "2026-08-09",
+        "generation": "1796601679744520",
+        "rows": 171,
+        "sha256": "a31dd78ebb42e4fc6a2907b16fc9aeddd378246c874742919c23c75cfdfb68db",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-08-09/part-a31dd78ebb42e4fc6a2907b16fc9aeddd378246c874742919c23c75cfdfb68db.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.851000+00:00",
+        "event_date": "2026-08-10",
+        "generation": "1796601679847631",
+        "rows": 298,
+        "sha256": "cdf1fa23ba6fddcc4a07932229e947352d8100f20328ad5cb34652b29ed8ca69",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-08-10/part-cdf1fa23ba6fddcc4a07932229e947352d8100f20328ad5cb34652b29ed8ca69.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.860000+00:00",
+        "event_date": "2026-08-11",
+        "generation": "1796601679855909",
+        "rows": 171,
+        "sha256": "c03b75b941fce1cd1b4d02c579448bd6cb27255aac1fe85ea9e12ed9fed437fa",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-08-11/part-c03b75b941fce1cd1b4d02c579448bd6cb27255aac1fe85ea9e12ed9fed437fa.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.884000+00:00",
+        "event_date": "2026-08-12",
+        "generation": "1796601679879668",
+        "rows": 427,
+        "sha256": "10c8fc327fb29bd5cbd6db3705faa772015a91b6fb7b95af384dd9452dea93d3",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-08-12/part-10c8fc327fb29bd5cbd6db3705faa772015a91b6fb7b95af384dd9452dea93d3.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.897000+00:00",
+        "event_date": "2026-08-13",
+        "generation": "1796601679891620",
+        "rows": 170,
+        "sha256": "aedfe953cfd2da176dfcddfd5d04a39b93e4b43cc159c8d4e93d932b916359d8",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-08-13/part-aedfe953cfd2da176dfcddfd5d04a39b93e4b43cc159c8d4e93d932b916359d8.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.899000+00:00",
+        "event_date": "2026-08-14",
+        "generation": "1796601679893770",
+        "rows": 299,
+        "sha256": "f4a94e2b8597aa5de6aa7af76025b97f1a9ec73dbad2cc67ca5564b3efd150c8",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-08-14/part-f4a94e2b8597aa5de6aa7af76025b97f1a9ec73dbad2cc67ca5564b3efd150c8.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.887000+00:00",
+        "event_date": "2026-08-15",
+        "generation": "1796601679882159",
+        "rows": 171,
+        "sha256": "3d22209450df15e576ffc12894ae57a7adbb7e3b3e8a789933e5a5750e737080",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-08-15/part-3d22209450df15e576ffc12894ae57a7adbb7e3b3e8a789933e5a5750e737080.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.903000+00:00",
+        "event_date": "2026-08-16",
+        "generation": "1796601679898388",
+        "rows": 426,
+        "sha256": "659ad643d2a1b35818d5da3b6be23525b98fb13204a65e07da4f6ddf3defb65e",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-08-16/part-659ad643d2a1b35818d5da3b6be23525b98fb13204a65e07da4f6ddf3defb65e.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.943000+00:00",
+        "event_date": "2026-08-17",
+        "generation": "1796601679939372",
+        "rows": 171,
+        "sha256": "8404f64189c86e6c31f0bfa0f7dacf48f2a128479a0c2c6db2e5d06f653eef83",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-08-17/part-8404f64189c86e6c31f0bfa0f7dacf48f2a128479a0c2c6db2e5d06f653eef83.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:19.975000+00:00",
+        "event_date": "2026-08-18",
+        "generation": "1796601679970848",
+        "rows": 299,
+        "sha256": "8c356920898c8fb9dcb929bd2e9d9f295e3e04abd4c9ff17b456528e6e41736e",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-08-18/part-8c356920898c8fb9dcb929bd2e9d9f295e3e04abd4c9ff17b456528e6e41736e.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.055000+00:00",
+        "event_date": "2026-08-19",
+        "generation": "1796601680049183",
+        "rows": 170,
+        "sha256": "cf9267338a1bcce0f6d0ea29a8c4dfe6d799d41d06fbd6785e90a40a735345c1",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-08-19/part-cf9267338a1bcce0f6d0ea29a8c4dfe6d799d41d06fbd6785e90a40a735345c1.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.068000+00:00",
+        "event_date": "2026-08-20",
+        "generation": "1796601680063964",
+        "rows": 427,
+        "sha256": "115e52f3d06a07fcf11e8a99aeb9586685391287b552a64c1dd004b369064c16",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-08-20/part-115e52f3d06a07fcf11e8a99aeb9586685391287b552a64c1dd004b369064c16.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.079000+00:00",
+        "event_date": "2026-08-21",
+        "generation": "1796601680073483",
+        "rows": 171,
+        "sha256": "3b1b9676765d852c796dad9d050e71855ba2f5322fa78640ba9a280836acd0c8",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-08-21/part-3b1b9676765d852c796dad9d050e71855ba2f5322fa78640ba9a280836acd0c8.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.177000+00:00",
+        "event_date": "2026-08-22",
+        "generation": "1796601680172660",
+        "rows": 298,
+        "sha256": "648115cc4aaec45de22c05ab6c6d9a5238e7fd932e76d1db432bfcf930b7ac0d",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-08-22/part-648115cc4aaec45de22c05ab6c6d9a5238e7fd932e76d1db432bfcf930b7ac0d.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.207000+00:00",
+        "event_date": "2026-08-23",
+        "generation": "1796601680203679",
+        "rows": 171,
+        "sha256": "40cde8aa3cad359da504d07e4dc7849ce7697273c20cd8f3be5b35d5821a0c99",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-08-23/part-40cde8aa3cad359da504d07e4dc7849ce7697273c20cd8f3be5b35d5821a0c99.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.224000+00:00",
+        "event_date": "2026-08-24",
+        "generation": "1796601680215521",
+        "rows": 427,
+        "sha256": "d85db0a66d6551ab5472aea1520008b93baca2ec53da89d7c00ccc77407057ce",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-08-24/part-d85db0a66d6551ab5472aea1520008b93baca2ec53da89d7c00ccc77407057ce.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.239000+00:00",
+        "event_date": "2026-08-25",
+        "generation": "1796601680233508",
+        "rows": 170,
+        "sha256": "160027b6f865ddc14186ddb74acb74926257dca2a38f7ae40c7deb2b78f7ca82",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-08-25/part-160027b6f865ddc14186ddb74acb74926257dca2a38f7ae40c7deb2b78f7ca82.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.214000+00:00",
+        "event_date": "2026-08-26",
+        "generation": "1796601680208694",
+        "rows": 299,
+        "sha256": "ae35a51564096409a876cdb1c933a0ffa7ce57686b4e62533494ac3936231a20",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-08-26/part-ae35a51564096409a876cdb1c933a0ffa7ce57686b4e62533494ac3936231a20.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.230000+00:00",
+        "event_date": "2026-08-27",
+        "generation": "1796601680222905",
+        "rows": 171,
+        "sha256": "c8c4f63dcd56b9da694cac176833efae31bd43614cb9c58a47b8654b5b5c1875",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-08-27/part-c8c4f63dcd56b9da694cac176833efae31bd43614cb9c58a47b8654b5b5c1875.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.253000+00:00",
+        "event_date": "2026-08-28",
+        "generation": "1796601680249204",
+        "rows": 426,
+        "sha256": "cfd68496ba9be60349fa40facb336fcf4e68fe2cfef3744e63aa812fd4734fb6",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-08-28/part-cfd68496ba9be60349fa40facb336fcf4e68fe2cfef3744e63aa812fd4734fb6.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.275000+00:00",
+        "event_date": "2026-08-29",
+        "generation": "1796601680270375",
+        "rows": 171,
+        "sha256": "3812c436eaf8bebceaf474467d230411c9b0b18460ef6e44ee0f277a527afbcb",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-08-29/part-3812c436eaf8bebceaf474467d230411c9b0b18460ef6e44ee0f277a527afbcb.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.306000+00:00",
+        "event_date": "2026-08-30",
+        "generation": "1796601680302310",
+        "rows": 299,
+        "sha256": "c5b1d24af9676502a7e647ac58825a94e071f0fe66c8ac62e333b4c9423ee013",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-08-30/part-c5b1d24af9676502a7e647ac58825a94e071f0fe66c8ac62e333b4c9423ee013.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.372000+00:00",
+        "event_date": "2026-08-31",
+        "generation": "1796601680366990",
+        "rows": 170,
+        "sha256": "c613122780d0d6997cd0b2d85ba9d57ab04a3bbcb6eed1f851f2fb52d5155cd0",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-08-31/part-c613122780d0d6997cd0b2d85ba9d57ab04a3bbcb6eed1f851f2fb52d5155cd0.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.400000+00:00",
+        "event_date": "2026-09-01",
+        "generation": "1796601680395914",
+        "rows": 427,
+        "sha256": "4b03bdcb65fbd343a4378876255fcac03c8cca88a14da42ddcaa824b383c937f",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-09-01/part-4b03bdcb65fbd343a4378876255fcac03c8cca88a14da42ddcaa824b383c937f.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.416000+00:00",
+        "event_date": "2026-09-02",
+        "generation": "1796601680409684",
+        "rows": 171,
+        "sha256": "71531182a4bd7c526338e9da7408b0b9e87806141b00f69c544d0ad06bfdb70d",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-09-02/part-71531182a4bd7c526338e9da7408b0b9e87806141b00f69c544d0ad06bfdb70d.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.494000+00:00",
+        "event_date": "2026-09-03",
+        "generation": "1796601680490565",
+        "rows": 298,
+        "sha256": "fe64741b16f7b776fb529ffd31ce1c569ad6d06f933d887aace58cbfce13871f",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-09-03/part-fe64741b16f7b776fb529ffd31ce1c569ad6d06f933d887aace58cbfce13871f.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.530000+00:00",
+        "event_date": "2026-09-04",
+        "generation": "1796601680525308",
+        "rows": 171,
+        "sha256": "83df689e397981941a9aaa0978edb9a1f594edd84652ffbbab6791260a04ad1a",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-09-04/part-83df689e397981941a9aaa0978edb9a1f594edd84652ffbbab6791260a04ad1a.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.578000+00:00",
+        "event_date": "2026-09-05",
+        "generation": "1796601680573710",
+        "rows": 427,
+        "sha256": "2d849f7cea910be3737ecdb69d2873974446af4f69b273e35a6bb232ee370bdc",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-09-05/part-2d849f7cea910be3737ecdb69d2873974446af4f69b273e35a6bb232ee370bdc.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.557000+00:00",
+        "event_date": "2026-09-06",
+        "generation": "1796601680551671",
+        "rows": 170,
+        "sha256": "5f7eeb7494f4e66f0fff88bd112387baa8d3d3630d337c8a6c82e78cd54cd8d9",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-09-06/part-5f7eeb7494f4e66f0fff88bd112387baa8d3d3630d337c8a6c82e78cd54cd8d9.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.570000+00:00",
+        "event_date": "2026-09-07",
+        "generation": "1796601680566394",
+        "rows": 299,
+        "sha256": "69b4bc1e6a67fe5caded761fbddaf79914bf7445026eb3e52d124b4292377829",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-09-07/part-69b4bc1e6a67fe5caded761fbddaf79914bf7445026eb3e52d124b4292377829.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.558000+00:00",
+        "event_date": "2026-09-08",
+        "generation": "1796601680552468",
+        "rows": 171,
+        "sha256": "18e5a1a229cf3298a6c6cf482e15c58ae09bb05dd8b0b48e706ee15df7e6a3a1",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-09-08/part-18e5a1a229cf3298a6c6cf482e15c58ae09bb05dd8b0b48e706ee15df7e6a3a1.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.570000+00:00",
+        "event_date": "2026-09-09",
+        "generation": "1796601680565266",
+        "rows": 426,
+        "sha256": "c83ed84f4ebca2ce794aa238eda9c66a66d0ebb899a4a4e3cb4b36de682981cc",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-09-09/part-c83ed84f4ebca2ce794aa238eda9c66a66d0ebb899a4a4e3cb4b36de682981cc.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.601000+00:00",
+        "event_date": "2026-09-10",
+        "generation": "1796601680597748",
+        "rows": 171,
+        "sha256": "d2390ed41459d2142fe228a444054e873afa5f04883067216ea48bc6db2d8d45",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-09-10/part-d2390ed41459d2142fe228a444054e873afa5f04883067216ea48bc6db2d8d45.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.617000+00:00",
+        "event_date": "2026-09-11",
+        "generation": "1796601680611772",
+        "rows": 299,
+        "sha256": "61dc868c360ca678cc25f544bdcfd983c67a1d400e316a22cd80e1d36e75f5a0",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-09-11/part-61dc868c360ca678cc25f544bdcfd983c67a1d400e316a22cd80e1d36e75f5a0.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.695000+00:00",
+        "event_date": "2026-09-12",
+        "generation": "1796601680689147",
+        "rows": 170,
+        "sha256": "e4d6e8bd152bf2af0fcdd07c33497c2ce9457d8dced680bd3d77aefd9d029f4b",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-09-12/part-e4d6e8bd152bf2af0fcdd07c33497c2ce9457d8dced680bd3d77aefd9d029f4b.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.718000+00:00",
+        "event_date": "2026-09-13",
+        "generation": "1796601680712557",
+        "rows": 427,
+        "sha256": "302ee2fa8bb73d0fb7c1d6941049ae0ed1d0f3516d2e007394b0a50284adff3b",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-09-13/part-302ee2fa8bb73d0fb7c1d6941049ae0ed1d0f3516d2e007394b0a50284adff3b.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.729000+00:00",
+        "event_date": "2026-09-14",
+        "generation": "1796601680723697",
+        "rows": 171,
+        "sha256": "1466eef6894029531378736dd9cc92c33d4a69480c931a82aa722c94df5cbad2",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-09-14/part-1466eef6894029531378736dd9cc92c33d4a69480c931a82aa722c94df5cbad2.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.827000+00:00",
+        "event_date": "2026-09-15",
+        "generation": "1796601680822290",
+        "rows": 298,
+        "sha256": "513b116a544fc7d0c52e4ba1554140351f1816a4c6819f9fe3fffa9f6adc7042",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-09-15/part-513b116a544fc7d0c52e4ba1554140351f1816a4c6819f9fe3fffa9f6adc7042.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.872000+00:00",
+        "event_date": "2026-09-16",
+        "generation": "1796601680867598",
+        "rows": 171,
+        "sha256": "738336493e2c1bcecec9aa4912b587dda2a2359f0c63bff115702073a0894d42",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-09-16/part-738336493e2c1bcecec9aa4912b587dda2a2359f0c63bff115702073a0894d42.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.883000+00:00",
+        "event_date": "2026-09-17",
+        "generation": "1796601680878457",
+        "rows": 427,
+        "sha256": "18bb875e10e61162c11e15ae3362e4fb53eb82980fad8e71e7e7942ec7dff756",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-09-17/part-18bb875e10e61162c11e15ae3362e4fb53eb82980fad8e71e7e7942ec7dff756.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.880000+00:00",
+        "event_date": "2026-09-18",
+        "generation": "1796601680875975",
+        "rows": 170,
+        "sha256": "22898070b7ba0db892afb83dccad896155beda4eca7fba0867586cb13ebb835d",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-09-18/part-22898070b7ba0db892afb83dccad896155beda4eca7fba0867586cb13ebb835d.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.885000+00:00",
+        "event_date": "2026-09-19",
+        "generation": "1796601680880183",
+        "rows": 299,
+        "sha256": "5fc35f1ca27172c65e64c277ae1181ba9261c85c90ee4a0fcb60cd3ab47a75c5",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-09-19/part-5fc35f1ca27172c65e64c277ae1181ba9261c85c90ee4a0fcb60cd3ab47a75c5.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.889000+00:00",
+        "event_date": "2026-09-20",
+        "generation": "1796601680881802",
+        "rows": 171,
+        "sha256": "4cfeba929a35e1925b4806154c4de7b372860117a6a77e5444f7a66a2019f60e",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-09-20/part-4cfeba929a35e1925b4806154c4de7b372860117a6a77e5444f7a66a2019f60e.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.878000+00:00",
+        "event_date": "2026-09-21",
+        "generation": "1796601680873513",
+        "rows": 426,
+        "sha256": "b4031598ce7417170c2aa322a45d16c0320356251d056ade29ddb75846c28cd9",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-09-21/part-b4031598ce7417170c2aa322a45d16c0320356251d056ade29ddb75846c28cd9.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.952000+00:00",
+        "event_date": "2026-09-22",
+        "generation": "1796601680947101",
+        "rows": 171,
+        "sha256": "0244647bfaaff5e7ed0010b429fe4d05be8bdfd53c2de5ead17a963982930b0f",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-09-22/part-0244647bfaaff5e7ed0010b429fe4d05be8bdfd53c2de5ead17a963982930b0f.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:20.924000+00:00",
+        "event_date": "2026-09-23",
+        "generation": "1796601680919654",
+        "rows": 299,
+        "sha256": "25efd6bfa33bf2ed3979a48fa80343731d3c42b8048a7aaea492eb9f38deec17",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-09-23/part-25efd6bfa33bf2ed3979a48fa80343731d3c42b8048a7aaea492eb9f38deec17.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:21.024000+00:00",
+        "event_date": "2026-09-24",
+        "generation": "1796601681019636",
+        "rows": 170,
+        "sha256": "54618f623cb7fe7521dbc611fe6c4ec7a3326ae0c77a57b29316011f73c404bb",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-09-24/part-54618f623cb7fe7521dbc611fe6c4ec7a3326ae0c77a57b29316011f73c404bb.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:21.029000+00:00",
+        "event_date": "2026-09-25",
+        "generation": "1796601681024819",
+        "rows": 427,
+        "sha256": "e5562ee1366bf83e85ccf022bc2d11f2de3c142cefcfff9914ec44504879dee4",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-09-25/part-e5562ee1366bf83e85ccf022bc2d11f2de3c142cefcfff9914ec44504879dee4.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:21.043000+00:00",
+        "event_date": "2026-09-26",
+        "generation": "1796601681038657",
+        "rows": 171,
+        "sha256": "2421fbbcc67792a3b3bd6be50a29ead702a25ce3533ac0b021b8734a355735cf",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-09-26/part-2421fbbcc67792a3b3bd6be50a29ead702a25ce3533ac0b021b8734a355735cf.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:21.143000+00:00",
+        "event_date": "2026-09-27",
+        "generation": "1796601681139521",
+        "rows": 298,
+        "sha256": "01cc7c28b7ed3073bcee7e94b4a598a067085dcc48a47a70141a5628c2c3e30d",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-09-27/part-01cc7c28b7ed3073bcee7e94b4a598a067085dcc48a47a70141a5628c2c3e30d.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:21.197000+00:00",
+        "event_date": "2026-09-28",
+        "generation": "1796601681190084",
+        "rows": 171,
+        "sha256": "a86d959944151e849b115977def05c33f0fc0dd736d90424b44c88eb3976a619",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-09-28/part-a86d959944151e849b115977def05c33f0fc0dd736d90424b44c88eb3976a619.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:21.197000+00:00",
+        "event_date": "2026-09-29",
+        "generation": "1796601681192652",
+        "rows": 427,
+        "sha256": "822ec7bb79ad03a56dcbae8343898eb3bebcfdfcb40de333866ac878cd083f21",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-09-29/part-822ec7bb79ad03a56dcbae8343898eb3bebcfdfcb40de333866ac878cd083f21.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:21.215000+00:00",
+        "event_date": "2026-09-30",
+        "generation": "1796601681206051",
+        "rows": 170,
+        "sha256": "5fe9ff1654429145df4628e48c6b550c02e5c42bd1305967387980399945d84a",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-09-30/part-5fe9ff1654429145df4628e48c6b550c02e5c42bd1305967387980399945d84a.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:21.849000+00:00",
+        "event_date": "2026-10-01",
+        "generation": "1796601681844338",
+        "rows": 336,
+        "sha256": "91fe005751f50ae12cfd4ec3d3198e47b8ae46fb933fb4dc35434e952f005759",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-10-01/part-91fe005751f50ae12cfd4ec3d3198e47b8ae46fb933fb4dc35434e952f005759.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:21.898000+00:00",
+        "event_date": "2026-10-02",
+        "generation": "1796601681857751",
+        "rows": 192,
+        "sha256": "da3ead432dc8377ba79429d527b9324ca414ce8651a8ab3c9a664a84b2d2851b",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-10-02/part-da3ead432dc8377ba79429d527b9324ca414ce8651a8ab3c9a664a84b2d2851b.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:21.844000+00:00",
+        "event_date": "2026-10-03",
+        "generation": "1796601681838063",
+        "rows": 480,
+        "sha256": "f66ec9ed8c5119e62db9ff900735c22f35cf3874f93ee9997cdc90284e47ca83",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-10-03/part-f66ec9ed8c5119e62db9ff900735c22f35cf3874f93ee9997cdc90284e47ca83.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:21.853000+00:00",
+        "event_date": "2026-10-04",
+        "generation": "1796601681848599",
+        "rows": 192,
+        "sha256": "a7e7111d45b6da3a9dc928bb531d94d370f80ba3913e6865e4feabee52526819",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-10-04/part-a7e7111d45b6da3a9dc928bb531d94d370f80ba3913e6865e4feabee52526819.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:21.878000+00:00",
+        "event_date": "2026-10-05",
+        "generation": "1796601681869385",
+        "rows": 336,
+        "sha256": "8b4f084e27cf301f9fafd4a73cccb2e9706f69b4801d91ca169f3a0ceade50fd",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-10-05/part-8b4f084e27cf301f9fafd4a73cccb2e9706f69b4801d91ca169f3a0ceade50fd.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:21.858000+00:00",
+        "event_date": "2026-10-06",
+        "generation": "1796601681853500",
+        "rows": 192,
+        "sha256": "645e573a9dd06bebc3ea41b1bc462f59af244a90179afd18808e1f3e74c7ebbe",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-10-06/part-645e573a9dd06bebc3ea41b1bc462f59af244a90179afd18808e1f3e74c7ebbe.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:21.853000+00:00",
+        "event_date": "2026-10-07",
+        "generation": "1796601681848883",
+        "rows": 480,
+        "sha256": "1cf5845e1d5fcbe4b28d33360b906bf60bfe9fe9ceb684b70c2272ef732ca2f7",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-10-07/part-1cf5845e1d5fcbe4b28d33360b906bf60bfe9fe9ceb684b70c2272ef732ca2f7.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:21.845000+00:00",
+        "event_date": "2026-10-08",
+        "generation": "1796601681841086",
+        "rows": 192,
+        "sha256": "383d56e7d854aa47d8e1b98e426ec627ab53b202d2e30b6aae62497009b2d888",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-10-08/part-383d56e7d854aa47d8e1b98e426ec627ab53b202d2e30b6aae62497009b2d888.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:21.855000+00:00",
+        "event_date": "2026-10-09",
+        "generation": "1796601681848890",
+        "rows": 336,
+        "sha256": "d97f4d26f0b151b541d94acd6f142296ae6a1559a7b160f996f77fd20efbd0d7",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-10-09/part-d97f4d26f0b151b541d94acd6f142296ae6a1559a7b160f996f77fd20efbd0d7.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:21.854000+00:00",
+        "event_date": "2026-10-10",
+        "generation": "1796601681848800",
+        "rows": 192,
+        "sha256": "3b0a5e16b75ab49ece043f1a8ccceb2803e938256f66f593426275cb8f5f163d",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-10-10/part-3b0a5e16b75ab49ece043f1a8ccceb2803e938256f66f593426275cb8f5f163d.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:22.041000+00:00",
+        "event_date": "2026-10-11",
+        "generation": "1796601682035681",
+        "rows": 480,
+        "sha256": "5d0a3b99e23d9dbdb197256e089660e3a88a645d121ad8a0fc3711c524ee1ddb",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-10-11/part-5d0a3b99e23d9dbdb197256e089660e3a88a645d121ad8a0fc3711c524ee1ddb.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:22.044000+00:00",
+        "event_date": "2026-10-12",
+        "generation": "1796601682038354",
+        "rows": 192,
+        "sha256": "d38d922e41c65cf51e7cc11c263874b450826af19dcceb4fb78a84248aac07c9",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-10-12/part-d38d922e41c65cf51e7cc11c263874b450826af19dcceb4fb78a84248aac07c9.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:22.170000+00:00",
+        "event_date": "2026-10-13",
+        "generation": "1796601682164501",
+        "rows": 336,
+        "sha256": "1141f65e04893e234c3729416dac6999d81669d4449be7622d73403092466a3a",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-10-13/part-1141f65e04893e234c3729416dac6999d81669d4449be7622d73403092466a3a.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:22.161000+00:00",
+        "event_date": "2026-10-14",
+        "generation": "1796601682155723",
+        "rows": 192,
+        "sha256": "2c8f63b1fc04385843f74aafe5ef55793b7f1b1b0b2a0102e87f9f90c7d1e2c9",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-10-14/part-2c8f63b1fc04385843f74aafe5ef55793b7f1b1b0b2a0102e87f9f90c7d1e2c9.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:22.164000+00:00",
+        "event_date": "2026-10-15",
+        "generation": "1796601682158479",
+        "rows": 480,
+        "sha256": "c066c5199f572496d7c56f44415973d285a29c7266dd174cf046f7e9b5af8daa",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-10-15/part-c066c5199f572496d7c56f44415973d285a29c7266dd174cf046f7e9b5af8daa.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:22.162000+00:00",
+        "event_date": "2026-10-16",
+        "generation": "1796601682157675",
+        "rows": 192,
+        "sha256": "cbac3707efd89b9229adde7663f8eb7bf700db7f7ad90c619ce389453e255715",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-10-16/part-cbac3707efd89b9229adde7663f8eb7bf700db7f7ad90c619ce389453e255715.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:22.162000+00:00",
+        "event_date": "2026-10-17",
+        "generation": "1796601682155046",
+        "rows": 336,
+        "sha256": "381958e6dbdc26518be434ec76f475a6ceda1684bba548a9ec54005b59567146",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-10-17/part-381958e6dbdc26518be434ec76f475a6ceda1684bba548a9ec54005b59567146.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:22.184000+00:00",
+        "event_date": "2026-10-18",
+        "generation": "1796601682180290",
+        "rows": 192,
+        "sha256": "ab7d70a3e054dcb00362a4bf09f94b1e9866dde35dd3dd7c79ae11d9d43dd52e",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-10-18/part-ab7d70a3e054dcb00362a4bf09f94b1e9866dde35dd3dd7c79ae11d9d43dd52e.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:22.179000+00:00",
+        "event_date": "2026-10-19",
+        "generation": "1796601682174937",
+        "rows": 480,
+        "sha256": "d34f440015415f9f98220d88da046aa1f51357d62de42f4c2cb0d921df5f6db3",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-10-19/part-d34f440015415f9f98220d88da046aa1f51357d62de42f4c2cb0d921df5f6db3.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:22.187000+00:00",
+        "event_date": "2026-10-20",
+        "generation": "1796601682180867",
+        "rows": 192,
+        "sha256": "6313384f38fa8a63c5c340d046534b233325ff281b655a6c1de1582b9788e751",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-10-20/part-6313384f38fa8a63c5c340d046534b233325ff281b655a6c1de1582b9788e751.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:22.182000+00:00",
+        "event_date": "2026-10-21",
+        "generation": "1796601682178182",
+        "rows": 336,
+        "sha256": "36c002354edcb6eb76eaa48134722fa1b69fa4587ec99a02964626187dbcbc67",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-10-21/part-36c002354edcb6eb76eaa48134722fa1b69fa4587ec99a02964626187dbcbc67.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:22.200000+00:00",
+        "event_date": "2026-10-22",
+        "generation": "1796601682195449",
+        "rows": 192,
+        "sha256": "13a06134b2e75fbc8aad70186f8de6592d407ca9577ef5c7f86f26059fb8a75b",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-10-22/part-13a06134b2e75fbc8aad70186f8de6592d407ca9577ef5c7f86f26059fb8a75b.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:22.343000+00:00",
+        "event_date": "2026-10-23",
+        "generation": "1796601682338474",
+        "rows": 480,
+        "sha256": "6f57ae8081ab5a72e2c534a4d04af3deb86f73908400e5d7a2c8126d68a416ab",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-10-23/part-6f57ae8081ab5a72e2c534a4d04af3deb86f73908400e5d7a2c8126d68a416ab.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:22.358000+00:00",
+        "event_date": "2026-10-24",
+        "generation": "1796601682353652",
+        "rows": 192,
+        "sha256": "b1561a330197a295ef286638707399d295cda64b64e0062234d65727a89480cc",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-10-24/part-b1561a330197a295ef286638707399d295cda64b64e0062234d65727a89480cc.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:22.472000+00:00",
+        "event_date": "2026-10-25",
+        "generation": "1796601682467605",
+        "rows": 336,
+        "sha256": "bd1fc563b1dee62eb2d4f7276d741897f489858ecc5dd613b3947f76bb511fa7",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-10-25/part-bd1fc563b1dee62eb2d4f7276d741897f489858ecc5dd613b3947f76bb511fa7.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:22.482000+00:00",
+        "event_date": "2026-10-26",
+        "generation": "1796601682477342",
+        "rows": 192,
+        "sha256": "72d9c710fc3cb95764eb775c390fc9a7718b9f3ead4e019e6f76f2a8fd1c0aec",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-10-26/part-72d9c710fc3cb95764eb775c390fc9a7718b9f3ead4e019e6f76f2a8fd1c0aec.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:22.497000+00:00",
+        "event_date": "2026-10-27",
+        "generation": "1796601682488403",
+        "rows": 480,
+        "sha256": "3d3a7e5afe579214fc638d8a338ef98b11e3f87892fc85a475f897137eb9d586",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-10-27/part-3d3a7e5afe579214fc638d8a338ef98b11e3f87892fc85a475f897137eb9d586.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:22.490000+00:00",
+        "event_date": "2026-10-28",
+        "generation": "1796601682485573",
+        "rows": 192,
+        "sha256": "5ba485deedba9ddf62ec0d41b1728c691db1d574ea345850522e8677a9861170",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-10-28/part-5ba485deedba9ddf62ec0d41b1728c691db1d574ea345850522e8677a9861170.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:22.481000+00:00",
+        "event_date": "2026-10-29",
+        "generation": "1796601682476227",
+        "rows": 336,
+        "sha256": "383a84730634c06d611f4905810b715189fc195ddda6ebc4fa791900e98dd7f8",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-10-29/part-383a84730634c06d611f4905810b715189fc195ddda6ebc4fa791900e98dd7f8.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:22.516000+00:00",
+        "event_date": "2026-10-30",
+        "generation": "1796601682510920",
+        "rows": 192,
+        "sha256": "bb7a066a1bb4fd6394d7f657600be89e213d41e52ffc5678721dbabcf2e9456a",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-10-30/part-bb7a066a1bb4fd6394d7f657600be89e213d41e52ffc5678721dbabcf2e9456a.parquet"
+      },
+      {
+        "created_at": "2026-12-07T00:01:22.500000+00:00",
+        "event_date": "2026-10-31",
+        "generation": "1796601682496200",
+        "rows": 480,
+        "sha256": "65a3b5b191bfd7717c53748c12ebe9662bb58397c00f1121bb480be8a121490b",
+        "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/model_data/event_date=2026-10-31/part-65a3b5b191bfd7717c53748c12ebe9662bb58397c00f1121bb480be8a121490b.parquet"
+      }
+    ],
+    "parent": {
+      "created_at": "2026-12-07T00:01:21.466000+00:00",
+      "generation": "1796601681458558",
+      "sha256": "3e5d21be27a9611f2942c302d1ccc3e1a96636f379cc6e5f5f0ab9cc568b0a6e",
+      "uri": "gs://ml-lifecycle-prod-data/hospitalization-30d/datasets/3e5d21be27a9611f2942c302d1ccc3e1a96636f379cc6e5f5f0ab9cc568b0a6e/manifest.json"
+    },
+    "prediction_horizon_days": 30,
+    "profile": {
+      "days": 184,
+      "distinct_keys": 50112,
+      "end": "2026-10-31",
+      "feature_ranges": {
+        "admissions_90d": [
+          0,
+          5
+        ],
+        "age_years": [
+          18,
+          85
+        ],
+        "chronic_conditions": [
+          0,
+          5
+        ],
+        "ed_visits_30d": [
+          0,
+          4
+        ],
+        "outpatient_visits_90d": [
+          0,
+          19
+        ]
+      },
+      "mature_labels": 50112,
+      "monthly": [
+        {
+          "month": "2026-05",
+          "patients": 512,
+          "positives": 1008,
+          "rows": 8107
+        },
+        {
+          "month": "2026-06",
+          "patients": 512,
+          "positives": 1093,
+          "rows": 8064
+        },
+        {
+          "month": "2026-07",
+          "patients": 512,
+          "positives": 1124,
+          "rows": 8363
+        },
+        {
+          "month": "2026-08",
+          "patients": 512,
+          "positives": 1053,
+          "rows": 8106
+        },
+        {
+          "month": "2026-09",
+          "patients": 512,
+          "positives": 1028,
+          "rows": 8064
+        },
+        {
+          "month": "2026-10",
+          "patients": 576,
+          "positives": 1029,
+          "rows": 9408
+        }
+      ],
+      "null_counts": {
+        "admissions_90d": 0,
+        "age_years": 0,
+        "chronic_conditions": 0,
+        "ed_visits_30d": 0,
+        "feature_cutoff_date": 0,
+        "hospitalized_30d": 0,
+        "label_available_date": 0,
+        "outpatient_visits_90d": 0,
+        "patient_id": 0,
+        "prediction_date": 0
+      },
+      "patients": 576,
+      "positive_labels": 6335,
+      "positive_rate": 0.1264168263090677,
+      "rows": 50112,
+      "start": "2026-05-01",
+      "unknown_labels": 0
+    },
+    "project": "hospitalization-30d",
+    "root": "gs://ml-lifecycle-prod-data/hospitalization-30d",
+    "schema": {
+      "admissions_90d": "Int32",
+      "age_years": "Int32",
+      "chronic_conditions": "Int32",
+      "ed_visits_30d": "Int32",
+      "feature_cutoff_date": "Date",
+      "hospitalized_30d": "Int8",
+      "label_available_date": "Date",
+      "outpatient_visits_90d": "Int32",
+      "patient_id": "String",
+      "prediction_date": "Date"
+    },
+    "target": "hospitalized_30d",
+    "target_definition": "Any synthetic hospital admission on days 1 through 30 after prediction_date."
+  }
+}
