@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Using Arize with Model Lifecycle</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172338;
+      --muted: #475569;
+      --line: #dbe3ee;
+      --surface: #f4f7fb;
+      --link: #1d4f92;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--surface);
+      color: var(--ink);
+      font: 16px/1.65 system-ui, sans-serif;
+    }
+    main {
+      max-width: 960px;
+      margin: 44px auto;
+      padding: clamp(24px, 6vw, 64px);
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+    h1, h2 { line-height: 1.2; text-wrap: balance; }
+    h1 {
+      margin: 0 0 36px;
+      font-size: clamp(2rem, 5vw, 3rem);
+      letter-spacing: -.045em;
+    }
+    h2 {
+      margin: 40px 0 14px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      font-size: 1.45rem;
+      letter-spacing: -.025em;
+    }
+    h1 + h2 { margin-top: 0; padding-top: 0; border-top: 0; }
+    p { margin: 0 0 16px; }
+    a { color: var(--link); text-underline-offset: .18em; }
+    a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+    ol { padding-left: 1.45em; }
+    li + li { margin-top: 14px; }
+    li > p:last-child { margin-bottom: 0; }
+    code {
+      padding: .08em .25em;
+      background: var(--surface);
+      font-size: .92em;
+      overflow-wrap: anywhere;
+    }
+    table { width: 100%; margin: 20px 0; border-collapse: collapse; font-size: .94rem; }
+    th, td { padding: 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); background: var(--surface); }
+    td { overflow-wrap: anywhere; }
+    @media (max-width: 620px) {
+      main { margin: 0; border: 0; border-radius: 0; }
+      th, td { padding: 8px; }
+    }
+    @media print {
+      body { background: white; font-size: 11pt; }
+      main { max-width: none; margin: 0; padding: 0; border: 0; }
+      h1, h2 { break-after: avoid; }
+      tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+<h1 id="using-arize-with-model-lifecycle">Using Arize with Model
+Lifecycle</h1>
+<h2 id="recommendation">Recommendation</h2>
+<p>Pilot <strong>Arize AX’s tabular ML monitoring</strong> on the
+synthetic 60-day hospitalization model in Dev. Use it to answer two
+questions the app’s existing feed monitor cannot answer from source data
+alone. Did the scores or the features actually used at inference shift?
+Once outcomes arrived, which cohorts saw a drop in performance? Use the
+account you already created to test that workflow before paying for a
+plan. Arize advertises these classical ML capabilities, while its public
+plan page focuses on agent observability and leaves the tabular ML
+entitlements and retention terms unclear. Your workspace’s access is
+unverified. <a
+href="https://arize.com/products/ml-cv-observability/">Arize ML
+Observability</a> · <a href="https://arize.com/pricing/">Arize AX
+pricing</a></p>
+<p>Model Lifecycle should continue to own the champion decision, the QA
+and Prod qualification gates, and the record of what is serving.
+BigQuery and generation-pinned Cloud Storage objects provide the durable
+prediction and evidence history. Arize’s role is to investigate the
+behavior of the deployed model and point operators back to the exact
+release and scoring batch. <a
+href="../README.md#train-in-dev-and-promote-a-champion">Lifecycle and
+release workflow</a> · <a href="../server/releaseConsumer.ts">Release
+records</a></p>
+<h2 id="what-the-app-has-today">What the app has today</h2>
+<table>
+<thead>
+<tr>
+<th>Existing workflow</th>
+<th>What Arize could add</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Source Data → Feed monitoring</strong> checks monthly
+Parquet volume, data quality, and PSI. <strong>Champion inputs in
+Prod</strong> reconstructs the model’s features at month end from the
+local feeds. The latest local run reported stable inputs in November
+2026. <a href="../data/README.md#feed-monitoring">Feed monitor</a> · <a
+href="../src/domain/modelMonitoring.ts">Project monitoring
+logic</a></td>
+<td>Drift in recorded prediction scores and in the exact inputs used by
+the scorer, compared with the model’s pinned training baseline.</td>
+</tr>
+<tr>
+<td>Dev, QA and Prod compare challengers and champions on pinned
+held-out data using ROC AUC. <a
+href="../README.md#train-in-dev-and-promote-a-champion">Promotion
+workflow</a></td>
+<td>Track ROC AUC and performance by cohort on later prediction dates as
+new outcomes mature.</td>
+</tr>
+<tr>
+<td>The 60-day Dev reference job is configured for 299 synthetic
+patient-days with an October 29, 2026 prediction date. The worker
+verifies its BigQuery write before publishing a Cloud Storage receipt.
+BigQuery holds scores and provenance, and the pinned snapshot holds the
+feature values. The recorded deployment is in the earlier Dev project.
+<a href="../inference/README.md">Inference workflow</a> · <a
+href="../inference/release.json">Recorded release</a> · <a
+href="../inference/worker.py">Scoring worker</a></td>
+<td>A small, repeatable integration test using an existing scoring
+artifact. This single batch can prove ingestion and replay behavior.
+Drift detection needs a reference and another comparable cohort.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-to-run-the-pilot">How to run the pilot</h2>
+<ol type="1">
+<li><strong>Check the workspace.</strong> Confirm access to tabular
+model ingestion, a pinned training baseline, drift and performance
+views, and delayed actuals keyed by prediction ID. Ask how long
+prediction rows and baselines stay available, how old a prediction can
+be when imported or updated, and whether alerts and cohort filters are
+included. Public AX pricing lists 15 days of retention on Free and 30 on
+Pro. If those limits apply to tabular rows, Free is shorter than every
+model horizon in this app, and Pro leaves the 30-day model no time for
+delivery lag or a reporting window. For ongoing use, verify retention
+covers the horizon plus label delivery lag and the lookback used in
+reports. <a href="https://arize.com/pricing/">Plan limits</a> · <a
+href="https://arize-client-python.readthedocs.io/en/latest/ml.html">Python
+SDK ML logging</a></li>
+<li><strong>Export the verified Dev batch from the backend.</strong>
+Read the BigQuery rows after verification and join them internally to
+the pinned scoring snapshot by
+<code>(patient_id, prediction_date)</code>. Require a one-to-one join
+and reconcile the export count with the worker receipt. Send the
+original prediction date as the event timestamp, raw score, explicitly
+allowlisted features, a stable opaque prediction ID, and project,
+environment and model-version metadata. Derive the opaque ID from the
+internal prediction key and release identity so retries reuse IDs and
+different releases have distinct IDs. Scope the test to a Dev-named
+Arize model, since Arize’s SDK uses its own environment field for
+training, validation and serving data. Record the export state by batch,
+with the source receipt, snapshot, and reconciled row counts. Arize’s
+Python v8 SDK accepts bulk data and uses prediction IDs to match delayed
+actuals. <a href="../inference/worker.py">Scoring worker</a> · <a
+href="https://arize-client-python.readthedocs.io/en/latest/ml.html">Python
+SDK ML schema</a></li>
+<li><strong>Prove drift and delayed outcomes separately.</strong> Score
+the exact pinned training partition with the same bundle to establish a
+fixed feature and score baseline. Run a comparable synthetic batch and a
+deliberately shifted copy to check that Arize surfaces the expected
+change. The October 29 batch’s labels first become eligible December 28,
+beyond the published November 30 outcome watermark. Use an earlier,
+fully matured synthetic cohort with both outcome classes to test delayed
+updates now. Send its predictions first, then send the verified labels
+against the same IDs and check the counts and ROC AUC against BigQuery.
+Exercise a replay and an ambiguous timeout so the exporter can reconcile
+before resending. Preserve original prediction dates when testing for
+backfill support. <a href="../data/README.md#what-one-row-means">Label
+and split contract</a> · <a href="../data/publish_horizons.py">60-day
+publication</a></li>
+</ol>
+<p>The reference model’s <code>risk_score</code> is a signed
+nearest-centroid distance difference. Use the raw score for distribution
+monitoring and compute rank-based ROC AUC in BigQuery for
+reconciliation. Verify that the workspace can represent the raw score in
+a binary ranking metric. If its classification view requires probability
+scores, test that view on one of the existing tree recipes with a
+positive-class probability output. <a
+href="../inference/README.md">Reference scoring</a> · <a
+href="../data/recipe_scoring.py">Supported scoring recipes</a></p>
+<h2 id="what-to-monitor-after-the-pilot">What to monitor after the
+pilot</h2>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>First operator action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Missing or late batch, unexpected row count, invalid scores, or
+export lag</td>
+<td>Compare the scoring receipt, BigQuery counts, and last successful
+export. Use Cloud Monitoring or an equivalent independent check for a
+missed export.</td>
+</tr>
+<tr>
+<td>Shift in scores or key features such as prior admissions and ED
+visits</td>
+<td>Compare the batch to the fixed training reference for that exact
+model version. Check feature freshness and lookback completeness in the
+app, then inspect cohort mix. Start with a review alert and tune it once
+several comparable batches exist.</td>
+</tr>
+<tr>
+<td>Falling label coverage</td>
+<td>Check whether the outcome watermark reached the end of the
+prediction cohort’s 30-, 60-, or 90-day window. Report the fraction
+labeled among eligible predictions and keep pending outcomes null.</td>
+</tr>
+<tr>
+<td>Falling ROC AUC or average precision</td>
+<td>Review only matured cohorts by prediction date. Show observation,
+distinct patient and positive counts. Start with broad age and
+prior-utilization cohorts and flag thin samples as insufficient for an
+alert. The 60- and 90-day holdouts have only 81 patient-days each, so
+the pilot can test reconciliation but cannot establish reliable slice
+thresholds. <a
+href="../README.md#train-in-dev-and-promote-a-champion">Published cohort
+sizes</a></td>
+</tr>
+</tbody>
+</table>
+<p>Use the 30-day model for the first ongoing rollout, since its
+outcomes mature fastest and its published holdout is larger. Once a
+verified Prod scorer emits batches, tag each export with the
+<strong>Prod-trained model version</strong> from the recorded
+deployment. Add an <strong>Open in Arize</strong> link from the serving
+release once the workspace URL and model mapping are known. An outage at
+Arize should surface as export lag while scoring and release recording
+continue. Use drift to open an investigation and the app’s approved
+evidence workflow to decide whether a challenger should replace the
+champion. <a href="../src/domain/modelMonitoring.ts">Model version
+selection</a> · <a href="../server/releaseConsumer.ts">Release
+recording</a></p>
+<h2 id="when-the-account-is-worth-paying-for">When the account is worth
+paying for</h2>
+<p>Expand the integration if Arize can identify the planted shift, join
+delayed labels without duplicate predictions on replay, match BigQuery’s
+counts and ROC AUC for the same cohort, and retain the rows long enough
+to be useful. If the account only supports tracing or its retention is
+too short, keep drift and matured performance in BigQuery. An optional
+AX trace per scoring batch can still show execution duration, stage
+failures and aggregate row counts with model-version context. <a
+href="https://arize.com/docs/ax/instrument/manual-instrumentation">AX
+tracing documentation</a></p>
+<p>Keep the pilot synthetic. Store the export key in Secret Manager and
+send the allowlisted fields only. If the app later handles real patient
+data, review the export and vendor agreement with the data owner before
+enabling it. Hashing an ID alone does not establish HIPAA
+de-identification. Where HIPAA applies and a cloud provider handles
+ePHI, an appropriate business associate agreement is required. <a
+href="https://www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html">HHS
+de-identification guidance</a> · <a
+href="https://www.hhs.gov/hipaa/for-professionals/special-topics/health-information-technology/cloud-computing/index.html">HHS
+cloud computing guidance</a></p>
+</main>
+</body>
+</html>
