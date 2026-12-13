@@ -12,11 +12,13 @@ import pytest
 from google.cloud import storage
 from kfp import dsl
 from template_spec import inspect_spec, trial_spec
-from tree_recipes import DEFAULTS, compile_recipe, fit_tree
+from tree_recipes import DEFAULTS, compile_recipe, fit_tree, publish
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "data"))
 from data.recipe_scoring import CENTROID_RULE, load_bundle, risks
 from data.validate_recipe import validation_rows
+
+SYNTHETIC_IMAGE = "registry.example/healthpipe/forest@sha256:" + "1" * 64
 
 
 def test_centroid_adapter() -> None:
@@ -221,6 +223,10 @@ def test_compiled_recipe_has_reproducible_defaults_and_a_valid_trial_dag(
         == defaults
     )
     assert inspect_spec(spec=spec) == "publish-challenger"
+    if family == "random-forest":
+        container = spec["deploymentSpec"]["executors"]["exec-fit-tree"]["container"]
+        assert container["image"] == "python:3.11-slim"
+        assert "scikit-learn==1.6.1" in " ".join(container["command"])
     assert (
         load_component_from_text(
             yaml.safe_dump(trial_spec(spec=spec))
@@ -249,3 +255,160 @@ def test_trial_wrapper_keeps_the_recipe_and_exposes_its_single_publisher() -> No
         spec["root"]["inputDefinitions"]["parameters"]["inputs_manifest"] = bad
         with pytest.raises(ValueError, match="object parameter"):
             inspect_spec(spec=spec)
+
+
+def test_healthpipe_compiles_repeatably_without_runtime_installs(
+    tmp_path: Path,
+) -> None:
+    import yaml
+    from kfp.components import load_component_from_text
+
+    outputs = [tmp_path / f"managed-{i}.yaml" for i in range(2)]
+    for output in outputs:
+        compile_recipe(
+            family="random-forest", output=output, healthpipe_image=SYNTHETIC_IMAGE
+        )
+    contents = outputs[0].read_text()
+    assert contents == outputs[1].read_text()
+    assert (
+        "#    training_parameters: dict [Default: {'seed': 42.0, 'trees': 60.0, 'depth': 4.0}]"
+        in contents
+    )
+    spec = yaml.safe_load(contents)
+    for graph in (spec, trial_spec(spec=spec)):
+        assert (
+            load_component_from_text(yaml.safe_dump(graph)).component_spec.name
+            == "model-lifecycle-healthpipe-forest"
+        )
+    assert inspect_spec(spec=spec) == "publish-challenger"
+    assert spec["root"]["inputDefinitions"] == {
+        "parameters": {
+            "inputs_manifest": {"parameterType": "STRUCT"},
+            "training_parameters": {
+                "parameterType": "STRUCT",
+                "isOptional": True,
+                "defaultValue": {"seed": 42.0, "trees": 60.0, "depth": 4.0},
+            },
+        }
+    }
+    tasks = spec["root"]["dag"]["tasks"]
+    assert set(tasks) == {"fit-tree", "publish-challenger"}
+    assert all(not task["cachingOptions"].get("enableCache") for task in tasks.values())
+    container = spec["deploymentSpec"]["executors"]["exec-fit-tree"]["container"]
+    assert container["image"] == SYNTHETIC_IMAGE
+    assert "pip install" not in " ".join(container["command"])
+    fit_params = tasks["fit-tree"]["inputs"]["parameters"]
+    assert fit_params["provider"] == {"runtimeValue": {"constant": "healthpipe"}}
+    assert fit_params["inputs_manifest"] == {
+        "componentInputParameter": "inputs_manifest"
+    }
+    publisher_inputs = tasks["publish-challenger"]["inputs"]
+    params = publisher_inputs["parameters"]
+    assert params["lineage"] == {
+        "taskOutputParameter": {
+            "producerTask": "fit-tree",
+            "outputParameterKey": "Output",
+        }
+    }
+    for key, value in {
+        "pipeline_run_ref": dsl.PIPELINE_JOB_RESOURCE_NAME_PLACEHOLDER,
+        "framework": "random-forest",
+        "version_prefix": "forest",
+    }.items():
+        assert params[key] == {"runtimeValue": {"constant": value}}
+    assert publisher_inputs["artifacts"] == {
+        role: {
+            "taskOutputArtifact": {
+                "producerTask": "fit-tree",
+                "outputArtifactKey": role,
+            }
+        }
+        for role in (
+            "model",
+            "preprocessing",
+            "input_schema",
+            "output_schema",
+            "environment",
+        )
+    }
+
+
+@pytest.mark.parametrize(
+    ("family", "image"),
+    [
+        ("catboost", SYNTHETIC_IMAGE),
+        ("xgboost", SYNTHETIC_IMAGE),
+        ("random-forest", "registry.example/forest:latest"),
+        ("random-forest", "registry.example/forest@sha256:abc"),
+        ("random-forest", "registry.example/forest:tag@sha256:" + "c" * 64),
+        ("random-forest", "https://registry.example/forest@sha256:" + "c" * 64),
+        ("random-forest", "registry.example/forest@sha256:" + "g" * 64),
+    ],
+)
+def test_invalid_healthpipe_option(family: str, image: str, tmp_path: Path) -> None:
+    output = tmp_path / "invalid.yaml"
+    with pytest.raises(ValueError, match="--healthpipe-image"):
+        compile_recipe(family=family, output=output, healthpipe_image=image)
+    assert not output.exists()
+
+
+@pytest.mark.parametrize("existing", [False, True])
+def test_healthpipe_registry_uses_immutable_package(
+    tmp_path, monkeypatch, existing
+) -> None:
+    from kfp.registry import RegistryClient
+    from requests import HTTPError, Response
+
+    output = tmp_path / "fit.yaml"
+    compile_recipe(
+        family="random-forest", output=output, healthpipe_image=SYNTHETIC_IMAGE
+    )
+    contents = output.read_bytes()
+    digest = hashlib.sha256(contents).hexdigest()
+    package, version = "model-lifecycle-healthpipe-forest", "sha256:" + digest
+    repository = "https://us-central1-kfp.pkg.dev/example/recipes"
+    response = Response()
+    response.status_code = 404
+    registry = Mock(spec=RegistryClient)
+    if existing:
+        registry.get_tag.return_value = {
+            "version": f"packages/{package}/versions/{version}"
+        }
+    else:
+        registry.get_tag.side_effect = HTTPError(response=response)
+    registry.upload_pipeline.return_value = (package, version)
+    registry.download_pipeline.side_effect = lambda **args: Path(
+        args["file_name"]
+    ).write_bytes(contents)
+    monkeypatch.setattr("subprocess.check_output", Mock(return_value="fake-token"))
+    monkeypatch.setattr("kfp.registry.RegistryClient", Mock(return_value=registry))
+    args = dict(
+        path=output,
+        family="random-forest",
+        repository=repository,
+        healthpipe_image=SYNTHETIC_IMAGE,
+    )
+    assert publish(**args) == f"{repository}/{package}/{version}"
+    registry.get_tag.assert_called_once_with(
+        package_name=package, tag="build-" + digest
+    )
+    assert registry.download_pipeline.call_args.kwargs["package_name"] == package
+    assert registry.download_pipeline.call_args.kwargs["version"] == version
+    if existing:
+        registry.upload_pipeline.assert_not_called()
+    else:
+        registry.upload_pipeline.assert_called_once_with(
+            file_name=str(output), tags=["build-" + digest]
+        )
+        registry.upload_pipeline.return_value = ("wrong-package", version)
+        with pytest.raises(ValueError, match="different package"):
+            publish(**args)
+        registry.upload_pipeline.return_value = (package, "sha256:" + "2" * 64)
+        with pytest.raises(ValueError, match="different package digest"):
+            publish(**args)
+        registry.upload_pipeline.return_value = (package, version)
+    registry.download_pipeline.side_effect = lambda **args: Path(
+        args["file_name"]
+    ).write_bytes(b"changed")
+    with pytest.raises(ValueError, match="differs from its compiled bytes"):
+        publish(**args)

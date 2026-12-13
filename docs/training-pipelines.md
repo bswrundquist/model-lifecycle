@@ -53,6 +53,59 @@ A model project’s family groups related prediction outcomes. A training recipe
 
 To support another algorithm, define its name in the TypeScript recipe family list and its version prefix, bundle validation, and scoring function in the Python scoring adapter. Export ordered numeric features and reproducible preprocessing, then compare the adapter’s predictions against the originating learner on a known fixture. The sampler currently varies tree count and depth for recipes declaring `trees`, `depth` and `seed`. Other parameter sets run their declared defaults. For comparisons across different scoring specifications, the evidence rules require approved equivalence and the same measured population. [Recipe registration](../src/domain/pipelines.ts) · [Bundle reader and scorer](../data/recipe_scoring.py) · [Prediction parity tests](../vertex/test_recipes.py) · [Comparison evidence](../src/domain/evidence.ts)
 
+## Healthpipe forest canary for synthetic 60-day Dev
+
+The opt-in recipe fits the Healthpipe classifier from scratch on the registered raw numeric training columns. It uses one thread, a minimum of three samples per leaf and bootstrap sampling disabled. The defaults are seed `42`, trees `60` and depth `4`. The existing built-in Random Forest remains the control and already covers ordinary forest training. Healthpipe's seven study graphs continue to own their separate notebook workflows and study metrics.
+
+### Local verification
+
+From Model Lifecycle, with Healthpipe available in a sibling checkout, run the synthetic integration suite against the managed dependency lock. A custom checkout location can be supplied in `healthpipe_root`. The suite uses generated patient-days and fake cloud services. Standalone tests require only Model Lifecycle.
+
+```sh
+healthpipe_root="$(cd ../vertex-ai-pipelines && pwd)"
+MODEL_LIFECYCLE_HEALTHPIPE_SMOKE=1 PYTHONPATH="$healthpipe_root/src" \
+  HEALTHPIPE_GIT_COMMIT="$(git -C "$healthpipe_root" hash-object src/healthpipe/forest.py)" \
+  uv run --no-project --python 3.12 \
+    --with-requirements "$healthpipe_root/tools/docker/managed-forest.lock" \
+    --with jsonschema==4.25.1 --with pytest==9.0.2 \
+    python -m pytest -q -o pythonpath=data \
+    vertex/test_healthpipe_recipe.py vertex/test_recipes.py -k 'healthpipe or managed or pinned_shard'
+```
+
+The local smoke identifier is the factory's Git blob hash. The build used for Vertex records the full Healthpipe commit at a clean source revision. Follow the Healthpipe image build and scan procedure. [Healthpipe managed image](https://github.com/bswrundquist/vertex-ai-pipelines/blob/main/docs/operations.md#build-the-model-lifecycle-training-image) · [Healthpipe release verification](https://github.com/bswrundquist/vertex-ai-pipelines/blob/main/docs/release-verification.md)
+
+### Publish and qualify with operator authorization
+
+1. Build and smoke-test the Linux AMD64 image from the reviewed Healthpipe source on an AMD64 host with AVX2 support. Review a current vulnerability scan of the candidate image. In the approved Dev Docker repository, publish it and resolve `HEALTHPIPE_IMAGE` to the Artifact Registry digest reference. Confirm Vertex's image pull identity can read the image and the runner can read the KFP package and pinned inputs and write to the routed outputs.
+2. From Model Lifecycle, compile and publish the immutable KFP package. The second command deterministically recompiles the same file, publishes it and verifies the bytes read back from the registry. Save the returned URI.
+
+   ```sh
+   uv run vertex/tree_recipes.py random-forest /tmp/healthpipe-forest.yaml \
+     --healthpipe-image "$HEALTHPIPE_IMAGE"
+   uv run vertex/tree_recipes.py random-forest /tmp/healthpipe-forest.yaml \
+     --healthpipe-image "$HEALTHPIPE_IMAGE" \
+     --publish-to https://us-central1-kfp.pkg.dev/ml-lifecycle-dev/model-lifecycle
+   ```
+
+3. In the `hospitalization-60d` workspace, select the registered synthetic Dev **Patient ID + time** split in **Data**. In **Project Settings → Training pipelines → Register template**, enter the returned `model-lifecycle-healthpipe-forest/sha256:<digest>` URI, name **Healthpipe Random Forest**, your version label and owner. Choose **Random Forest** and only `hospitalization-60d`. Keep `model-lifecycle-model-inputs/v1` and `scoring-v1`. Click **Register draft**, then **Validate template**. Check the validated defaults and record the draft's version ID. Source discovery and local compilation alone leave the recipe unqualified.
+4. With the same `ML_WORKSPACE_DB` as the server, reserve and run the billable qualification. The command uses `receipt.pins.input` for `inputs_manifest`. The routed runner is `ml-challenger-runner@ml-lifecycle-dev.iam.gserviceaccount.com` and the root is `gs://ml-lifecycle-dev-pipeline-runs/pipelines/hospitalization-60d/` in `us-central1`. Check both against the Vertex job and confirm the fitted parameters, training counts and independently measured validation receipt. Repeat qualification for every intended model project.
+
+   ```sh
+   npm run pipeline -- list --project hospitalization-60d
+   npm run pipeline -- qualify --project hospitalization-60d \
+     --version "$HEALTHPIPE_VERSION_ID" --id ml-qual-healthpipe-60d-01
+   ```
+
+5. In **Train models**, explicitly choose the qualified version for one synthetic Dev canary while retaining the previous default. This is a second billable run. Check the finalized `training-results/v1/<job-id>/results.json` against the Vertex challenger artifact and confirm the ingestion receipt and validation metrics in **Training & runs**. Qualification records and experiment trials have their own verification path. After nomination, run held-out evaluation on the registered holdout. Verify the scoring contract, artifact pins and common population digest against the control before changing the default or choosing a champion. Use the existing comparison evidence and policy if scoring specifications differ. [Intake verification](training-result-intake.md) · [Comparison policy](../src/domain/evidence.ts)
+6. Save the new project default only after review. QA and Prod retrain on their own promoted input pins and follow their existing gates. To roll back, restore the prior qualified default in Project Settings, then run `npm run pipeline -- retire --version "$HEALTHPIPE_VERSION_ID"`. Keep the original reports, versions and evidence.
+
+| Digest | Identifies |
+| --- | --- |
+| Image `@sha256:…` | The container pulled by the fit task |
+| KFP package `/sha256:…` | The compiled YAML bytes registered in Lifecycle |
+| Model manifest SHA-256 | The JSON pin list for the five files. The version ID is `forest-<digest>` |
+| Challenger `metadata.sha256` | The exact challenger report bytes. The separate `training_result_sha256` covers the intake envelope |
+
 ## Choose, compare and nominate
 
 Open **Pipelines** to see available recipes. From the project overview, choose **Train models** to review a recipe against the registered split. A single compatible version appears as text. With several versions, select one or use the saved project default. **Train** applies that selection once. Use **Project Settings → Training pipelines → Save default** to change subsequent reviews. A retired or incompatible default prompts a new choice.
