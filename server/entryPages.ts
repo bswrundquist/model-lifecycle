@@ -3,6 +3,12 @@ import type { Plugin } from 'vite'
 
 const pages = [
   {
+    file: 'workbench/index.html',
+    title: 'Model Lifecycle · Portfolio',
+    description: 'Review models, retrain in approved environments and verify handoffs.',
+    script: '/src/corporate-main.tsx',
+  },
+  {
     file: 'index.html',
     title: 'Model Lifecycle',
     description: 'Compare a pipeline’s challenger with the project champion, inspect promotion evidence, and export a versioned model handoff.',
@@ -34,12 +40,13 @@ function documentFor(page: typeof pages[number]) {
 </html>`
 }
 
-export function entryPages(): Plugin {
+export function entryPages(workbenchOnly = false): Plugin {
+  const inputs = workbenchOnly ? pages.filter(page => page.file === 'workbench/index.html') : pages
   const documents = new Map<string, string>()
   let root: string
   return {
     name: 'workspace-entry-pages',
-    config: () => ({ build: { rollupOptions: { input: pages.map(page => page.file) } } }),
+    config: () => ({ build: { rollupOptions: { input: inputs.map(page => page.file) } } }),
     configResolved(config) {
       root = config.root
       for (const page of pages) documents.set(resolve(root, page.file), documentFor(page))
@@ -58,7 +65,7 @@ export function entryPages(): Plugin {
         const page = pages.find(({ file }) => {
           const directory = '/' + file.slice(0, -'index.html'.length)
           return path === '/' + file || path === directory || path === directory.slice(0, -1)
-        }) ?? pages[0]
+        }) ?? pages[1]
         try {
           const html = await server.transformIndexHtml('/' + page.file, documentFor(page), req.originalUrl)
           res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' })

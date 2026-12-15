@@ -1,0 +1,31 @@
+/* Keep the review action and its destination together on long preflights. */
+.wb .wb-review-submit {
+  padding: 14px var(--pad);
+  background: #fff;
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 3px 14px rgb(20 47 66 / 8%);
+  z-index: 1;
+}
+.wb-review-submit > div { min-width: 0; flex: 1 1 310px; }
+@media (min-width: 980px) and (min-height: 640px) {
+  .wb .wb-review-submit { position: sticky; bottom: 10px; }
+  .wb .wb-stack:has(> .wb-review-submit) :is(summary,button,a) { scroll-margin-bottom: 125px; }
+}
+
+.wb .wb-score-row { gap: 10px 18px; }
+.wb .wb-score-row .wb-stat { flex-wrap: wrap; }
+.wb .wb-score-row .wb-stat .wb-value { gap: 4px; }
+.wb .wb-score-row .wb-value bdi { overflow-wrap: anywhere; }
+.wb .wb-guardrails { padding: 10px 13px; background: var(--page); border-radius: 7px; }
+.wb .wb-guardrails li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.wb .wb-guardrails li + li { border-top: var(--border); padding-top: 7px; margin-top: 7px; }
+.wb .wb-guardrails li > :last-child { margin-left: auto; }
+.wb .wb-run-links { display: flex; gap: 8px 16px; align-items: center; flex-wrap: wrap; }
+.wb .wb-run-links button { font-size: 13px; }
+.wb .wb-run-layout h2[tabindex] { scroll-margin-block-start: calc(var(--header-height) + 36px); }
+.wb .wb-run-layout h2[tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.wb-runtime-history ul { padding-inline-start:20px; margin-block:10px 0; }
+.wb-runtime-history li + li { margin-top:6px; }
+.wb-runtime-history .wb-value { display:inline-flex; vertical-align:middle; }
+.wb-notice .wb-actions { margin-top:10px; }

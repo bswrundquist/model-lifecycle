@@ -1,0 +1,19 @@
+.wb-env-comparison { border:var(--border); border-radius:8px; }
+.wb-env-comparison table { table-layout:fixed; }
+.wb-env-comparison th:first-child { width:21%; }
+.wb-env-comparison th:nth-child(2) { width:23%; }
+.wb .wb-env-comparison :is(td,th) { overflow-wrap:anywhere; vertical-align:top; }
+.wb-env-comparison .wb-value { max-width:100%; font-size:12px; }
+.wb-env-comparison :is(td,th) small { display:block; margin:5px 0; font-weight:400; color:var(--muted); }
+.wb-env-comparison th[scope=row] a { display:block; font-size:14px; }
+.wb-env-comparison td .wb-badge { margin-bottom:6px; }
+.wb-env-comparison td .wb-copy { min-width:24px; }
+@container (max-width:860px) {
+  .wb .wb-env-comparison :is(table,tbody) { display:block; min-width:0; width:100%; }
+  .wb-env-comparison thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+  .wb-env-comparison tbody tr { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr)); border-bottom:var(--border); padding:8px 0; }
+  .wb-env-comparison tbody tr:last-child { border:0; }
+  .wb .wb-env-comparison tbody :is(td,th):nth-child(n) { display:block; width:auto; min-width:0; border:0; padding:8px 14px; }
+  .wb-env-comparison th[scope=row] { grid-column:1 / -1; }
+  .wb-env-comparison tbody td[data-column]::before { content:attr(data-column) / ""; font-size:12px; font-weight:580; display:block; margin-bottom:4px; color:var(--muted); }
+}

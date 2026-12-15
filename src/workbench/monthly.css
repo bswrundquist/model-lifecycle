@@ -1,0 +1,56 @@
+.wb-month-picker { display:flex; align-items:center; gap:6px; }
+.wb-month-picker .btn { padding:9px; }
+.wb-month-picker select { min-width:130px; }
+.wb-month-select { max-width:200px; }
+.wb-month-figures { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+.wb-month-figures > div { display:grid; gap:2px; }
+.wb-month-figures strong { font-size:25px; line-height:1.2; letter-spacing:-.04em; }
+.wb-month-figures span, .wb-month-key, .wb-month-line small { font-size:13px; color:var(--muted); }
+.wb-month-chart { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:3px; }
+.wb-month-chart > a { display:grid; text-decoration:none; color:var(--muted); text-align:center; gap:5px; }
+.wb-month-rail {
+  height:122px; border-bottom:1px solid var(--control-line);
+  display:flex; align-items:flex-end; justify-content:center;
+  background:repeating-linear-gradient(to top,transparent 0 29px,#edf1f3 29px 30px);
+}
+.wb-month-rail > span { width:68%; max-width:54px; background:#739aa7; border-radius:4px 4px 0 0; }
+.wb-month-chart a:is(:hover,:focus-visible) .wb-month-rail > span { background:#365d74; }
+.wb-month-chart a[aria-current] .wb-month-rail > span { background:var(--accent); }
+.wb-month-chart a[aria-current] { color:var(--accent); font-weight:680; }
+.wb-month-label { font-size:12px; }
+.wb-month-chart a[aria-current] .wb-month-label { text-decoration:underline; text-underline-offset:3px; }
+.wb-month-key { background:#f2f7f8; padding:10px 13px; border-radius:7px; color:var(--ink); }
+.wb-month-line { display:flex; align-items:center; gap:10px; }
+.wb-month-line > :first-child { flex:1; }
+.wb-month-line small { display:block; }
+.wb-month-signals { display:grid; gap:7px; }
+.wb-month-signals strong { font-size:13px; }
+.wb-month-signals .wb-badge { min-width:53px; justify-content:center; }
+.wb-month-file { display:inline-grid; width:calc(100% - 20px); vertical-align:middle; grid-template-columns:1fr 1fr auto; align-items:center; gap:12px; }
+.wb-month-file > :nth-child(2) { font-weight:450; }
+.wb-month-checks { align-items:start; }
+@container (min-width:740px) {
+  .wb-month-rail { padding-top:20px; height:142px; }
+  .wb-month-rail > span { position:relative; }
+  .wb-month-rail > span::before {
+    content:attr(data-count); font-size:12px; position:absolute; left:50%;
+    transform:translateX(-50%); bottom:calc(100% + 2px); white-space:nowrap;
+  }
+}
+@container (max-width:600px) {
+  .wb-month-figures { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+  .wb-month-chart { gap:0; }
+  .wb-month-label { font-size:11px; }
+  .wb-month-file { grid-template-columns:1fr auto; gap:6px; }
+  .wb-month-file > :nth-child(2) { font-size:13px; }
+  .wb-month-file > :last-child { justify-self:start; }
+}
+@container (max-width:410px) {
+  .wb-month-chart > a:nth-child(even):not([aria-current]) .wb-month-label { visibility:hidden; }
+  .wb-month-chart > a:has(+ [aria-current]):nth-child(odd) .wb-month-label,
+  .wb-month-chart > a[aria-current]:nth-child(even) + a .wb-month-label { visibility:hidden; }
+  .wb-month-picker { width:100%; }
+  .wb-month-select { max-width:none; }
+  .wb-month-picker select { flex:1; }
+  .wb-month-signals .wb-month-line { font-size:13px; gap:7px; }
+}

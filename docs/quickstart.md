@@ -42,7 +42,7 @@ Managed training supports binary outcomes scored by ROC AUC. Other problem types
      --model-inputs path/to/model-inputs.json
    ```
 
-3. Run `npm run dev`, then **Create Project** with the same ID, target and horizon. Register the receipt under **Data**, keep the **Patient ID + time** holdout, and open **Train models**.
+3. Run `npm run classic:dev`, then **Create Project** with the same ID, target and horizon. Register the receipt under **Data**, keep the **Patient ID + time** holdout, and open **Train models**.
 
 ## 4. Release to Prod
 

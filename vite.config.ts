@@ -32,6 +32,20 @@ export default defineConfig({
     patientHoldoutPlugin(),
   ],
   server: {
+    proxy: {
+      '/api/wb': {
+        target: 'http://127.0.0.1:4380',
+        changeOrigin: true,
+        configure(proxy) {
+          proxy.on('proxyReq', (out, req) => {
+            const host = req.headers.host ?? ''
+            if (/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host) && req.headers.origin === 'http://' + host)
+              out.setHeader('origin', 'http://127.0.0.1:4380')
+            else if (req.headers.origin) out.setHeader('origin', 'null')
+          })
+        },
+      },
+    },
     fs: {
       // Only the public resource names in infra/environments.json are used by the browser.
       deny: [

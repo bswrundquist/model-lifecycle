@@ -1,5 +1,6 @@
 node_modules/
 dist/
+/releases/
 test-results/
 .DS_Store
 .env
@@ -24,3 +25,4 @@ __pycache__/
 *.tfvars.json
 # The Dev inputs define the model project and runner names.
 !/infra/dev/terraform.tfvars.json
+!/infra/workbench/central.tfvars.json

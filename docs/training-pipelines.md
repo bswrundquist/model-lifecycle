@@ -136,7 +136,7 @@ The first qualification attempt stopped at Vertex's output-bucket permission che
 On the pilot workstation, open the saved history with the following command, then select the 60-day **Experiments** view.
 
 ```sh
-ML_WORKSPACE_DB="$HOME/.model-lifecycle/pilots/2026-12-07-pipeline-selection.sqlite" npm run dev
+ML_WORKSPACE_DB="$HOME/.model-lifecycle/pilots/2026-12-07-pipeline-selection.sqlite" npm run classic:dev
 ```
 
 ## Recovery and rollback
