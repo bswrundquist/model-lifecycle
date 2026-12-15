@@ -60,7 +60,7 @@ curl -sf -X POST http://127.0.0.1:5173/api/release/record \
 
 | Task | Guide |
 | --- | --- |
-| Train in Dev and promote | [README: Train in Dev](../README.md#train-in-dev-and-promote-a-champion) |
+| Train in Dev and promote | [Classic training guide](classic.md#train-in-dev-and-promote-a-champion) |
 | Add a project to managed training | [Training pipelines](training-pipelines.md#add-a-model-project-to-managed-training) |
 | Monthly data, monitoring and alerts | [Data README](../data/README.md#feed-monitoring) |
 | Cloud setup, cutover and rollback | [Operator runbook](../infra/migration/README.md) |
