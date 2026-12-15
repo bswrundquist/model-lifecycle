@@ -1,0 +1,68 @@
+{
+  "observed": "2026-12-13",
+  "scope": "Synthetic and local compatibility checks",
+  "results": {
+    "npm test": [
+      "ℹ tests 95",
+      "ℹ suites 0",
+      "ℹ pass 95",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ duration_ms 703.103834"
+    ],
+    "npm run test:python": "75 passed, 38 skipped in 10.14s",
+    "bash workbench/forest-smoke.sh": "48 passed, 10 deselected in 2.32s",
+    "PLAYWRIGHT_CHANNEL=chrome npm run test:browser -- --output=/tmp/wb-classic-acceptance-final": "52 passed (27.5s)",
+    "../vertex-ai-pipelines/.venv/bin/python -m pytest -q workbench/runtime/test_runtime.py": "25 passed in 4.42s",
+    "npm run wb:viewer": "Isolated active-content fixture passed 158.0.8127.108 2 requests",
+    "npm run wb:test": {
+      "result": [
+        "ℹ tests 31",
+        "ℹ suites 0",
+        "ℹ pass 30",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 1",
+        "ℹ todo 0",
+        "ℹ duration_ms 897.033"
+      ],
+      "passed": [
+        "SQLite authority isolates scopes and accepts one concurrent revision across connections",
+        "restart after commit, lost acknowledgement, duplicate raw events and delayed revision",
+        "bounded history pagination, exact Unicode and generation pins, configured suppression",
+        "rejects unsafe numbers, signed URLs, raw rows, inline credentials and invalid catalogs before I/O",
+        "small negative groups, exclusions and pipeline comparators receive the same metadata treatment",
+        "BigQuery transport binds filters and billing project independently and verifies the canonical payload",
+        "decimal margins, ties, missing evidence, minimize direction, negative and zero denominators",
+        "competing champion CAS, key collision, audit authority before projection and stale context",
+        "gateway JWT verifies issuer, audience, time and scoped grants. Deferred revocation holds historical approval",
+        "immutable Vertex identity, unknown create response, renderer failure and cached task rejection",
+        "static viewer disallows scripts, forms, external images, targets, onload and frame navigation",
+        "browser and SQLite migration preserves bytes, stage pins, replay and conflicting champions",
+        "only registered producers can wake existing work. Terminal and conflicting deliveries cannot change a decision",
+        "cancelling a paused submission wakes its observer and confirms the same job without fitting",
+        "crash after Vertex acceptance reconciles the existing job and a cancellation race honors the eventual result",
+        "legacy generation pins, evaluation and handoff versions remain non-promotable and replayable",
+        "report repair failure keeps the verified model, decision, and evaluation unchanged",
+        "published JSON Schemas validate exact issued evidence, nullable comparisons and Unicode configuration imports",
+        "shared project and region enforce one aggregate slot through a restart, independent regions can proceed",
+        "first champion requires sample support, a verified card, minimum quality and secondary guardrails",
+        "reviewer separation and revocation at acceptance preserve the original approval evidence",
+        "20 models and 1,000 runs load once, then refresh only changed IDs across processes and restarts",
+        "scoped refresh rejects stale access, handles grant overlap and includes only authorized integrations and revisions",
+        "bookmark before snapshot avoids lost writes, invalidates on configuration changes and expires on rollover",
+        "worker backlog limit accepts only whole seconds in range",
+        "oldest pending age drives alerts, cooldown and recovery independently of depth",
+        "new quarantine counts alert immediately and only once per process, including restart",
+        "projector, diagnostic, scheduler and task failures throttle separately and never echo inputs",
+        "scheduler stops promptly after a failed poll and waits for active checks on shutdown",
+        "coordination alerts only after retries exhaust and the paused task is committed"
+      ],
+      "skipped": [
+        "Firestore authority has the same transaction, pagination and conflict semantics"
+      ]
+    }
+  }
+}

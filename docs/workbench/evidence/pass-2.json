@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "passId": "23c7ac7f-1da7-4380-89de-0470be73c87a",
+  "full": false,
+  "checkedAt": "2026-12-13T15:41:42.312Z",
+  "restart": "run-ea95aede-fbcd-44a0-afaf-158f006ddd9b",
+  "mode": "local",
+  "sync": {
+    "pending": 0,
+    "quarantined": 0
+  },
+  "champions": [
+    {
+      "actor": "local",
+      "at": "2026-12-13T15:41:07.640Z",
+      "environment": "dev",
+      "id": "admission--dev",
+      "model": "admission",
+      "revision": 1,
+      "runId": "run-ea95aede-fbcd-44a0-afaf-158f006ddd9b"
+    },
+    {
+      "actor": "local",
+      "at": "2026-12-13T15:41:38.973Z",
+      "environment": "prod",
+      "id": "admission--prod",
+      "model": "admission",
+      "revision": 1,
+      "runId": "run-3c452225-2fca-4a15-a426-792238a4c57f"
+    },
+    {
+      "actor": "local",
+      "at": "2026-12-13T15:41:23.266Z",
+      "environment": "qa",
+      "id": "admission--qa",
+      "model": "admission",
+      "revision": 1,
+      "runId": "run-b3d1600b-2c30-4481-b069-02d89b3bc692"
+    }
+  ],
+  "runs": [
+    {
+      "id": "run-3c452225-2fca-4a15-a426-792238a4c57f",
+      "operation": "op-df3d10b5-66af-46f8-ad45-fafc230b2553",
+      "model": "admission",
+      "environment": "prod",
+      "source": "run-b3d1600b-2c30-4481-b069-02d89b3bc692",
+      "execution": "succeeded",
+      "ingestion": "verified",
+      "evaluation": "eligible",
+      "score": 0.8170752124112336,
+      "metric": "roc_auc",
+      "comparisons": [
+        "no baseline",
+        "no baseline",
+        "improved but below margin"
+      ],
+      "parity": true,
+      "card": "verified",
+      "config": "9b128965597d080f6b68f1feaffbcb97b1e270f0e9ad29782d45d2a28abc76eb",
+      "template": "6ee93b991cd2b8159b3aea63393b0312a31c661c164f67b12ed401f77f01aa47",
+      "rows": 542,
+      "version": "f7c030b704a73c03bc7da965f2a3b2fabed7ac55aab62a36501dc388455a8979",
+      "cardSha": "027a8f8cc8a1e05a8dc837f8641122b4caa7a15990c3cf3052a290c92dc553ac",
+      "handoff": "7ec6fafee5f460491221022ef48b1c4eed0f8269d7e760006914959553698142"
+    },
+    {
+      "id": "run-b3d1600b-2c30-4481-b069-02d89b3bc692",
+      "operation": "op-25607d3f-420b-4067-8b46-3e55cfa5f1b1",
+      "model": "admission",
+      "environment": "qa",
+      "source": "run-ea95aede-fbcd-44a0-afaf-158f006ddd9b",
+      "execution": "succeeded",
+      "ingestion": "verified",
+      "evaluation": "eligible",
+      "score": 0.7843480103852065,
+      "metric": "roc_auc",
+      "comparisons": [
+        "no baseline",
+        "no baseline",
+        "improved but below margin"
+      ],
+      "parity": true,
+      "card": "verified",
+      "config": "9cb9ae23b06e4b3f905107ed2ed41f151d6d1df3e42c7a3e7bbdb5e26e0d233c",
+      "template": "6ee93b991cd2b8159b3aea63393b0312a31c661c164f67b12ed401f77f01aa47",
+      "rows": 557,
+      "version": "aab4de4f6ce505bbbbd974ebefd6544538baa82048fb4128b134fe812d1af56b",
+      "cardSha": "d43160c80ed4aaa462921214fb4af5558acc0b67cf5946c82eb512e1c47635ad"
+    },
+    {
+      "id": "run-360ef600-ced3-463b-98cc-7228e3a860e9",
+      "operation": "op-35f31855-d594-456e-a532-e33da553da40",
+      "model": "admission",
+      "environment": "dev",
+      "execution": "cancelled",
+      "ingestion": "waiting",
+      "evaluation": "waiting",
+      "card": "waiting",
+      "config": "dd4ba923c1e8f64ff666f83e9baeef12ab0204d3435f012e92d29731ceb7c243",
+      "template": "6ee93b991cd2b8159b3aea63393b0312a31c661c164f67b12ed401f77f01aa47"
+    },
+    {
+      "id": "run-ea95aede-fbcd-44a0-afaf-158f006ddd9b",
+      "operation": "op-61d265ec-a18d-41a1-a698-5ba967f9cfec",
+      "model": "admission",
+      "environment": "dev",
+      "execution": "succeeded",
+      "ingestion": "verified",
+      "evaluation": "eligible",
+      "score": 0.7907611755432947,
+      "metric": "roc_auc",
+      "comparisons": [
+        "no baseline",
+        "no baseline",
+        "worse"
+      ],
+      "parity": true,
+      "card": "verified",
+      "config": "dd4ba923c1e8f64ff666f83e9baeef12ab0204d3435f012e92d29731ceb7c243",
+      "template": "6ee93b991cd2b8159b3aea63393b0312a31c661c164f67b12ed401f77f01aa47",
+      "rows": 546,
+      "version": "d133f2fda4e0293c12608ac2c29db765cf1113250e4e903cc9fe126879ef8527",
+      "cardSha": "079af9693ef704a54c896f7c65b12e0e64682f68a143004bef7044fe27bb4771"
+    }
+  ]
+}

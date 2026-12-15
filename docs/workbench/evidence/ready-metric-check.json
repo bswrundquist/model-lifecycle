@@ -1,0 +1,890 @@
+{
+  "schemaVersion": 1,
+  "exportType": "metric-check",
+  "id": "run-9f8f66fb-1054-496f-9a74-ef0d0b44058d",
+  "createdAt": "2026-12-14T07:18:12.967Z",
+  "provenance": {
+    "producer": "model-lifecycle",
+    "revision": "9c61089ce36c0067ae36cf2080dc32823cf7b248f4853a403553d08021536ca6"
+  },
+  "value": {
+    "ok": true,
+    "checks": {
+      "test": 29,
+      "baseline": 29,
+      "dummy": 29,
+      "intervals": 16,
+      "boundsReplayed": true,
+      "resamples": 100
+    },
+    "testRows": 546,
+    "selectionRows": 359,
+    "selectionPatients": 120,
+    "options": [
+      {
+        "name": "best_f1",
+        "cutoff": 0.3340598464194552,
+        "selected": false,
+        "metrics": {
+          "accuracy": 0.6908077994428969,
+          "alert_count": 207,
+          "alert_rate": 0.5766016713091922,
+          "balanced_accuracy": 0.7058441558441558,
+          "beta": 2,
+          "expected_cost": 0.5515320334261838,
+          "f1": 0.6925207756232687,
+          "f2": 0.7594167679222357,
+          "f_beta": 0.7594167679222357,
+          "fn": 29,
+          "fp": 82,
+          "mcc": 0.4123812030669255,
+          "net_benefit": 0.23360950446159992,
+          "net_benefit_all": 0.14251958288101924,
+          "net_benefit_none": 0,
+          "npv": 0.8092105263157895,
+          "precision": 0.6038647342995169,
+          "prevalence": 0.42896935933147634,
+          "recall": 0.8116883116883117,
+          "sample_count": 359,
+          "specificity": 0.6,
+          "threshold": 0.3340598464194552,
+          "tn": 123,
+          "tp": 125
+        }
+      },
+      {
+        "name": "best_f2",
+        "cutoff": 0.14437936027553686,
+        "selected": true,
+        "metrics": {
+          "accuracy": 0.5403899721448467,
+          "alert_count": 311,
+          "alert_rate": 0.8662952646239555,
+          "balanced_accuracy": 0.5943300601837187,
+          "beta": 2,
+          "expected_cost": 0.49303621169916434,
+          "f1": 0.6451612903225806,
+          "f2": 0.8090614886731392,
+          "f_beta": 0.8090614886731392,
+          "fn": 4,
+          "fp": 161,
+          "mcc": 0.27435734087058883,
+          "net_benefit": 0.34215179992418265,
+          "net_benefit_all": 0.33261235861209054,
+          "net_benefit_none": 0,
+          "npv": 0.9166666666666666,
+          "precision": 0.48231511254019294,
+          "prevalence": 0.42896935933147634,
+          "recall": 0.974025974025974,
+          "sample_count": 359,
+          "specificity": 0.2146341463414634,
+          "threshold": 0.14437936027553686,
+          "tn": 44,
+          "tp": 150
+        }
+      },
+      {
+        "name": "best_f_beta",
+        "cutoff": 0.14437936027553686,
+        "selected": false,
+        "metrics": {
+          "accuracy": 0.5403899721448467,
+          "alert_count": 311,
+          "alert_rate": 0.8662952646239555,
+          "balanced_accuracy": 0.5943300601837187,
+          "beta": 2,
+          "expected_cost": 0.49303621169916434,
+          "f1": 0.6451612903225806,
+          "f2": 0.8090614886731392,
+          "f_beta": 0.8090614886731392,
+          "fn": 4,
+          "fp": 161,
+          "mcc": 0.27435734087058883,
+          "net_benefit": 0.34215179992418265,
+          "net_benefit_all": 0.33261235861209054,
+          "net_benefit_none": 0,
+          "npv": 0.9166666666666666,
+          "precision": 0.48231511254019294,
+          "prevalence": 0.42896935933147634,
+          "recall": 0.974025974025974,
+          "sample_count": 359,
+          "specificity": 0.2146341463414634,
+          "threshold": 0.14437936027553686,
+          "tn": 44,
+          "tp": 150
+        }
+      },
+      {
+        "name": "best_accuracy",
+        "cutoff": 0.5294789414422248,
+        "selected": false,
+        "metrics": {
+          "accuracy": 0.713091922005571,
+          "alert_count": 107,
+          "alert_rate": 0.298050139275766,
+          "balanced_accuracy": 0.6882008235666772,
+          "beta": 2,
+          "expected_cost": 0.9136490250696379,
+          "f1": 0.6053639846743295,
+          "f2": 0.5463347164591977,
+          "f_beta": 0.5463347164591977,
+          "fn": 75,
+          "fp": 28,
+          "mcc": 0.4072833413043697,
+          "net_benefit": 0.13228831512186917,
+          "net_benefit_all": -0.21361335541245913,
+          "net_benefit_none": 0,
+          "npv": 0.7023809523809523,
+          "precision": 0.7383177570093458,
+          "prevalence": 0.42896935933147634,
+          "recall": 0.512987012987013,
+          "sample_count": 359,
+          "specificity": 0.8634146341463415,
+          "threshold": 0.5294789414422248,
+          "tn": 177,
+          "tp": 79
+        }
+      },
+      {
+        "name": "best_balanced_accuracy",
+        "cutoff": 0.35277511958408686,
+        "selected": false,
+        "metrics": {
+          "accuracy": 0.6963788300835655,
+          "alert_count": 195,
+          "alert_rate": 0.5431754874651811,
+          "balanced_accuracy": 0.7066835603420969,
+          "beta": 2,
+          "expected_cost": 0.5877437325905293,
+          "f1": 0.6876790830945558,
+          "f2": 0.7398273736128237,
+          "f_beta": 0.7398273736128237,
+          "fn": 34,
+          "fp": 75,
+          "mcc": 0.41070878365288077,
+          "net_benefit": 0.2203917760435502,
+          "net_benefit_all": 0.11772452211420899,
+          "net_benefit_none": 0,
+          "npv": 0.7926829268292683,
+          "precision": 0.6153846153846154,
+          "prevalence": 0.42896935933147634,
+          "recall": 0.7792207792207793,
+          "sample_count": 359,
+          "specificity": 0.6341463414634146,
+          "threshold": 0.35277511958408686,
+          "tn": 130,
+          "tp": 120
+        }
+      },
+      {
+        "name": "best_mcc",
+        "cutoff": 0.3340598464194552,
+        "selected": false,
+        "metrics": {
+          "accuracy": 0.6908077994428969,
+          "alert_count": 207,
+          "alert_rate": 0.5766016713091922,
+          "balanced_accuracy": 0.7058441558441558,
+          "beta": 2,
+          "expected_cost": 0.5515320334261838,
+          "f1": 0.6925207756232687,
+          "f2": 0.7594167679222357,
+          "f_beta": 0.7594167679222357,
+          "fn": 29,
+          "fp": 82,
+          "mcc": 0.4123812030669255,
+          "net_benefit": 0.23360950446159992,
+          "net_benefit_all": 0.14251958288101924,
+          "net_benefit_none": 0,
+          "npv": 0.8092105263157895,
+          "precision": 0.6038647342995169,
+          "prevalence": 0.42896935933147634,
+          "recall": 0.8116883116883117,
+          "sample_count": 359,
+          "specificity": 0.6,
+          "threshold": 0.3340598464194552,
+          "tn": 123,
+          "tp": 125
+        }
+      },
+      {
+        "name": "best_precision",
+        "cutoff": 0.9883990335556785,
+        "selected": false,
+        "metrics": {
+          "accuracy": 0.5738161559888579,
+          "alert_count": 1,
+          "alert_rate": 0.002785515320334262,
+          "balanced_accuracy": 0.5032467532467533,
+          "beta": 2,
+          "expected_cost": 1.7047353760445683,
+          "f1": 0.012903225806451613,
+          "f2": 0.008103727714748784,
+          "f_beta": 0.008103727714748784,
+          "fn": 153,
+          "fp": 0,
+          "mcc": 0.060978264081685114,
+          "net_benefit": 0.002785515320334262,
+          "net_benefit_all": -48.22267842159253,
+          "net_benefit_none": 0,
+          "npv": 0.5726256983240223,
+          "precision": 1,
+          "prevalence": 0.42896935933147634,
+          "recall": 0.006493506493506494,
+          "sample_count": 359,
+          "specificity": 1,
+          "threshold": 0.9883990335556785,
+          "tn": 205,
+          "tp": 1
+        }
+      },
+      {
+        "name": "best_recall",
+        "cutoff": 0.09162564559640941,
+        "selected": false,
+        "metrics": {
+          "accuracy": 0.45403899721448465,
+          "alert_count": 350,
+          "alert_rate": 0.9749303621169917,
+          "balanced_accuracy": 0.5219512195121951,
+          "beta": 2,
+          "expected_cost": 0.5459610027855153,
+          "f1": 0.6111111111111112,
+          "f2": 0.7971014492753623,
+          "f_beta": 0.7971014492753623,
+          "fn": 0,
+          "fp": 196,
+          "mcc": 0.13898587399707824,
+          "net_benefit": 0.373899520439415,
+          "net_benefit_all": 0.37137080334743267,
+          "net_benefit_none": 0,
+          "npv": 1,
+          "precision": 0.44,
+          "prevalence": 0.42896935933147634,
+          "recall": 1,
+          "sample_count": 359,
+          "specificity": 0.04390243902439024,
+          "threshold": 0.09162564559640941,
+          "tn": 9,
+          "tp": 154
+        }
+      },
+      {
+        "name": "min_cost",
+        "cutoff": 0.14437936027553686,
+        "selected": false,
+        "metrics": {
+          "accuracy": 0.5403899721448467,
+          "alert_count": 311,
+          "alert_rate": 0.8662952646239555,
+          "balanced_accuracy": 0.5943300601837187,
+          "beta": 2,
+          "expected_cost": 0.49303621169916434,
+          "f1": 0.6451612903225806,
+          "f2": 0.8090614886731392,
+          "f_beta": 0.8090614886731392,
+          "fn": 4,
+          "fp": 161,
+          "mcc": 0.27435734087058883,
+          "net_benefit": 0.34215179992418265,
+          "net_benefit_all": 0.33261235861209054,
+          "net_benefit_none": 0,
+          "npv": 0.9166666666666666,
+          "precision": 0.48231511254019294,
+          "prevalence": 0.42896935933147634,
+          "recall": 0.974025974025974,
+          "sample_count": 359,
+          "specificity": 0.2146341463414634,
+          "threshold": 0.14437936027553686,
+          "tn": 44,
+          "tp": 150
+        }
+      },
+      {
+        "name": "recall_at_min_precision",
+        "cutoff": 0.17958571024680942,
+        "selected": false,
+        "metrics": {
+          "accuracy": 0.5710306406685237,
+          "alert_count": 290,
+          "alert_rate": 0.807799442896936,
+          "balanced_accuracy": 0.6171206841938549,
+          "beta": 2,
+          "expected_cost": 0.5041782729805014,
+          "f1": 0.6531531531531531,
+          "f2": 0.8002207505518764,
+          "f_beta": 0.8002207505518764,
+          "fn": 9,
+          "fp": 145,
+          "mcc": 0.2942234902760835,
+          "net_benefit": 0.31548753842002203,
+          "net_benefit_all": 0.30397282470505266,
+          "net_benefit_none": 0,
+          "npv": 0.8695652173913043,
+          "precision": 0.5,
+          "prevalence": 0.42896935933147634,
+          "recall": 0.9415584415584416,
+          "sample_count": 359,
+          "specificity": 0.2926829268292683,
+          "threshold": 0.17958571024680942,
+          "tn": 60,
+          "tp": 145
+        }
+      },
+      {
+        "name": "precision_at_min_recall",
+        "cutoff": 0.3340598464194552,
+        "selected": false,
+        "metrics": {
+          "accuracy": 0.6908077994428969,
+          "alert_count": 207,
+          "alert_rate": 0.5766016713091922,
+          "balanced_accuracy": 0.7058441558441558,
+          "beta": 2,
+          "expected_cost": 0.5515320334261838,
+          "f1": 0.6925207756232687,
+          "f2": 0.7594167679222357,
+          "f_beta": 0.7594167679222357,
+          "fn": 29,
+          "fp": 82,
+          "mcc": 0.4123812030669255,
+          "net_benefit": 0.23360950446159992,
+          "net_benefit_all": 0.14251958288101924,
+          "net_benefit_none": 0,
+          "npv": 0.8092105263157895,
+          "precision": 0.6038647342995169,
+          "prevalence": 0.42896935933147634,
+          "recall": 0.8116883116883117,
+          "sample_count": 359,
+          "specificity": 0.6,
+          "threshold": 0.3340598464194552,
+          "tn": 123,
+          "tp": 125
+        }
+      },
+      {
+        "name": "recall_at_max_alert_rate",
+        "cutoff": 0.6276507275675731,
+        "selected": false,
+        "metrics": {
+          "accuracy": 0.7019498607242339,
+          "alert_count": 89,
+          "alert_rate": 0.2479108635097493,
+          "balanced_accuracy": 0.6695597085840989,
+          "beta": 2,
+          "expected_cost": 1.0167130919220055,
+          "f1": 0.5596707818930041,
+          "f2": 0.48226950354609927,
+          "f_beta": 0.48226950354609927,
+          "fn": 86,
+          "fp": 21,
+          "mcc": 0.3886986772312779,
+          "net_benefit": 0.09081153216182733,
+          "net_benefit_all": -0.5335887107773334,
+          "net_benefit_none": 0,
+          "npv": 0.6814814814814815,
+          "precision": 0.7640449438202247,
+          "prevalence": 0.42896935933147634,
+          "recall": 0.44155844155844154,
+          "sample_count": 359,
+          "specificity": 0.8975609756097561,
+          "threshold": 0.6276507275675731,
+          "tn": 184,
+          "tp": 68
+        }
+      },
+      {
+        "name": "default_0_5",
+        "cutoff": 0.5,
+        "selected": false,
+        "metrics": {
+          "accuracy": 0.7047353760445683,
+          "alert_count": 122,
+          "alert_rate": 0.3398328690807799,
+          "balanced_accuracy": 0.6857301235350015,
+          "beta": 2,
+          "expected_cost": 0.871866295264624,
+          "f1": 0.6159420289855072,
+          "f2": 0.575880758807588,
+          "f_beta": 0.575880758807588,
+          "fn": 69,
+          "fp": 37,
+          "mcc": 0.38814638512980937,
+          "net_benefit": 0.13370473537604458,
+          "net_benefit_all": -0.14206128133704735,
+          "net_benefit_none": 0,
+          "npv": 0.7088607594936709,
+          "precision": 0.6967213114754098,
+          "prevalence": 0.42896935933147634,
+          "recall": 0.551948051948052,
+          "sample_count": 359,
+          "specificity": 0.8195121951219512,
+          "threshold": 0.5,
+          "tn": 168,
+          "tp": 85
+        }
+      },
+      {
+        "name": "fixed",
+        "cutoff": 0.35,
+        "selected": false,
+        "metrics": {
+          "accuracy": 0.6908077994428969,
+          "alert_count": 197,
+          "alert_rate": 0.5487465181058496,
+          "balanced_accuracy": 0.7018055115616091,
+          "beta": 2,
+          "expected_cost": 0.5933147632311978,
+          "f1": 0.6837606837606838,
+          "f2": 0.7380073800738007,
+          "f_beta": 0.7380073800738007,
+          "fn": 34,
+          "fp": 77,
+          "mcc": 0.4014298743172477,
+          "net_benefit": 0.21877008785086782,
+          "net_benefit_all": 0.12149132204842515,
+          "net_benefit_none": 0,
+          "npv": 0.7901234567901234,
+          "precision": 0.6091370558375635,
+          "prevalence": 0.42896935933147634,
+          "recall": 0.7792207792207793,
+          "sample_count": 359,
+          "specificity": 0.624390243902439,
+          "threshold": 0.35,
+          "tn": 128,
+          "tp": 120
+        }
+      },
+      {
+        "name": "preview",
+        "cutoff": 0.14437936027553686,
+        "selected": false,
+        "metrics": {
+          "accuracy": 0.5403899721448467,
+          "alert_count": 311,
+          "alert_rate": 0.8662952646239555,
+          "balanced_accuracy": 0.5943300601837187,
+          "beta": 2,
+          "expected_cost": 0.9972144846796658,
+          "f1": 0.6451612903225806,
+          "f2": 0.8090614886731392,
+          "f_beta": 0.8090614886731392,
+          "fn": 4,
+          "fp": 161,
+          "mcc": 0.27435734087058883,
+          "net_benefit": 0.34215179992418265,
+          "net_benefit_all": 0.33261235861209054,
+          "net_benefit_none": 0,
+          "npv": 0.9166666666666666,
+          "precision": 0.48231511254019294,
+          "prevalence": 0.42896935933147634,
+          "recall": 0.974025974025974,
+          "sample_count": 359,
+          "specificity": 0.2146341463414634,
+          "threshold": 0.14437936027553686,
+          "tn": 44,
+          "tp": 150
+        }
+      }
+    ],
+    "runId": "run-9f8f66fb-1054-496f-9a74-ef0d0b44058d",
+    "model": "admission",
+    "environment": "dev",
+    "at": "2026-12-14T07:18:06.388Z",
+    "task": "binary",
+    "splitId": "30ab4e0c721257d924791e9b3ce4504ee22f3dec478ce7775ef88db8e846d5d1",
+    "basisId": "a2d1d462ebd81ecaf6c080f40a7f21a83b6cb47efa7684b806bdd3e6f0f1bec5",
+    "modelVersion": "00144f30b5dbf5feee4c3472d4ea98d01b0f1c35639f01f9f42b9365cdac3230",
+    "revision": "9c61089ce36c0067ae36cf2080dc32823cf7b248f4853a403553d08021536ca6",
+    "configuration": "4a60a9163b96bdf644d2638ec51b6f5bc6df7b040e09c21ffdfb4333383af2a4",
+    "selectionSplit": "threshold",
+    "evaluationSplit": "test",
+    "policy": {
+      "constraints": {},
+      "direction": "max",
+      "feasible": true,
+      "name": "best_f2",
+      "objective": "f2",
+      "reason": null,
+      "selection_split": "threshold",
+      "threshold": 0.14437936027553686,
+      "tie_break": "largest numeric threshold"
+    },
+    "previewRule": {
+      "deployment": "min_cost",
+      "fp_cost": 2,
+      "fn_cost": 9
+    },
+    "development": {
+      "classOrder": [
+        "stable",
+        "admitted"
+      ],
+      "positiveClass": "admitted",
+      "rules": {
+        "best_f1": {
+          "deployment": "best_f1"
+        },
+        "best_f2": {
+          "deployment": "best_f2"
+        },
+        "best_f_beta": {
+          "deployment": "best_f_beta",
+          "beta": 2
+        },
+        "best_accuracy": {
+          "deployment": "best_accuracy"
+        },
+        "best_balanced_accuracy": {
+          "deployment": "best_balanced_accuracy"
+        },
+        "best_mcc": {
+          "deployment": "best_mcc"
+        },
+        "best_precision": {
+          "deployment": "best_precision"
+        },
+        "best_recall": {
+          "deployment": "best_recall"
+        },
+        "min_cost": {
+          "deployment": "min_cost",
+          "fp_cost": 1,
+          "fn_cost": 4
+        },
+        "recall_at_min_precision": {
+          "deployment": "recall_at_min_precision",
+          "min_precision": 0.5
+        },
+        "precision_at_min_recall": {
+          "deployment": "precision_at_min_recall",
+          "min_recall": 0.8
+        },
+        "recall_at_max_alert_rate": {
+          "deployment": "recall_at_max_alert_rate",
+          "max_alert_rate": 0.25
+        },
+        "default_0_5": {
+          "deployment": "default_0_5"
+        },
+        "fixed": {
+          "deployment": "fixed",
+          "fixed": 0.35
+        },
+        "preview": {
+          "deployment": "min_cost",
+          "fp_cost": 2,
+          "fn_cost": 9
+        }
+      },
+      "pricing": {
+        "fp_cost": 2,
+        "fn_cost": 9,
+        "perRow": {
+          "best_f1": 1.1838440111420614,
+          "best_f2": 0.9972144846796658,
+          "best_f_beta": 0.9972144846796658,
+          "best_accuracy": 2.0362116991643453,
+          "best_balanced_accuracy": 1.2701949860724233,
+          "best_mcc": 1.1838440111420614,
+          "best_precision": 3.8356545961002784,
+          "best_recall": 1.0919220055710306,
+          "min_cost": 0.9972144846796658,
+          "recall_at_min_precision": 1.033426183844011,
+          "precision_at_min_recall": 1.1838440111420614,
+          "recall_at_max_alert_rate": 2.2729805013927575,
+          "default_0_5": 1.935933147632312,
+          "fixed": 1.2813370473537604,
+          "preview": 0.9972144846796658
+        }
+      }
+    },
+    "finalMetrics": {
+      "test": {
+        "accuracy": 0.4908424908424908,
+        "alert_count": 474,
+        "alert_rate": 0.8681318681318682,
+        "average_precision": 0.7269982687736047,
+        "balanced_accuracy": 0.5738514806891116,
+        "beta": 2,
+        "brier_score": 0.17892616246338133,
+        "expected_calibration_error": 0.03927512667101647,
+        "expected_cost": 0.5586080586080586,
+        "f1": 0.5959302325581395,
+        "f2": 0.7706766917293233,
+        "f_beta": 0.7706766917293233,
+        "fn": 9,
+        "fp": 269,
+        "log_loss": 0.5353333044355499,
+        "mcc": 0.21311288693011463,
+        "net_benefit": 0.2923229525911569,
+        "net_benefit_all": 0.28933620832893636,
+        "net_benefit_none": 0,
+        "npv": 0.875,
+        "precision": 0.43248945147679324,
+        "prevalence": 0.39194139194139194,
+        "recall": 0.9579439252336449,
+        "roc_auc": 0.7907611755432947,
+        "sample_count": 546,
+        "specificity": 0.1897590361445783,
+        "threshold": 0.14437936027553686,
+        "tn": 63,
+        "tp": 205
+      },
+      "baseline": {
+        "accuracy": 0.7326007326007326,
+        "alert_count": 184,
+        "alert_rate": 0.336996336996337,
+        "average_precision": 0.7270979020399316,
+        "balanced_accuracy": 0.7070431257741245,
+        "beta": 2,
+        "brier_score": 0.1790722295958937,
+        "expected_calibration_error": 0.039260077162241155,
+        "expected_cost": 0.7509157509157509,
+        "f1": 0.6331658291457286,
+        "f2": 0.6057692307692307,
+        "f_beta": 0.6057692307692307,
+        "fn": 88,
+        "fp": 58,
+        "log_loss": 0.53579554641622,
+        "mcc": 0.4276648364725756,
+        "net_benefit": 0.12454212454212456,
+        "net_benefit_all": -0.21611721611721607,
+        "net_benefit_none": 0,
+        "npv": 0.7569060773480663,
+        "precision": 0.6847826086956522,
+        "prevalence": 0.39194139194139194,
+        "recall": 0.5887850467289719,
+        "roc_auc": 0.7908597004841796,
+        "sample_count": 546,
+        "specificity": 0.8253012048192772,
+        "threshold": 0.5,
+        "tn": 274,
+        "tp": 126
+      },
+      "dummy": {
+        "accuracy": 0.608058608058608,
+        "alert_count": 0,
+        "alert_rate": 0,
+        "average_precision": 0.39194139194139194,
+        "balanced_accuracy": 0.5,
+        "beta": 2,
+        "brier_score": 0.23857481500454472,
+        "expected_calibration_error": 0.01585805095554399,
+        "expected_cost": 1.5677655677655677,
+        "f1": 0,
+        "f2": 0,
+        "f_beta": 0,
+        "fn": 214,
+        "fp": 0,
+        "log_loss": 0.6701314445171643,
+        "mcc": null,
+        "net_benefit": 0,
+        "net_benefit_all": -0.21611721611721607,
+        "net_benefit_none": 0,
+        "npv": 0.608058608058608,
+        "precision": null,
+        "prevalence": 0.39194139194139194,
+        "recall": 0,
+        "roc_auc": 0.5,
+        "sample_count": 546,
+        "specificity": 1,
+        "threshold": 0.5,
+        "tn": 332,
+        "tp": 0
+      },
+      "definitions": {
+        "accuracy": [
+          "Accuracy",
+          "Fraction of predictions matching the observed class.",
+          "proportion"
+        ],
+        "alert_count": [
+          "Alerts",
+          "Rows reaching the frozen threshold.",
+          "rows"
+        ],
+        "alert_rate": [
+          "Alert rate",
+          "Fraction of rows reaching the frozen threshold.",
+          "proportion"
+        ],
+        "average_precision": [
+          "Average precision",
+          "Stepwise precision weighted by increases in recall.",
+          "proportion"
+        ],
+        "balanced_accuracy": [
+          "Balanced accuracy",
+          "Mean recall across the declared classes. Requires support for every class.",
+          "proportion"
+        ],
+        "beta": [
+          "Beta",
+          "Relative recall weight used by the F-beta score.",
+          "unitless"
+        ],
+        "brier_score": [
+          "Brier score",
+          "Mean squared probability error for binary outcomes, or mean summed class probability errors squared for multiclass.",
+          "unitless"
+        ],
+        "expected_calibration_error": [
+          "Calibration error",
+          "Weighted absolute prediction and observation gap in ten equal-width probability bins.",
+          "proportion"
+        ],
+        "expected_cost": [
+          "Expected cost",
+          "Mean error cost at the configured false-positive and false-negative costs.",
+          "cost per row"
+        ],
+        "f1": [
+          "F1",
+          "Harmonic mean of precision and recall at the frozen decision rule.",
+          "proportion"
+        ],
+        "f2": [
+          "F2",
+          "F score with beta 2 at the frozen rule.",
+          "proportion"
+        ],
+        "f_beta": [
+          "Fβ",
+          "F score using the configured beta at the frozen rule.",
+          "proportion"
+        ],
+        "fn": [
+          "False negatives",
+          "Positive labels classified as negative.",
+          "rows"
+        ],
+        "fp": [
+          "False positives",
+          "Negative labels classified as positive.",
+          "rows"
+        ],
+        "log_loss": [
+          "Log loss",
+          "Mean negative natural log probability of the true class.",
+          "nats"
+        ],
+        "mcc": [
+          "MCC",
+          "Matthews correlation between the binary prediction and observed class.",
+          "correlation"
+        ],
+        "net_benefit": [
+          "Net benefit",
+          "True positive fraction minus the false positive fraction weighted by threshold odds.",
+          "per row"
+        ],
+        "net_benefit_all": [
+          "Net benefit of alerting on all",
+          "Net benefit if every observation triggers an alert.",
+          "per row"
+        ],
+        "net_benefit_none": [
+          "Net benefit of no alerts",
+          "Net benefit of never making a positive prediction.",
+          "per row"
+        ],
+        "npv": [
+          "Negative predictive value",
+          "Fraction of negative predictions that are true negatives.",
+          "proportion"
+        ],
+        "precision": [
+          "Precision",
+          "Fraction of alerts with positive outcomes at the frozen decision rule.",
+          "proportion"
+        ],
+        "prevalence": [
+          "Prevalence",
+          "Fraction of rows with a positive outcome.",
+          "proportion"
+        ],
+        "recall": [
+          "Recall",
+          "Fraction of positives identified by the frozen decision rule.",
+          "proportion"
+        ],
+        "roc_auc": [
+          "ROC AUC",
+          "Probability a positive observation outranks a negative, with half credit for ties.",
+          "proportion"
+        ],
+        "sample_count": [
+          "Observations",
+          "Number of evaluated observations.",
+          "rows"
+        ],
+        "specificity": [
+          "Specificity",
+          "Fraction of negatives correctly rejected by the frozen rule.",
+          "proportion"
+        ],
+        "threshold": [
+          "Threshold",
+          "Frozen inclusive positive-class probability cutoff.",
+          "probability"
+        ],
+        "tn": [
+          "True negatives",
+          "Negative labels classified as negative.",
+          "rows"
+        ],
+        "tp": [
+          "True positives",
+          "Positive labels classified as positive.",
+          "rows"
+        ]
+      },
+      "undefinedReasons": {}
+    },
+    "evidence": [
+      {
+        "path": "bundle/manifest.json",
+        "uri": "gs://ml-lifecycle-dev-wb-artifacts/archives/admission/dev/runs/run-9f8f66fb-1054-496f-9a74-ef0d0b44058d/bundle/manifest.json",
+        "generation": "1797195934325557",
+        "sha256": "c55e806b1f1e25cdfae8cfe34b3c73ad0526bba69e698fefb6fcc4552b3b298a"
+      },
+      {
+        "path": "config.resolved.json",
+        "uri": "gs://ml-lifecycle-dev-wb-artifacts/archives/admission/dev/runs/run-9f8f66fb-1054-496f-9a74-ef0d0b44058d/config.resolved.json",
+        "generation": "1797195935256322",
+        "sha256": "806b015357565e5c0f5a3564bcfa7cce3d5994ce90790b3cc7abcbcdfa436903"
+      },
+      {
+        "path": "metrics.json",
+        "uri": "gs://ml-lifecycle-dev-wb-artifacts/archives/admission/dev/runs/run-9f8f66fb-1054-496f-9a74-ef0d0b44058d/metrics.json",
+        "generation": "1797195937945855",
+        "sha256": "1e9d0ef33eb68ab5c54a01cde3ab995e8227815aa16ea9d76a111c1f97ab5da0"
+      },
+      {
+        "path": "policies.json",
+        "uri": "gs://ml-lifecycle-dev-wb-artifacts/archives/admission/dev/runs/run-9f8f66fb-1054-496f-9a74-ef0d0b44058d/policies.json",
+        "generation": "1797195938319351",
+        "sha256": "46b6c26537299f03b27364ced3a45f9a038a2f8e5e9b7c98832657fd1c0bfd48"
+      },
+      {
+        "path": "predictions.parquet",
+        "uri": "gs://ml-lifecycle-dev-wb-artifacts/archives/admission/dev/runs/run-9f8f66fb-1054-496f-9a74-ef0d0b44058d/predictions.parquet",
+        "generation": "1797195938402052",
+        "sha256": "575f7f8bea5245fb0638f5d8b7f8a007c69a0ea6c5c79c9aca173b8bfd868173"
+      },
+      {
+        "path": "splits.parquet",
+        "uri": "gs://ml-lifecycle-dev-wb-artifacts/archives/admission/dev/runs/run-9f8f66fb-1054-496f-9a74-ef0d0b44058d/splits.parquet",
+        "generation": "1797195939089776",
+        "sha256": "30ab4e0c721257d924791e9b3ce4504ee22f3dec478ce7775ef88db8e846d5d1"
+      },
+      {
+        "path": "uncertainty.json",
+        "uri": "gs://ml-lifecycle-dev-wb-artifacts/archives/admission/dev/runs/run-9f8f66fb-1054-496f-9a74-ef0d0b44058d/uncertainty.json",
+        "generation": "1797195940799130",
+        "sha256": "7f4f9a4a260ded181f666b4bb10249e3a173e1dd6b03c0fc23105d25318892d2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "scope": "Cloud Build in foundation-main-42jk, isolated network, synthetic fits and simulated providers",
+  "browser": {
+    "build": "e9e6d3ce-5f47-48f2-9840-85e96295b99f",
+    "overallBuild": "failed in the separate API step",
+    "step": "passed",
+    "passed": 2,
+    "version": "159.0.8154.6",
+    "checkedAt": "2026-12-13T22:11:40.549Z",
+    "catalog": {
+      "pending": 0,
+      "quarantined": 0
+    },
+    "errors": [],
+    "runs": [
+      {
+        "id": "run-da961717-b85a-4535-a48d-7bb7107c96b3",
+        "environment": "dev",
+        "execution": "succeeded",
+        "card": "verified",
+        "outcomes": [
+          "worse",
+          "worse",
+          "tied",
+          "improved"
+        ],
+        "approvals": [],
+        "comparison": "ineligible",
+        "handoff": false,
+        "artifactCount": 93,
+        "cardSha256": "c8606c82214f50997bd3591ed0d0a939f73942983fe3d25ca9be251f93f9e0d5"
+      },
+      {
+        "id": "run-23028236-bd9f-467d-ac6d-8a9f86819ea4",
+        "environment": "prod",
+        "execution": "succeeded",
+        "card": "verified",
+        "outcomes": [
+          "no baseline",
+          "no baseline",
+          "improved but below margin",
+          "improved"
+        ],
+        "approvals": [
+          "training",
+          "acceptance",
+          "handoff"
+        ],
+        "comparison": "eligible",
+        "handoff": true,
+        "revision": 1,
+        "artifactCount": 93,
+        "cardSha256": "1532b6a04678da822cf279ed963cb3fa636d5aa8a03a864c7f2604ccbd8966e5"
+      },
+      {
+        "id": "run-7d415edf-3ec0-44d3-845c-9222b276442a",
+        "environment": "qa",
+        "execution": "succeeded",
+        "card": "verified",
+        "outcomes": [
+          "no baseline",
+          "no baseline",
+          "improved but below margin",
+          "improved"
+        ],
+        "approvals": [
+          "acceptance"
+        ],
+        "comparison": "eligible",
+        "handoff": false,
+        "revision": 1,
+        "artifactCount": 93,
+        "cardSha256": "1e4fa8ce6f9600bb8974b6d242849995f91e246d421a3d8cb172361b0cf5c80b"
+      },
+      {
+        "id": "run-6e1835b1-3f38-42e3-9399-6962357f08d3",
+        "environment": "qa",
+        "execution": "failed",
+        "card": "waiting",
+        "approvals": [],
+        "comparison": "waiting",
+        "handoff": false
+      },
+      {
+        "id": "run-ff6342e1-34b7-4b7b-af3b-7b9ba3a4e82f",
+        "environment": "dev",
+        "execution": "succeeded",
+        "card": "verified",
+        "outcomes": [
+          "no baseline",
+          "no baseline",
+          "worse",
+          "improved"
+        ],
+        "approvals": [],
+        "comparison": "eligible",
+        "handoff": false,
+        "revision": 1,
+        "artifactCount": 93,
+        "cardSha256": "24b9e9352aa59d8f67dc51321abeaffa6ffc925d063fc471fe1016ec07d2b239"
+      }
+    ],
+    "downloads": {
+      "run": "run-23028236-bd9f-467d-ac6d-8a9f86819ea4",
+      "validated": [
+        "requested",
+        "resolved",
+        "execution",
+        "comparison",
+        "runtime",
+        "evaluation",
+        "run",
+        "receipt",
+        "approvals",
+        "artifacts",
+        "lineage",
+        "handoff"
+      ]
+    },
+    "cancellation": {
+      "run": "run-504a5cc2-d05a-4df8-9fdf-206e1589705c",
+      "states": [
+        "running",
+        "cancel requested",
+        "cancelled"
+      ],
+      "errors": [],
+      "catalog": {
+        "pending": 0,
+        "quarantined": 0
+      }
+    }
+  },
+  "api": {
+    "build": "9e2d1e57-1135-42de-9b0e-3fc87a259769",
+    "overallBuild": "passed",
+    "step": "passed",
+    "passId": "c3fa5fea-e954-4ead-87da-d8cfa849d7e7",
+    "restart": "run-47a7d314-ccbc-403e-ba9d-7b5194c602e3",
+    "accepted": [
+      {
+        "model": "admission",
+        "environment": "dev",
+        "id": "run-47a7d314-ccbc-403e-ba9d-7b5194c602e3",
+        "initialState": "queued"
+      },
+      {
+        "model": "admission",
+        "environment": "dev",
+        "id": "run-9125f69b-287e-4793-b166-af5e49fca7c7",
+        "initialState": "queued"
+      },
+      {
+        "model": "admission",
+        "environment": "qa",
+        "id": "run-efd65700-9645-4441-94e7-e61295ae54a2",
+        "initialState": "queued"
+      },
+      {
+        "model": "admission",
+        "environment": "prod",
+        "id": "run-ff176e3a-bc76-4de8-9585-ce527575e519",
+        "initialState": "approval pending"
+      },
+      {
+        "model": "admission",
+        "environment": "dev",
+        "id": "run-c0ce2a08-9d16-48d9-9684-13e297f4a859",
+        "initialState": "queued"
+      },
+      {
+        "model": "admission",
+        "environment": "dev",
+        "id": "run-91a548b6-0cdf-405c-8444-ee9df007c22f",
+        "initialState": "queued"
+      },
+      {
+        "model": "admission",
+        "environment": "dev",
+        "id": "run-0a1d2c8f-4396-43df-82a1-334d3e86165e",
+        "initialState": "queued"
+      },
+      {
+        "model": "utilization",
+        "environment": "dev",
+        "id": "run-0137b778-5847-4be3-9c0c-d8bc59343e23",
+        "initialState": "queued"
+      },
+      {
+        "model": "state",
+        "environment": "dev",
+        "id": "run-7429e511-464b-4f3a-9814-b8c1d7886fa4",
+        "initialState": "queued"
+      },
+      {
+        "model": "temporal",
+        "environment": "dev",
+        "id": "run-d086e3b0-4bb5-49ca-af7b-85a29da14b79",
+        "initialState": "queued"
+      },
+      {
+        "model": "legacy",
+        "environment": "dev",
+        "id": "run-38fada5e-2410-4f49-8fe8-56ea4aec89c5",
+        "initialState": "queued"
+      },
+      {
+        "model": "admission",
+        "environment": "dev",
+        "id": "run-49466d7f-87a0-4fce-9c70-47c9ce0c5c6f",
+        "initialState": "queued"
+      },
+      {
+        "model": "admission",
+        "environment": "dev",
+        "id": "run-4c1c7252-2f6d-409f-8200-91a168bc7a49",
+        "initialState": "queued"
+      }
+    ],
+    "catalog": {
+      "pending": 0,
+      "quarantined": 0
+    }
+  },
+  "monthly": {
+    "build": "70e495cc-d39c-4f1b-b835-6ab0fb779f0a",
+    "scope": "Live GCP synthetic publisher",
+    "image": "sha256:b08bdaca14b38c8c412144afdc3ff234aafd202ce3b391290bb54579ecbc4995",
+    "publish": "lifecycle-monthly-26f4e144b7-jclhk",
+    "retry": "lifecycle-monthly-8f52205b84-j2ldz",
+    "receipt": {
+      "file": "through-2026-11.json",
+      "months": 12,
+      "feeds": 5,
+      "generation": "1797199909117011",
+      "size": 16154,
+      "sha256": "b0a5056527f7e27770603b3d371ecc254180af1b83be138dd80763409e1cc6c5"
+    },
+    "retriedReceipt": {
+      "file": "through-2026-11.json",
+      "months": 12,
+      "feeds": 5,
+      "generation": "1797199909117011",
+      "size": 16154,
+      "sha256": "b0a5056527f7e27770603b3d371ecc254180af1b83be138dd80763409e1cc6c5"
+    }
+  }
+}

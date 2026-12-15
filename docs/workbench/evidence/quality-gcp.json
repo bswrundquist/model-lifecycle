@@ -1,0 +1,698 @@
+{
+  "schemaVersion": 1,
+  "source": "GCP \u00b7 synthetic test publications only",
+  "observedAt": "2026-12-13T22:00:01.440Z",
+  "appBase": "72ff0d83cc28a480eebc699def2506b2ff9e3be1",
+  "cloud": {
+    "project": "foundation-main-42jk",
+    "catalog": "lifecycle",
+    "queryProject": "foundation-main-42jk",
+    "location": "us-central1",
+    "firestore": "lifecycle",
+    "sync": {
+      "pending": 0,
+      "quarantined": 0
+    }
+  },
+  "catalogTest": {
+    "test": "live catalog",
+    "target": "foundation-main-42jk/wb-check-9baf24434d88f0102c:foundation-main-42jk.wb_check_9baf24434d88f0102c",
+    "model": "synthetic-9686315a-c83a-4f32-bb17-6576e4ea9b2b",
+    "status": "passed",
+    "championRevision": 2,
+    "simultaneousModels": 20,
+    "overlappingGrants": 62,
+    "distinctPagedEvents": 20,
+    "duplicateReplays": 2,
+    "quarantinedSyntheticEvent": "test-synthetic-9686315a-c83a-4f32-bb17-6576e4ea9b2b",
+    "evidenceRetained": false,
+    "resourcesRemoved": true
+  },
+  "history": {
+    "id": "run-9f8f66fb-1054-496f-9a74-ef0d0b44058d",
+    "count": 20,
+    "latestRevision": 25,
+    "action": "handoff"
+  },
+  "runs": [
+    {
+      "model": "admission",
+      "id": "run-9f8f66fb-1054-496f-9a74-ef0d0b44058d",
+      "task": "binary",
+      "metric": "roc_auc",
+      "score": 0.7907611755432947,
+      "eligible": true,
+      "incumbent": 0,
+      "rows": 546,
+      "artifactCount": 93,
+      "parity": true,
+      "modelVersion": "00144f30b5dbf5feee4c3472d4ea98d01b0f1c35639f01f9f42b9365cdac3230",
+      "card": {
+        "generation": "1797195946994671",
+        "sha256": "b8561e1766bdb2f6af7fa45aa4124d4454bf0b95850cab321d982d09fae14ba6",
+        "size": 3790098,
+        "uri": "gs://ml-lifecycle-dev-wb-artifacts/archives/admission/dev/runs/run-9f8f66fb-1054-496f-9a74-ef0d0b44058d/model_card.html"
+      },
+      "viewer": "isolated",
+      "downloadVerified": true,
+      "unauthenticated": 401,
+      "unknownArtifact": 404,
+      "attempt": 3,
+      "operation": "op-1afe5b14-d3a9-4498-af6f-9af435b7e4c6",
+      "environment": "dev",
+      "retryOf": "run-d852101f-62a1-4668-9efc-f28695ffc04f",
+      "execution": "succeeded",
+      "ingestion": "verified",
+      "evaluation": "eligible",
+      "createdAt": "2026-12-13T21:00:59.657Z",
+      "startedAt": "2026-12-13T21:01:00.617Z",
+      "finishedAt": "2026-12-13T21:10:01.625Z",
+      "job": "projects/ml-lifecycle-dev/locations/us-central1/pipelineJobs/run-9f8f66fb-1054-496f-9a74-ef0d0b44058d",
+      "jobState": "PIPELINE_STATE_SUCCEEDED",
+      "tasks": [
+        {
+          "name": "simple-classification-train",
+          "state": "SUCCEEDED",
+          "start": "2026-12-13T21:01:15.936325Z",
+          "end": "2026-12-13T21:06:42.552795Z",
+          "customJob": "projects/833860354853/locations/us-central1/customJobs/7249861029931253760"
+        },
+        {
+          "name": "nbconvert",
+          "state": "SUCCEEDED",
+          "start": "2026-12-13T21:06:43.025903Z",
+          "end": "2026-12-13T21:09:57.067536Z",
+          "customJob": "projects/833860354853/locations/us-central1/customJobs/8830061549184876544"
+        }
+      ],
+      "project": "ml-lifecycle-dev",
+      "region": "us-central1",
+      "quota": 2,
+      "pipeline": {
+        "commit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+        "entryPoint": "simple_classification",
+        "adapter": "healthpipe-v1",
+        "hash": "762ccffe900ad53daec9cc806a4a3aa3968e547d7429fcf07275330d2900ffd4",
+        "trainImage": "us-central1-docker.pkg.dev/foundation-main-42jk/lifecycle-images/simple_classification@sha256:9e251dd59761183e47147afbf839b23c326e982e6ad056da9719d168d5128f43",
+        "renderImage": "us-central1-docker.pkg.dev/foundation-main-42jk/lifecycle-images/nbconvert@sha256:70c4fe5d03f1ece2934c524ca82cba3967877a1bef101fff99ad08bcc8a5759b",
+        "cache": false,
+        "resources": {
+          "cpu": 2,
+          "memory": 8
+        }
+      },
+      "training": {
+        "budget": 3,
+        "archived": 3,
+        "requested": 3,
+        "completed": 5,
+        "failed": 0,
+        "total": 5,
+        "types": [
+          "comparator",
+          "untuned baseline",
+          "Optuna",
+          "Optuna",
+          "Optuna"
+        ],
+        "configSha256": "3a91751bd6112a2a3a04ccd5b5e6fc3ce46646cdc4f61f646f35924c4fe7ebfb"
+      },
+      "data": {
+        "id": "admission--dev",
+        "revision": 1,
+        "fingerprint": "69f3dae5523f4b66332f33d11211414d86521c724909ad03aec06ab834222d44",
+        "rows": 3598,
+        "basisId": "a2d1d462ebd81ecaf6c080f40a7f21a83b6cb47efa7684b806bdd3e6f0f1bec5",
+        "splitId": "30ab4e0c721257d924791e9b3ce4504ee22f3dec478ce7775ef88db8e846d5d1",
+        "roles": [
+          {
+            "name": "train",
+            "rows": 1795,
+            "used": true
+          },
+          {
+            "name": "tune",
+            "rows": 547,
+            "used": true
+          },
+          {
+            "name": "calibration",
+            "rows": 351,
+            "used": false
+          },
+          {
+            "name": "threshold",
+            "rows": 359,
+            "used": true
+          },
+          {
+            "name": "test",
+            "rows": 546,
+            "used": true
+          }
+        ]
+      },
+      "margin": 0.005,
+      "comparisons": [
+        {
+          "kind": "champion",
+          "baseline": null,
+          "improvement": null,
+          "outcome": "no baseline",
+          "comparable": false
+        },
+        {
+          "kind": "previous",
+          "baseline": null,
+          "improvement": null,
+          "outcome": "no baseline",
+          "comparable": false
+        },
+        {
+          "kind": "internal",
+          "baselineId": "Pipeline untuned linear baseline",
+          "baseline": 0.7908597004841796,
+          "improvement": -9.85249408849e-05,
+          "outcome": "worse",
+          "comparable": true
+        },
+        {
+          "kind": "dummy",
+          "baselineId": "Pipeline dummy predictor",
+          "baseline": 0.5,
+          "improvement": 0.2907611755432947,
+          "outcome": "improved",
+          "comparable": true
+        }
+      ],
+      "configurationHash": "4a60a9163b96bdf644d2638ec51b6f5bc6df7b040e09c21ffdfb4333383af2a4"
+    },
+    {
+      "model": "state",
+      "id": "run-37600f0f-fd06-4c78-bfd0-bf2ce0058ed8",
+      "task": "multiclass",
+      "metric": "f1_macro",
+      "score": 0.4281684125985907,
+      "eligible": true,
+      "incumbent": 0,
+      "rows": 546,
+      "artifactCount": 89,
+      "parity": true,
+      "modelVersion": "50a3273ce6142b47244bb8b279c17f888fc8d68053b3aa56462933d654908db0",
+      "card": {
+        "generation": "1797196870839858",
+        "sha256": "7b5b225c24613182d7cc0edd6bc600ae5447794ea91feb5ff7446cf071fd2af6",
+        "size": 3560768,
+        "uri": "gs://ml-lifecycle-dev-wb-artifacts/archives/state/dev/runs/run-37600f0f-fd06-4c78-bfd0-bf2ce0058ed8/model_card.html"
+      },
+      "viewer": "isolated",
+      "downloadVerified": true,
+      "unauthenticated": 401,
+      "unknownArtifact": 404,
+      "attempt": 1,
+      "operation": "op-30bd193c-2836-45f9-8bc0-7a27eeaa3d0e",
+      "environment": "dev",
+      "execution": "succeeded",
+      "ingestion": "verified",
+      "evaluation": "eligible",
+      "createdAt": "2026-12-13T21:00:04.863Z",
+      "startedAt": "2026-12-13T21:00:06.310Z",
+      "finishedAt": "2026-12-13T21:22:26.423Z",
+      "job": "projects/ml-lifecycle-dev/locations/us-central1/pipelineJobs/run-37600f0f-fd06-4c78-bfd0-bf2ce0058ed8",
+      "jobState": "PIPELINE_STATE_SUCCEEDED",
+      "tasks": [
+        {
+          "name": "simple-multiclass-classification-train",
+          "state": "SUCCEEDED",
+          "start": "2026-12-13T21:00:22.071450Z",
+          "end": "2026-12-13T21:21:55.345078Z",
+          "customJob": "projects/833860354853/locations/us-central1/customJobs/5353845586808274944"
+        },
+        {
+          "name": "nbconvert",
+          "state": "SUCCEEDED",
+          "start": "2026-12-13T21:21:55.841856Z",
+          "end": "2026-12-13T21:22:16.894031Z",
+          "customJob": "projects/833860354853/locations/us-central1/customJobs/3071927950614986752"
+        }
+      ],
+      "project": "ml-lifecycle-dev",
+      "region": "us-central1",
+      "quota": 2,
+      "pipeline": {
+        "commit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+        "entryPoint": "simple_multiclass_classification",
+        "adapter": "healthpipe-v1",
+        "hash": "b765671ebd55367a10e9be1dedfb7a035b660bf27a8ac2d7710ca2e1e5f2582c",
+        "trainImage": "us-central1-docker.pkg.dev/foundation-main-42jk/lifecycle-images/simple_multiclass_classification@sha256:a9737c0fe1fe5fab5807fc4e4b56893e1f34aad8fb75b12326aa701c605a5cf4",
+        "renderImage": "us-central1-docker.pkg.dev/foundation-main-42jk/lifecycle-images/nbconvert@sha256:70c4fe5d03f1ece2934c524ca82cba3967877a1bef101fff99ad08bcc8a5759b",
+        "cache": false,
+        "resources": {
+          "cpu": 2,
+          "memory": 8
+        }
+      },
+      "training": {
+        "budget": 3,
+        "archived": 3,
+        "requested": 3,
+        "completed": 5,
+        "failed": 0,
+        "total": 5,
+        "types": [
+          "comparator",
+          "untuned baseline",
+          "Optuna",
+          "Optuna",
+          "Optuna"
+        ],
+        "configSha256": "9a316a1ff599ca46918fdfb6cc2434aec20e19b73977427871192da699a24389"
+      },
+      "data": {
+        "id": "state--dev",
+        "revision": 1,
+        "fingerprint": "69f3dae5523f4b66332f33d11211414d86521c724909ad03aec06ab834222d44",
+        "rows": 3598,
+        "basisId": "08bde5112413544d93edadaf35d8f5778207c31850fbbdc79c57c07694c6f414",
+        "splitId": "30ab4e0c721257d924791e9b3ce4504ee22f3dec478ce7775ef88db8e846d5d1",
+        "roles": [
+          {
+            "name": "train",
+            "rows": 1795,
+            "used": true
+          },
+          {
+            "name": "tune",
+            "rows": 547,
+            "used": true
+          },
+          {
+            "name": "calibration",
+            "rows": 351,
+            "used": false
+          },
+          {
+            "name": "threshold",
+            "rows": 359,
+            "used": true
+          },
+          {
+            "name": "test",
+            "rows": 546,
+            "used": true
+          }
+        ]
+      },
+      "margin": 0.005,
+      "comparisons": [
+        {
+          "kind": "champion",
+          "baseline": null,
+          "improvement": null,
+          "outcome": "no baseline",
+          "comparable": false
+        },
+        {
+          "kind": "previous",
+          "baseline": null,
+          "improvement": null,
+          "outcome": "no baseline",
+          "comparable": false
+        },
+        {
+          "kind": "internal",
+          "baselineId": "Pipeline untuned linear baseline",
+          "baseline": 0.42669818741583726,
+          "improvement": 0.00147022518275344,
+          "outcome": "improved but below margin",
+          "comparable": true
+        },
+        {
+          "kind": "dummy",
+          "baselineId": "Pipeline dummy predictor",
+          "baseline": 0.17741935483870966,
+          "improvement": 0.25074905775988104,
+          "outcome": "improved",
+          "comparable": true
+        }
+      ],
+      "configurationHash": "b3bd528823b8bda48609fa48f2784ce611d494fbc37eabfd8760031522ddd8b7"
+    },
+    {
+      "model": "utilization",
+      "id": "run-cdf5c931-79f9-4df3-bdad-c0cb4ca75345",
+      "task": "regression",
+      "metric": "rmse",
+      "score": 2.0711638275024358,
+      "eligible": true,
+      "incumbent": 0,
+      "rows": 546,
+      "artifactCount": 72,
+      "parity": true,
+      "modelVersion": "cc5ad5898ee305ee70c1ba532b72d5041c9c137becab436af5ec66c886a81ae7",
+      "card": {
+        "generation": "1797196469814866",
+        "sha256": "f8bc3f033d38f433cd041ca8e3f9e7ec7f1a344aa268ec6c58e22f59db17e026",
+        "size": 2484462,
+        "uri": "gs://ml-lifecycle-dev-wb-artifacts/archives/utilization/dev/runs/run-cdf5c931-79f9-4df3-bdad-c0cb4ca75345/model_card.html"
+      },
+      "viewer": "isolated",
+      "downloadVerified": true,
+      "unauthenticated": 401,
+      "unknownArtifact": 404,
+      "attempt": 1,
+      "operation": "op-1b6f9002-6561-4c69-a94d-157cc20c7335",
+      "environment": "dev",
+      "execution": "succeeded",
+      "ingestion": "verified",
+      "evaluation": "eligible",
+      "createdAt": "2026-12-13T21:08:57.521Z",
+      "startedAt": "2026-12-13T21:10:04.146Z",
+      "finishedAt": "2026-12-13T21:17:37.313Z",
+      "job": "projects/ml-lifecycle-dev/locations/us-central1/pipelineJobs/run-cdf5c931-79f9-4df3-bdad-c0cb4ca75345",
+      "jobState": "PIPELINE_STATE_SUCCEEDED",
+      "tasks": [
+        {
+          "name": "simple-regression-train",
+          "state": "SUCCEEDED",
+          "start": "2026-12-13T21:10:22.118761Z",
+          "end": "2026-12-13T21:14:37.439041Z",
+          "customJob": "projects/833860354853/locations/us-central1/customJobs/8758003955146948608"
+        },
+        {
+          "name": "nbconvert",
+          "state": "SUCCEEDED",
+          "start": "2026-12-13T21:14:37.957130Z",
+          "end": "2026-12-13T21:17:31.652659Z",
+          "customJob": "projects/833860354853/locations/us-central1/customJobs/7942852422592888832"
+        }
+      ],
+      "project": "ml-lifecycle-dev",
+      "region": "us-central1",
+      "quota": 2,
+      "pipeline": {
+        "commit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+        "entryPoint": "simple_regression",
+        "adapter": "healthpipe-v1",
+        "hash": "afb9f860c308220e9eeab86d8eaddc7cf5ccb36888bc0f6db554a8a405a52c12",
+        "trainImage": "us-central1-docker.pkg.dev/foundation-main-42jk/lifecycle-images/simple_regression@sha256:113c9ad7ea3c2879ef50afdb1809bef146847773f8da6c97cbb20efdf409ccad",
+        "renderImage": "us-central1-docker.pkg.dev/foundation-main-42jk/lifecycle-images/nbconvert@sha256:70c4fe5d03f1ece2934c524ca82cba3967877a1bef101fff99ad08bcc8a5759b",
+        "cache": false,
+        "resources": {
+          "cpu": 2,
+          "memory": 8
+        }
+      },
+      "training": {
+        "budget": 3,
+        "archived": 3,
+        "requested": 3,
+        "completed": 5,
+        "failed": 0,
+        "total": 5,
+        "types": [
+          "comparator",
+          "untuned baseline",
+          "Optuna",
+          "Optuna",
+          "Optuna"
+        ],
+        "configSha256": "5a6e1a83cc6f59766cf9cb513944c2d2c07106338edf2f09dcd9749e583b8837"
+      },
+      "data": {
+        "id": "utilization--dev",
+        "revision": 1,
+        "fingerprint": "69f3dae5523f4b66332f33d11211414d86521c724909ad03aec06ab834222d44",
+        "rows": 3598,
+        "basisId": "df36e1721ba0b98e726f25b03d9a29d85a1c1716dc66b4cc75b248aa998323cd",
+        "splitId": "30ab4e0c721257d924791e9b3ce4504ee22f3dec478ce7775ef88db8e846d5d1",
+        "roles": [
+          {
+            "name": "train",
+            "rows": 1795,
+            "used": true
+          },
+          {
+            "name": "tune",
+            "rows": 547,
+            "used": true
+          },
+          {
+            "name": "calibration",
+            "rows": 351,
+            "used": false
+          },
+          {
+            "name": "threshold",
+            "rows": 359,
+            "used": false
+          },
+          {
+            "name": "test",
+            "rows": 546,
+            "used": true
+          }
+        ]
+      },
+      "margin": 0.005,
+      "comparisons": [
+        {
+          "kind": "champion",
+          "baseline": null,
+          "improvement": null,
+          "outcome": "no baseline",
+          "comparable": false
+        },
+        {
+          "kind": "previous",
+          "baseline": null,
+          "improvement": null,
+          "outcome": "no baseline",
+          "comparable": false
+        },
+        {
+          "kind": "internal",
+          "baselineId": "Pipeline untuned linear baseline",
+          "baseline": 2.0711638275024358,
+          "improvement": 0,
+          "outcome": "tied",
+          "comparable": true
+        },
+        {
+          "kind": "dummy",
+          "baselineId": "Pipeline dummy predictor",
+          "baseline": 3.100845695715951,
+          "improvement": 1.0296818682135152,
+          "outcome": "improved",
+          "comparable": true
+        }
+      ],
+      "configurationHash": "dbeffdf13e3b8d3b66c9e752ceea6d4ecf8ac6d2e6d2839bc4d1d9f427758fcb"
+    },
+    {
+      "model": "admission",
+      "id": "run-60ceb263-a91c-4eb7-a663-887ee7032951",
+      "task": "binary",
+      "metric": "roc_auc",
+      "score": 0.7907611755432947,
+      "eligible": false,
+      "incumbent": 1,
+      "rows": 546,
+      "artifactCount": 93,
+      "parity": true,
+      "modelVersion": "c12837f6bd08df4082abe8aed1743d23f521d8ebbc1a2aba0d2a1ed2316f37b8",
+      "card": {
+        "generation": "1797197301779761",
+        "sha256": "0607dd532ade481ffaf2b658bef33dbe87e4e4a5aca014e89c515bc0c19d0ae9",
+        "size": 3787363,
+        "uri": "gs://ml-lifecycle-dev-wb-artifacts/archives/admission/dev/runs/run-60ceb263-a91c-4eb7-a663-887ee7032951/model_card.html"
+      },
+      "apiParity": [
+        "comparison",
+        "execution",
+        "resolved",
+        "runtime",
+        "metrics"
+      ],
+      "search": {
+        "requested": 2,
+        "archived": 2,
+        "optuna": 2,
+        "baselines": 2
+      },
+      "comparisons": [
+        {
+          "kind": "champion",
+          "baselineId": "run-9f8f66fb-1054-496f-9a74-ef0d0b44058d",
+          "baseline": 0.7907611755432947,
+          "improvement": 0,
+          "outcome": "tied",
+          "comparable": true
+        },
+        {
+          "kind": "previous",
+          "baselineId": "run-9f8f66fb-1054-496f-9a74-ef0d0b44058d",
+          "baseline": 0.7907611755432947,
+          "improvement": 0,
+          "outcome": "tied",
+          "comparable": true
+        },
+        {
+          "kind": "internal",
+          "baselineId": "Pipeline untuned linear baseline",
+          "baseline": 0.7908597004841796,
+          "improvement": -9.85249408849e-05,
+          "outcome": "worse",
+          "comparable": true
+        },
+        {
+          "kind": "dummy",
+          "baselineId": "Pipeline dummy predictor",
+          "baseline": 0.5,
+          "improvement": 0.2907611755432947,
+          "outcome": "improved",
+          "comparable": true
+        }
+      ],
+      "viewer": "isolated",
+      "downloadVerified": true,
+      "unauthenticated": 401,
+      "unknownArtifact": 404,
+      "attempt": 1,
+      "operation": "op-76646638-fdf3-4f6f-a1d3-5bce1b191169",
+      "environment": "dev",
+      "execution": "succeeded",
+      "ingestion": "verified",
+      "evaluation": "ineligible",
+      "createdAt": "2026-12-13T21:26:30.316Z",
+      "startedAt": "2026-12-13T21:26:30.765Z",
+      "finishedAt": "2026-12-13T21:29:14.059Z",
+      "job": "projects/ml-lifecycle-dev/locations/us-central1/pipelineJobs/run-60ceb263-a91c-4eb7-a663-887ee7032951",
+      "jobState": "PIPELINE_STATE_SUCCEEDED",
+      "tasks": [
+        {
+          "name": "simple-classification-train",
+          "state": "SUCCEEDED",
+          "start": "2026-12-13T21:26:47.245860Z",
+          "end": "2026-12-13T21:28:40.368944Z",
+          "customJob": "projects/833860354853/locations/us-central1/customJobs/8962636263215595520"
+        },
+        {
+          "name": "nbconvert",
+          "state": "SUCCEEDED",
+          "start": "2026-12-13T21:28:40.907119Z",
+          "end": "2026-12-13T21:29:01.838806Z",
+          "customJob": "projects/833860354853/locations/us-central1/customJobs/9140528448496730112"
+        }
+      ],
+      "project": "ml-lifecycle-dev",
+      "region": "us-central1",
+      "quota": 2,
+      "pipeline": {
+        "commit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+        "entryPoint": "simple_classification",
+        "adapter": "healthpipe-v1",
+        "hash": "762ccffe900ad53daec9cc806a4a3aa3968e547d7429fcf07275330d2900ffd4",
+        "trainImage": "us-central1-docker.pkg.dev/foundation-main-42jk/lifecycle-images/simple_classification@sha256:9e251dd59761183e47147afbf839b23c326e982e6ad056da9719d168d5128f43",
+        "renderImage": "us-central1-docker.pkg.dev/foundation-main-42jk/lifecycle-images/nbconvert@sha256:70c4fe5d03f1ece2934c524ca82cba3967877a1bef101fff99ad08bcc8a5759b",
+        "cache": false,
+        "resources": {
+          "cpu": 2,
+          "memory": 8
+        }
+      },
+      "training": {
+        "budget": 2,
+        "archived": 2,
+        "requested": 2,
+        "completed": 4,
+        "failed": 0,
+        "total": 4,
+        "types": [
+          "comparator",
+          "untuned baseline",
+          "Optuna",
+          "Optuna"
+        ],
+        "configSha256": "97912044b02cdf6f7ab20badbfc7f39dcf037d6d9854a353154ece5667adf570"
+      },
+      "data": {
+        "id": "admission--dev",
+        "revision": 1,
+        "fingerprint": "69f3dae5523f4b66332f33d11211414d86521c724909ad03aec06ab834222d44",
+        "rows": 3598,
+        "basisId": "a2d1d462ebd81ecaf6c080f40a7f21a83b6cb47efa7684b806bdd3e6f0f1bec5",
+        "splitId": "30ab4e0c721257d924791e9b3ce4504ee22f3dec478ce7775ef88db8e846d5d1",
+        "roles": [
+          {
+            "name": "train",
+            "rows": 1795,
+            "used": true
+          },
+          {
+            "name": "tune",
+            "rows": 547,
+            "used": true
+          },
+          {
+            "name": "calibration",
+            "rows": 351,
+            "used": false
+          },
+          {
+            "name": "threshold",
+            "rows": 359,
+            "used": true
+          },
+          {
+            "name": "test",
+            "rows": 546,
+            "used": true
+          }
+        ]
+      },
+      "margin": 0.005,
+      "configurationHash": "2d7809c59561f2c29ba4031f300cb571411b15f6c3a451e42aefed711109c1ec"
+    }
+  ],
+  "submission": {
+    "id": "run-60ceb263-a91c-4eb7-a663-887ee7032951",
+    "duplicate": [
+      200,
+      "op-76646638-fdf3-4f6f-a1d3-5bce1b191169"
+    ],
+    "conflict": 409,
+    "lostAckRecovered": true
+  },
+  "handoff": {
+    "digest": "181a39504ea9fd2d5a829b00120a0a726b655cf74046a0575bea10e3077350e3",
+    "revision": 1,
+    "verified": true,
+    "tamperRejected": true
+  },
+  "failed": [
+    {
+      "id": "run-7aec289b-cf88-4a90-88e4-3a811203d96d",
+      "attempt": 1,
+      "job": "projects/ml-lifecycle-dev/locations/us-central1/pipelineJobs/run-7aec289b-cf88-4a90-88e4-3a811203d96d",
+      "execution": "failed",
+      "jobState": "PIPELINE_STATE_FAILED",
+      "taskCount": 0,
+      "code": 9,
+      "imagePermissionDenied": true,
+      "ended": "2026-12-13T20:56:09.703225Z"
+    },
+    {
+      "id": "run-d852101f-62a1-4668-9efc-f28695ffc04f",
+      "attempt": 2,
+      "retryOf": "run-7aec289b-cf88-4a90-88e4-3a811203d96d",
+      "job": "projects/ml-lifecycle-dev/locations/us-central1/pipelineJobs/run-d852101f-62a1-4668-9efc-f28695ffc04f",
+      "execution": "failed",
+      "jobState": "PIPELINE_STATE_FAILED",
+      "taskCount": 0,
+      "code": 9,
+      "imagePermissionDenied": true,
+      "ended": "2026-12-13T20:58:13.563281Z"
+    }
+  ]
+}

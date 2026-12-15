@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "scope": "Cloud Build, network-isolated synthetic fits with SQLite and simulated Vertex and GCS",
+  "project": "foundation-main-42jk",
+  "region": "us-central1",
+  "build": "d6cbab06-ccc1-47c1-968a-a0c8d3f503d1",
+  "status": "SUCCESS",
+  "startTime": "2026-12-14T07:41:44.588076616Z",
+  "finishTime": "2026-12-14T07:48:07.139958Z",
+  "healthpipe": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+  "legacy": "72ff0d83cc28a480eebc699def2506b2ff9e3be1",
+  "graph": "9fcc3549ed419fbc3137798f5ec6b3584b7475340c97498036a099471c5d2178",
+  "browser": {
+    "passed": 2,
+    "mode": "local",
+    "createdAt": "2026-12-14T07:47:49.205Z",
+    "browser": "159.0.8154.6",
+    "runs": [
+      {
+        "id": "run-86773de0-1ca7-46bd-a44e-8c5157f071af",
+        "environment": "dev",
+        "execution": "succeeded",
+        "card": "verified",
+        "handoff": false,
+        "artifactCount": 93,
+        "cardSha256": "b15c302db10b3889034b4e7e72d877046181c6cf04082216b8066ce9119687b2",
+        "outcomes": [
+          "worse",
+          "worse",
+          "tied",
+          "improved"
+        ],
+        "comparison": "ineligible",
+        "approvals": []
+      },
+      {
+        "id": "run-6d5be54e-16b2-44cb-bbc8-042ecc4444be",
+        "environment": "prod",
+        "source": "run-057ffe46-2f30-4c8a-971e-9e8fb4f01e29",
+        "execution": "succeeded",
+        "card": "verified",
+        "handoff": true,
+        "revision": 1,
+        "artifactCount": 93,
+        "cardSha256": "3d1fb07ddaddd6b623fd693c4db76c3f00b1cdf095f1601e98042e5921462dbf",
+        "outcomes": [
+          "no baseline",
+          "no baseline",
+          "improved but below margin",
+          "improved"
+        ],
+        "comparison": "eligible",
+        "approvals": [
+          "training",
+          "acceptance",
+          "handoff"
+        ]
+      },
+      {
+        "id": "run-057ffe46-2f30-4c8a-971e-9e8fb4f01e29",
+        "environment": "qa",
+        "source": "run-24ac87df-5bdb-4514-920e-c96811b3f199",
+        "execution": "succeeded",
+        "card": "verified",
+        "handoff": false,
+        "revision": 1,
+        "retryOf": "run-e7d2a9d4-5ec7-454e-a052-b820876d5325",
+        "artifactCount": 93,
+        "cardSha256": "e0b9003d12b56aa86aaebe47f4f364491ba12137003d9dfdb8980944fed4ce36",
+        "outcomes": [
+          "no baseline",
+          "no baseline",
+          "improved but below margin",
+          "improved"
+        ],
+        "comparison": "eligible",
+        "approvals": [
+          "acceptance"
+        ]
+      },
+      {
+        "id": "run-e7d2a9d4-5ec7-454e-a052-b820876d5325",
+        "environment": "qa",
+        "source": "run-24ac87df-5bdb-4514-920e-c96811b3f199",
+        "execution": "failed",
+        "card": "waiting",
+        "handoff": false,
+        "comparison": "waiting",
+        "approvals": []
+      },
+      {
+        "id": "run-24ac87df-5bdb-4514-920e-c96811b3f199",
+        "environment": "dev",
+        "execution": "succeeded",
+        "card": "verified",
+        "handoff": false,
+        "revision": 1,
+        "artifactCount": 93,
+        "cardSha256": "ea6d708fca9cb3c3ccae80403b62476be1dc8868885f38da6054afa81221cabc",
+        "outcomes": [
+          "no baseline",
+          "no baseline",
+          "worse",
+          "improved"
+        ],
+        "comparison": "eligible",
+        "approvals": []
+      }
+    ],
+    "catalog": {
+      "pending": 0,
+      "quarantined": 0
+    },
+    "errors": [],
+    "downloads": {
+      "run": "run-6d5be54e-16b2-44cb-bbc8-042ecc4444be",
+      "validated": [
+        "requested",
+        "resolved",
+        "execution",
+        "comparison",
+        "runtime",
+        "evaluation",
+        "run",
+        "receipt",
+        "approvals",
+        "artifacts",
+        "lineage",
+        "handoff"
+      ]
+    },
+    "cancellation": {
+      "run": "run-3d3f2fbc-67ca-4988-bff7-24e87f54b2ec",
+      "states": [
+        "running",
+        "cancel requested",
+        "cancelled"
+      ],
+      "catalog": {
+        "pending": 0,
+        "quarantined": 0
+      },
+      "errors": []
+    }
+  },
+  "suite": "browser"
+}

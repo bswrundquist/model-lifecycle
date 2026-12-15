@@ -1,0 +1,1453 @@
+{
+  "schemaVersion": 1,
+  "scope": "Live synthetic Vertex AI pipelines with Firestore coordination and BigQuery projection",
+  "preflights": [
+    {
+      "model": "admission",
+      "environment": "dev",
+      "pipeline": "simple-classification",
+      "commit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+      "budget": 3,
+      "resources": {
+        "cpu": 2,
+        "memory": 8
+      },
+      "template": "762ccffe900ad53daec9cc806a4a3aa3968e547d7429fcf07275330d2900ffd4",
+      "cache": false,
+      "project": "ml-lifecycle-dev",
+      "region": "us-central1",
+      "runner": "lifecycle-dev-runner@ml-lifecycle-dev.iam.gserviceaccount.com",
+      "artifactRoot": "gs://ml-lifecycle-dev-wb-artifacts/archives",
+      "manifest": "gs://ml-lifecycle-dev-wb-synthetic/approved/synthetic/dev/binary.json#1797184528017878",
+      "fingerprint": "69f3dae5523f4b66332f33d11211414d86521c724909ad03aec06ab834222d44",
+      "rows": 3598,
+      "splitId": "30ab4e0c721257d924791e9b3ce4504ee22f3dec478ce7775ef88db8e846d5d1",
+      "basisId": "a2d1d462ebd81ecaf6c080f40a7f21a83b6cb47efa7684b806bdd3e6f0f1bec5",
+      "rule": {
+        "deployment": "best_f2"
+      },
+      "checks": [
+        {
+          "name": "Routing",
+          "status": "verified"
+        },
+        {
+          "name": "Identity and storage",
+          "status": "verified"
+        },
+        {
+          "name": "Vertex metadata store",
+          "status": "verified"
+        },
+        {
+          "name": "Runtime permissions",
+          "status": "not checked"
+        },
+        {
+          "name": "Pipeline and destination inputs",
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "model": "state",
+      "environment": "dev",
+      "pipeline": "simple-multiclass-classification",
+      "commit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+      "budget": 3,
+      "resources": {
+        "cpu": 2,
+        "memory": 8
+      },
+      "template": "b765671ebd55367a10e9be1dedfb7a035b660bf27a8ac2d7710ca2e1e5f2582c",
+      "cache": false,
+      "project": "ml-lifecycle-dev",
+      "region": "us-central1",
+      "runner": "lifecycle-dev-runner@ml-lifecycle-dev.iam.gserviceaccount.com",
+      "artifactRoot": "gs://ml-lifecycle-dev-wb-artifacts/archives",
+      "manifest": "gs://ml-lifecycle-dev-wb-synthetic/approved/synthetic/dev/multiclass.json#1797184528318721",
+      "fingerprint": "69f3dae5523f4b66332f33d11211414d86521c724909ad03aec06ab834222d44",
+      "rows": 3598,
+      "splitId": "30ab4e0c721257d924791e9b3ce4504ee22f3dec478ce7775ef88db8e846d5d1",
+      "basisId": "08bde5112413544d93edadaf35d8f5778207c31850fbbdc79c57c07694c6f414",
+      "rule": {
+        "min_confidence": 0
+      },
+      "checks": [
+        {
+          "name": "Routing",
+          "status": "verified"
+        },
+        {
+          "name": "Identity and storage",
+          "status": "verified"
+        },
+        {
+          "name": "Vertex metadata store",
+          "status": "verified"
+        },
+        {
+          "name": "Runtime permissions",
+          "status": "not checked"
+        },
+        {
+          "name": "Pipeline and destination inputs",
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "model": "utilization",
+      "environment": "dev",
+      "pipeline": "simple-regression",
+      "commit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+      "budget": 3,
+      "resources": {
+        "cpu": 2,
+        "memory": 8
+      },
+      "template": "afb9f860c308220e9eeab86d8eaddc7cf5ccb36888bc0f6db554a8a405a52c12",
+      "cache": false,
+      "project": "ml-lifecycle-dev",
+      "region": "us-central1",
+      "runner": "lifecycle-dev-runner@ml-lifecycle-dev.iam.gserviceaccount.com",
+      "artifactRoot": "gs://ml-lifecycle-dev-wb-artifacts/archives",
+      "manifest": "gs://ml-lifecycle-dev-wb-synthetic/approved/synthetic/dev/regression.json#1797184528514521",
+      "fingerprint": "69f3dae5523f4b66332f33d11211414d86521c724909ad03aec06ab834222d44",
+      "rows": 3598,
+      "splitId": "30ab4e0c721257d924791e9b3ce4504ee22f3dec478ce7775ef88db8e846d5d1",
+      "basisId": "df36e1721ba0b98e726f25b03d9a29d85a1c1716dc66b4cc75b248aa998323cd",
+      "checks": [
+        {
+          "name": "Routing",
+          "status": "verified"
+        },
+        {
+          "name": "Identity and storage",
+          "status": "verified"
+        },
+        {
+          "name": "Vertex metadata store",
+          "status": "verified"
+        },
+        {
+          "name": "Runtime permissions",
+          "status": "not checked"
+        },
+        {
+          "name": "Pipeline and destination inputs",
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "model": "admission",
+      "environment": "qa",
+      "pipeline": "simple-classification",
+      "commit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+      "budget": 3,
+      "resources": {
+        "cpu": 2,
+        "memory": 8
+      },
+      "template": "762ccffe900ad53daec9cc806a4a3aa3968e547d7429fcf07275330d2900ffd4",
+      "cache": false,
+      "project": "ml-lifecycle-dev",
+      "region": "us-central1",
+      "runner": "lifecycle-test-qa-runner@ml-lifecycle-dev.iam.gserviceaccount.com",
+      "artifactRoot": "gs://ml-lifecycle-dev-wb-qa-artifacts/archives",
+      "manifest": "gs://ml-lifecycle-dev-wb-qa-synthetic/approved/synthetic/qa/binary.json#1797226670518407",
+      "fingerprint": "19b4216f0dd8f7a07799193a655ad017afa6a4e0ee943eaa71bc5bdf0c21f4c7",
+      "rows": 3613,
+      "splitId": "bb81b1473b8aebcff7b681f0714329f064490a8ce53c0a4c235e1855b0cd4800",
+      "basisId": "c639074f647c4a712e13d8b3eb2e7a2b4891cd87ce67965f0873305a4d09ca16",
+      "rule": {
+        "deployment": "best_f2"
+      },
+      "checks": [
+        {
+          "name": "Routing",
+          "status": "verified"
+        },
+        {
+          "name": "Identity and storage",
+          "status": "verified"
+        },
+        {
+          "name": "Vertex metadata store",
+          "status": "verified"
+        },
+        {
+          "name": "Runtime permissions",
+          "status": "not checked"
+        },
+        {
+          "name": "Pipeline and destination inputs",
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "model": "state",
+      "environment": "qa",
+      "pipeline": "simple-multiclass-classification",
+      "commit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+      "budget": 3,
+      "resources": {
+        "cpu": 2,
+        "memory": 8
+      },
+      "template": "b765671ebd55367a10e9be1dedfb7a035b660bf27a8ac2d7710ca2e1e5f2582c",
+      "cache": false,
+      "project": "ml-lifecycle-dev",
+      "region": "us-central1",
+      "runner": "lifecycle-test-qa-runner@ml-lifecycle-dev.iam.gserviceaccount.com",
+      "artifactRoot": "gs://ml-lifecycle-dev-wb-qa-artifacts/archives",
+      "manifest": "gs://ml-lifecycle-dev-wb-qa-synthetic/approved/synthetic/qa/multiclass.json#1797226670728111",
+      "fingerprint": "19b4216f0dd8f7a07799193a655ad017afa6a4e0ee943eaa71bc5bdf0c21f4c7",
+      "rows": 3613,
+      "splitId": "bb81b1473b8aebcff7b681f0714329f064490a8ce53c0a4c235e1855b0cd4800",
+      "basisId": "b50fa9a1059b0d23956b6c86530c279959c50b8c3a0df41c2b32cb857e091383",
+      "rule": {
+        "min_confidence": 0.67
+      },
+      "checks": [
+        {
+          "name": "Routing",
+          "status": "verified"
+        },
+        {
+          "name": "Identity and storage",
+          "status": "verified"
+        },
+        {
+          "name": "Vertex metadata store",
+          "status": "verified"
+        },
+        {
+          "name": "Runtime permissions",
+          "status": "not checked"
+        },
+        {
+          "name": "Pipeline and destination inputs",
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "model": "utilization",
+      "environment": "qa",
+      "pipeline": "simple-regression",
+      "commit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+      "budget": 3,
+      "resources": {
+        "cpu": 2,
+        "memory": 8
+      },
+      "template": "afb9f860c308220e9eeab86d8eaddc7cf5ccb36888bc0f6db554a8a405a52c12",
+      "cache": false,
+      "project": "ml-lifecycle-dev",
+      "region": "us-central1",
+      "runner": "lifecycle-test-qa-runner@ml-lifecycle-dev.iam.gserviceaccount.com",
+      "artifactRoot": "gs://ml-lifecycle-dev-wb-qa-artifacts/archives",
+      "manifest": "gs://ml-lifecycle-dev-wb-qa-synthetic/approved/synthetic/qa/regression.json#1797226670916120",
+      "fingerprint": "19b4216f0dd8f7a07799193a655ad017afa6a4e0ee943eaa71bc5bdf0c21f4c7",
+      "rows": 3613,
+      "splitId": "bb81b1473b8aebcff7b681f0714329f064490a8ce53c0a4c235e1855b0cd4800",
+      "basisId": "08970fd8110921f2f8aca5efd0c5747e352606a78b1d9a0828d283925592555d",
+      "checks": [
+        {
+          "name": "Routing",
+          "status": "verified"
+        },
+        {
+          "name": "Identity and storage",
+          "status": "verified"
+        },
+        {
+          "name": "Vertex metadata store",
+          "status": "verified"
+        },
+        {
+          "name": "Runtime permissions",
+          "status": "not checked"
+        },
+        {
+          "name": "Pipeline and destination inputs",
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "model": "admission",
+      "environment": "prod",
+      "pipeline": "simple-classification",
+      "commit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+      "budget": 3,
+      "resources": {
+        "cpu": 2,
+        "memory": 8
+      },
+      "template": "762ccffe900ad53daec9cc806a4a3aa3968e547d7429fcf07275330d2900ffd4",
+      "cache": false,
+      "project": "ml-lifecycle-dev",
+      "region": "us-central1",
+      "runner": "lifecycle-test-prod-runner@ml-lifecycle-dev.iam.gserviceaccount.com",
+      "artifactRoot": "gs://ml-lifecycle-dev-wb-prod-artifacts/archives",
+      "manifest": "gs://ml-lifecycle-dev-wb-prod-synthetic/approved/synthetic/prod/binary.json#1797226670717461",
+      "fingerprint": "3c02bc24ff07eede7f184d4b819014dbc9fb651cccd8b872b61d1126b26d2d36",
+      "rows": 3634,
+      "splitId": "73594357765e928cea2d3d54c8cd7464034f9c8140d99f117669e5e54cf4b9b0",
+      "basisId": "b04953fdd034c188f8c4ad22786279aacd7692d8267f8765594d8e725e4f2e51",
+      "rule": {
+        "deployment": "best_f2"
+      },
+      "checks": [
+        {
+          "name": "Routing",
+          "status": "verified"
+        },
+        {
+          "name": "Identity and storage",
+          "status": "verified"
+        },
+        {
+          "name": "Vertex metadata store",
+          "status": "verified"
+        },
+        {
+          "name": "Runtime permissions",
+          "status": "not checked"
+        },
+        {
+          "name": "Pipeline and destination inputs",
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "model": "state",
+      "environment": "prod",
+      "pipeline": "simple-multiclass-classification",
+      "commit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+      "budget": 3,
+      "resources": {
+        "cpu": 2,
+        "memory": 8
+      },
+      "template": "b765671ebd55367a10e9be1dedfb7a035b660bf27a8ac2d7710ca2e1e5f2582c",
+      "cache": false,
+      "project": "ml-lifecycle-dev",
+      "region": "us-central1",
+      "runner": "lifecycle-test-prod-runner@ml-lifecycle-dev.iam.gserviceaccount.com",
+      "artifactRoot": "gs://ml-lifecycle-dev-wb-prod-artifacts/archives",
+      "manifest": "gs://ml-lifecycle-dev-wb-prod-synthetic/approved/synthetic/prod/multiclass.json#1797226670917407",
+      "fingerprint": "3c02bc24ff07eede7f184d4b819014dbc9fb651cccd8b872b61d1126b26d2d36",
+      "rows": 3634,
+      "splitId": "73594357765e928cea2d3d54c8cd7464034f9c8140d99f117669e5e54cf4b9b0",
+      "basisId": "ad3c78a897f7aea5ab89c4d3896e1f8cf45c70ad8b2137036f4255925aa9062d",
+      "rule": {
+        "min_confidence": 0
+      },
+      "checks": [
+        {
+          "name": "Routing",
+          "status": "verified"
+        },
+        {
+          "name": "Identity and storage",
+          "status": "verified"
+        },
+        {
+          "name": "Vertex metadata store",
+          "status": "verified"
+        },
+        {
+          "name": "Runtime permissions",
+          "status": "not checked"
+        },
+        {
+          "name": "Pipeline and destination inputs",
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "model": "utilization",
+      "environment": "prod",
+      "pipeline": "simple-regression",
+      "commit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+      "budget": 3,
+      "resources": {
+        "cpu": 2,
+        "memory": 8
+      },
+      "template": "afb9f860c308220e9eeab86d8eaddc7cf5ccb36888bc0f6db554a8a405a52c12",
+      "cache": false,
+      "project": "ml-lifecycle-dev",
+      "region": "us-central1",
+      "runner": "lifecycle-test-prod-runner@ml-lifecycle-dev.iam.gserviceaccount.com",
+      "artifactRoot": "gs://ml-lifecycle-dev-wb-prod-artifacts/archives",
+      "manifest": "gs://ml-lifecycle-dev-wb-prod-synthetic/approved/synthetic/prod/regression.json#1797226671116946",
+      "fingerprint": "3c02bc24ff07eede7f184d4b819014dbc9fb651cccd8b872b61d1126b26d2d36",
+      "rows": 3634,
+      "splitId": "73594357765e928cea2d3d54c8cd7464034f9c8140d99f117669e5e54cf4b9b0",
+      "basisId": "a4c3a475d81e5bb069a0d924efa9913b8c49d66718de6253052a658f8257b40a",
+      "checks": [
+        {
+          "name": "Routing",
+          "status": "verified"
+        },
+        {
+          "name": "Identity and storage",
+          "status": "verified"
+        },
+        {
+          "name": "Vertex metadata store",
+          "status": "verified"
+        },
+        {
+          "name": "Runtime permissions",
+          "status": "not checked"
+        },
+        {
+          "name": "Pipeline and destination inputs",
+          "status": "verified"
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "model": "admission",
+      "environment": "dev",
+      "pipeline": "simple-classification",
+      "commit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+      "budget": 3,
+      "resources": {
+        "cpu": 2,
+        "memory": 8
+      },
+      "template": "762ccffe900ad53daec9cc806a4a3aa3968e547d7429fcf07275330d2900ffd4",
+      "cache": false,
+      "project": "ml-lifecycle-dev",
+      "region": "us-central1",
+      "runner": "lifecycle-dev-runner@ml-lifecycle-dev.iam.gserviceaccount.com",
+      "artifactRoot": "gs://ml-lifecycle-dev-wb-artifacts/archives",
+      "manifest": "gs://ml-lifecycle-dev-wb-synthetic/approved/synthetic/dev/binary.json#1797184528017878",
+      "fingerprint": "69f3dae5523f4b66332f33d11211414d86521c724909ad03aec06ab834222d44",
+      "rows": 3598,
+      "splitId": "30ab4e0c721257d924791e9b3ce4504ee22f3dec478ce7775ef88db8e846d5d1",
+      "basisId": "a2d1d462ebd81ecaf6c080f40a7f21a83b6cb47efa7684b806bdd3e6f0f1bec5",
+      "job": "projects/ml-lifecycle-dev/locations/us-central1/pipelineJobs/run-9f8f66fb-1054-496f-9a74-ef0d0b44058d",
+      "state": "PIPELINE_STATE_SUCCEEDED",
+      "config": "gs://ml-lifecycle-dev-wb-artifacts/config/admission/dev/run-9f8f66fb-1054-496f-9a74-ef0d0b44058d.json#1797195673515752",
+      "steps": [
+        {
+          "task": "nbconvert",
+          "state": "SUCCEEDED",
+          "custom": "projects/833860354853/locations/us-central1/customJobs/8830061549184876544",
+          "cache": false,
+          "start": "2026-12-13T21:06:43.025903Z",
+          "end": "2026-12-13T21:09:57.067536Z",
+          "limits": {
+            "cpu": "1",
+            "memory": "2Gi"
+          },
+          "image": "us-central1-docker.pkg.dev/foundation-main-42jk/lifecycle-images/nbconvert@sha256:70c4fe5d03f1ece2934c524ca82cba3967877a1bef101fff99ad08bcc8a5759b"
+        },
+        {
+          "task": "simple-classification-train",
+          "state": "SUCCEEDED",
+          "custom": "projects/833860354853/locations/us-central1/customJobs/7249861029931253760",
+          "cache": false,
+          "start": "2026-12-13T21:01:15.936325Z",
+          "end": "2026-12-13T21:06:42.552795Z",
+          "limits": {
+            "cpu": "2",
+            "memory": "8Gi"
+          },
+          "image": "us-central1-docker.pkg.dev/foundation-main-42jk/lifecycle-images/simple_classification@sha256:9e251dd59761183e47147afbf839b23c326e982e6ad056da9719d168d5128f43"
+        }
+      ],
+      "execution": [
+        "load_validate",
+        "split",
+        "baseline",
+        "optuna_search",
+        "calibration",
+        "choose_policy",
+        "evaluate_test",
+        "save_predictions",
+        "verify_bundle",
+        "notebook_execution",
+        "nbconvert"
+      ],
+      "id": "run-9f8f66fb-1054-496f-9a74-ef0d0b44058d",
+      "operation": "op-1afe5b14-d3a9-4498-af6f-9af435b7e4c6",
+      "modelVersion": "00144f30b5dbf5feee4c3472d4ea98d01b0f1c35639f01f9f42b9365cdac3230",
+      "configurationHash": "4a60a9163b96bdf644d2638ec51b6f5bc6df7b040e09c21ffdfb4333383af2a4",
+      "decisionHash": "06d000465e70c176b8e789bd8eb3ff3bc68df8863cd4ac33e5ef41b0c7c9406a",
+      "card": {
+        "uri": "gs://ml-lifecycle-dev-wb-artifacts/archives/admission/dev/runs/run-9f8f66fb-1054-496f-9a74-ef0d0b44058d/model_card.html",
+        "generation": "1797195946994671",
+        "sha256": "b8561e1766bdb2f6af7fa45aa4124d4454bf0b95850cab321d982d09fae14ba6"
+      },
+      "artifacts": 93,
+      "estimator": "77585f9350989c6489cc8b4f727084e5dd2158e59f55e980ebe3514e5f6d66f3",
+      "selectionRows": 359,
+      "testRows": 546,
+      "checks": {
+        "test": 29,
+        "baseline": 29,
+        "dummy": 29,
+        "intervals": 16,
+        "boundsReplayed": true,
+        "resamples": 100
+      },
+      "metric": "roc_auc",
+      "score": 0.7907611755432947,
+      "cutoff": 0.14437936027553686,
+      "comparisons": [
+        {
+          "kind": "champion",
+          "baseline": null,
+          "improvement": null,
+          "outcome": "no baseline"
+        },
+        {
+          "kind": "previous",
+          "baseline": null,
+          "improvement": null,
+          "outcome": "no baseline"
+        },
+        {
+          "kind": "internal",
+          "baseline": 0.7908597004841796,
+          "baselineId": "Pipeline untuned linear baseline",
+          "improvement": -9.85249408849e-05,
+          "outcome": "worse"
+        },
+        {
+          "kind": "dummy",
+          "baseline": 0.5,
+          "baselineId": "Pipeline dummy predictor",
+          "improvement": 0.2907611755432947,
+          "outcome": "improved"
+        }
+      ],
+      "eligible": true,
+      "report": "b207451abeae68327c53497fe49ed3508c9bb24a79f26112a20bfddca339df91"
+    },
+    {
+      "model": "state",
+      "environment": "dev",
+      "pipeline": "simple-multiclass-classification",
+      "commit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+      "budget": 3,
+      "resources": {
+        "cpu": 2,
+        "memory": 8
+      },
+      "template": "b765671ebd55367a10e9be1dedfb7a035b660bf27a8ac2d7710ca2e1e5f2582c",
+      "cache": false,
+      "project": "ml-lifecycle-dev",
+      "region": "us-central1",
+      "runner": "lifecycle-dev-runner@ml-lifecycle-dev.iam.gserviceaccount.com",
+      "artifactRoot": "gs://ml-lifecycle-dev-wb-artifacts/archives",
+      "manifest": "gs://ml-lifecycle-dev-wb-synthetic/approved/synthetic/dev/multiclass.json#1797184528318721",
+      "fingerprint": "69f3dae5523f4b66332f33d11211414d86521c724909ad03aec06ab834222d44",
+      "rows": 3598,
+      "splitId": "30ab4e0c721257d924791e9b3ce4504ee22f3dec478ce7775ef88db8e846d5d1",
+      "basisId": "08bde5112413544d93edadaf35d8f5778207c31850fbbdc79c57c07694c6f414",
+      "job": "projects/ml-lifecycle-dev/locations/us-central1/pipelineJobs/run-37600f0f-fd06-4c78-bfd0-bf2ce0058ed8",
+      "state": "PIPELINE_STATE_SUCCEEDED",
+      "config": "gs://ml-lifecycle-dev-wb-artifacts/config/state/dev/run-37600f0f-fd06-4c78-bfd0-bf2ce0058ed8.json#1797195619499275",
+      "steps": [
+        {
+          "task": "nbconvert",
+          "state": "SUCCEEDED",
+          "custom": "projects/833860354853/locations/us-central1/customJobs/3071927950614986752",
+          "cache": false,
+          "start": "2026-12-13T21:21:55.841856Z",
+          "end": "2026-12-13T21:22:16.894031Z",
+          "limits": {
+            "cpu": "1",
+            "memory": "2Gi"
+          },
+          "image": "us-central1-docker.pkg.dev/foundation-main-42jk/lifecycle-images/nbconvert@sha256:70c4fe5d03f1ece2934c524ca82cba3967877a1bef101fff99ad08bcc8a5759b"
+        },
+        {
+          "task": "simple-multiclass-classification-train",
+          "state": "SUCCEEDED",
+          "custom": "projects/833860354853/locations/us-central1/customJobs/5353845586808274944",
+          "cache": false,
+          "start": "2026-12-13T21:00:22.071450Z",
+          "end": "2026-12-13T21:21:55.345078Z",
+          "limits": {
+            "cpu": "2",
+            "memory": "8Gi"
+          },
+          "image": "us-central1-docker.pkg.dev/foundation-main-42jk/lifecycle-images/simple_multiclass_classification@sha256:a9737c0fe1fe5fab5807fc4e4b56893e1f34aad8fb75b12326aa701c605a5cf4"
+        }
+      ],
+      "execution": [
+        "load_validate",
+        "split",
+        "baseline",
+        "optuna_search",
+        "calibration",
+        "choose_policy",
+        "evaluate_test",
+        "save_predictions",
+        "verify_bundle",
+        "notebook_execution",
+        "nbconvert"
+      ],
+      "id": "run-37600f0f-fd06-4c78-bfd0-bf2ce0058ed8",
+      "operation": "op-30bd193c-2836-45f9-8bc0-7a27eeaa3d0e",
+      "modelVersion": "50a3273ce6142b47244bb8b279c17f888fc8d68053b3aa56462933d654908db0",
+      "configurationHash": "b3bd528823b8bda48609fa48f2784ce611d494fbc37eabfd8760031522ddd8b7",
+      "decisionHash": "fa7a3e0a64d41b0a13329a6da503843781dd27e4bcae3b1c33d851091b559622",
+      "card": {
+        "uri": "gs://ml-lifecycle-dev-wb-artifacts/archives/state/dev/runs/run-37600f0f-fd06-4c78-bfd0-bf2ce0058ed8/model_card.html",
+        "generation": "1797196870839858",
+        "sha256": "7b5b225c24613182d7cc0edd6bc600ae5447794ea91feb5ff7446cf071fd2af6"
+      },
+      "artifacts": 89,
+      "estimator": "01981333d087906a812ec1b0d2b8390395a6b65b241357b9ca1b31da1e09eae2",
+      "selectionRows": 359,
+      "testRows": 546,
+      "checks": {
+        "test": 21,
+        "baseline": 21,
+        "dummy": 21,
+        "intervals": 4,
+        "boundsReplayed": true,
+        "resamples": 100
+      },
+      "metric": "f1_macro",
+      "score": 0.4281684125985907,
+      "cutoff": 0,
+      "comparisons": [
+        {
+          "kind": "champion",
+          "baseline": null,
+          "improvement": null,
+          "outcome": "no baseline"
+        },
+        {
+          "kind": "previous",
+          "baseline": null,
+          "improvement": null,
+          "outcome": "no baseline"
+        },
+        {
+          "kind": "internal",
+          "baseline": 0.42669818741583726,
+          "baselineId": "Pipeline untuned linear baseline",
+          "improvement": 0.00147022518275344,
+          "outcome": "improved but below margin"
+        },
+        {
+          "kind": "dummy",
+          "baseline": 0.17741935483870966,
+          "baselineId": "Pipeline dummy predictor",
+          "improvement": 0.25074905775988104,
+          "outcome": "improved"
+        }
+      ],
+      "eligible": true,
+      "report": "ff27333d6dcc9fb824b6ad497a3593d75954f19716bd7d41016b40593439c78e"
+    },
+    {
+      "model": "utilization",
+      "environment": "dev",
+      "pipeline": "simple-regression",
+      "commit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+      "budget": 3,
+      "resources": {
+        "cpu": 2,
+        "memory": 8
+      },
+      "template": "afb9f860c308220e9eeab86d8eaddc7cf5ccb36888bc0f6db554a8a405a52c12",
+      "cache": false,
+      "project": "ml-lifecycle-dev",
+      "region": "us-central1",
+      "runner": "lifecycle-dev-runner@ml-lifecycle-dev.iam.gserviceaccount.com",
+      "artifactRoot": "gs://ml-lifecycle-dev-wb-artifacts/archives",
+      "manifest": "gs://ml-lifecycle-dev-wb-synthetic/approved/synthetic/dev/regression.json#1797184528514521",
+      "fingerprint": "69f3dae5523f4b66332f33d11211414d86521c724909ad03aec06ab834222d44",
+      "rows": 3598,
+      "splitId": "30ab4e0c721257d924791e9b3ce4504ee22f3dec478ce7775ef88db8e846d5d1",
+      "basisId": "df36e1721ba0b98e726f25b03d9a29d85a1c1716dc66b4cc75b248aa998323cd",
+      "job": "projects/ml-lifecycle-dev/locations/us-central1/pipelineJobs/run-cdf5c931-79f9-4df3-bdad-c0cb4ca75345",
+      "state": "PIPELINE_STATE_SUCCEEDED",
+      "config": "gs://ml-lifecycle-dev-wb-artifacts/config/utilization/dev/run-cdf5c931-79f9-4df3-bdad-c0cb4ca75345.json#1797196219842995",
+      "steps": [
+        {
+          "task": "nbconvert",
+          "state": "SUCCEEDED",
+          "custom": "projects/833860354853/locations/us-central1/customJobs/7942852422592888832",
+          "cache": false,
+          "start": "2026-12-13T21:14:37.957130Z",
+          "end": "2026-12-13T21:17:31.652659Z",
+          "limits": {
+            "cpu": "1",
+            "memory": "2Gi"
+          },
+          "image": "us-central1-docker.pkg.dev/foundation-main-42jk/lifecycle-images/nbconvert@sha256:70c4fe5d03f1ece2934c524ca82cba3967877a1bef101fff99ad08bcc8a5759b"
+        },
+        {
+          "task": "simple-regression-train",
+          "state": "SUCCEEDED",
+          "custom": "projects/833860354853/locations/us-central1/customJobs/8758003955146948608",
+          "cache": false,
+          "start": "2026-12-13T21:10:22.118761Z",
+          "end": "2026-12-13T21:14:37.439041Z",
+          "limits": {
+            "cpu": "2",
+            "memory": "8Gi"
+          },
+          "image": "us-central1-docker.pkg.dev/foundation-main-42jk/lifecycle-images/simple_regression@sha256:113c9ad7ea3c2879ef50afdb1809bef146847773f8da6c97cbb20efdf409ccad"
+        }
+      ],
+      "execution": [
+        "load_validate",
+        "split",
+        "baseline",
+        "optuna_search",
+        "calibration",
+        "evaluate_test",
+        "save_predictions",
+        "verify_bundle",
+        "notebook_execution",
+        "nbconvert"
+      ],
+      "id": "run-cdf5c931-79f9-4df3-bdad-c0cb4ca75345",
+      "operation": "op-1b6f9002-6561-4c69-a94d-157cc20c7335",
+      "modelVersion": "cc5ad5898ee305ee70c1ba532b72d5041c9c137becab436af5ec66c886a81ae7",
+      "configurationHash": "dbeffdf13e3b8d3b66c9e752ceea6d4ecf8ac6d2e6d2839bc4d1d9f427758fcb",
+      "decisionHash": "f2c8649906274276225051daa9ef394ceb5c3c597f4917a92542118f16ca491e",
+      "card": {
+        "uri": "gs://ml-lifecycle-dev-wb-artifacts/archives/utilization/dev/runs/run-cdf5c931-79f9-4df3-bdad-c0cb4ca75345/model_card.html",
+        "generation": "1797196469814866",
+        "sha256": "f8bc3f033d38f433cd041ca8e3f9e7ec7f1a344aa268ec6c58e22f59db17e026"
+      },
+      "artifacts": 72,
+      "estimator": "c5ed60a51113e4a37567a3a72db4d87e10557eaa87e06376eab9f681a162cdc2",
+      "selectionRows": 359,
+      "testRows": 546,
+      "checks": {
+        "test": 12,
+        "baseline": 12,
+        "dummy": 12,
+        "intervals": 5,
+        "boundsReplayed": true,
+        "resamples": 100
+      },
+      "metric": "rmse",
+      "score": 2.0711638275024358,
+      "comparisons": [
+        {
+          "kind": "champion",
+          "baseline": null,
+          "improvement": null,
+          "outcome": "no baseline"
+        },
+        {
+          "kind": "previous",
+          "baseline": null,
+          "improvement": null,
+          "outcome": "no baseline"
+        },
+        {
+          "kind": "internal",
+          "baseline": 2.0711638275024358,
+          "baselineId": "Pipeline untuned linear baseline",
+          "improvement": 0,
+          "outcome": "tied"
+        },
+        {
+          "kind": "dummy",
+          "baseline": 3.100845695715951,
+          "baselineId": "Pipeline dummy predictor",
+          "improvement": 1.0296818682135152,
+          "outcome": "improved"
+        }
+      ],
+      "eligible": true,
+      "report": "3b4bb1d2f68c3ee1359e4ede594ab578725fc4eb363794ff1e622fe70252edf3"
+    },
+    {
+      "model": "admission",
+      "environment": "dev",
+      "pipeline": "simple-classification",
+      "commit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+      "budget": 2,
+      "resources": {
+        "cpu": 2,
+        "memory": 8
+      },
+      "template": "762ccffe900ad53daec9cc806a4a3aa3968e547d7429fcf07275330d2900ffd4",
+      "cache": false,
+      "project": "ml-lifecycle-dev",
+      "region": "us-central1",
+      "runner": "lifecycle-dev-runner@ml-lifecycle-dev.iam.gserviceaccount.com",
+      "artifactRoot": "gs://ml-lifecycle-dev-wb-artifacts/archives",
+      "manifest": "gs://ml-lifecycle-dev-wb-synthetic/approved/synthetic/dev/binary.json#1797184528017878",
+      "fingerprint": "69f3dae5523f4b66332f33d11211414d86521c724909ad03aec06ab834222d44",
+      "rows": 3598,
+      "splitId": "30ab4e0c721257d924791e9b3ce4504ee22f3dec478ce7775ef88db8e846d5d1",
+      "basisId": "a2d1d462ebd81ecaf6c080f40a7f21a83b6cb47efa7684b806bdd3e6f0f1bec5",
+      "job": "projects/ml-lifecycle-dev/locations/us-central1/pipelineJobs/run-60ceb263-a91c-4eb7-a663-887ee7032951",
+      "state": "PIPELINE_STATE_SUCCEEDED",
+      "config": "gs://ml-lifecycle-dev-wb-artifacts/config/admission/dev/run-60ceb263-a91c-4eb7-a663-887ee7032951.json#1797197204834835",
+      "steps": [
+        {
+          "task": "nbconvert",
+          "state": "SUCCEEDED",
+          "custom": "projects/833860354853/locations/us-central1/customJobs/9140528448496730112",
+          "cache": false,
+          "start": "2026-12-13T21:28:40.907119Z",
+          "end": "2026-12-13T21:29:01.838806Z",
+          "limits": {
+            "cpu": "1",
+            "memory": "2Gi"
+          },
+          "image": "us-central1-docker.pkg.dev/foundation-main-42jk/lifecycle-images/nbconvert@sha256:70c4fe5d03f1ece2934c524ca82cba3967877a1bef101fff99ad08bcc8a5759b"
+        },
+        {
+          "task": "simple-classification-train",
+          "state": "SUCCEEDED",
+          "custom": "projects/833860354853/locations/us-central1/customJobs/8962636263215595520",
+          "cache": false,
+          "start": "2026-12-13T21:26:47.245860Z",
+          "end": "2026-12-13T21:28:40.368944Z",
+          "limits": {
+            "cpu": "2",
+            "memory": "8Gi"
+          },
+          "image": "us-central1-docker.pkg.dev/foundation-main-42jk/lifecycle-images/simple_classification@sha256:9e251dd59761183e47147afbf839b23c326e982e6ad056da9719d168d5128f43"
+        }
+      ],
+      "execution": [
+        "load_validate",
+        "split",
+        "baseline",
+        "optuna_search",
+        "calibration",
+        "choose_policy",
+        "evaluate_test",
+        "save_predictions",
+        "verify_bundle",
+        "notebook_execution",
+        "nbconvert"
+      ],
+      "id": "run-60ceb263-a91c-4eb7-a663-887ee7032951",
+      "operation": "op-76646638-fdf3-4f6f-a1d3-5bce1b191169",
+      "modelVersion": "c12837f6bd08df4082abe8aed1743d23f521d8ebbc1a2aba0d2a1ed2316f37b8",
+      "configurationHash": "2d7809c59561f2c29ba4031f300cb571411b15f6c3a451e42aefed711109c1ec",
+      "decisionHash": "d7fb0fd0d546e14eb2edb75b55b48a713479aa762e35637b045eed253936cd17",
+      "card": {
+        "uri": "gs://ml-lifecycle-dev-wb-artifacts/archives/admission/dev/runs/run-60ceb263-a91c-4eb7-a663-887ee7032951/model_card.html",
+        "generation": "1797197301779761",
+        "sha256": "0607dd532ade481ffaf2b658bef33dbe87e4e4a5aca014e89c515bc0c19d0ae9"
+      },
+      "artifacts": 93,
+      "estimator": "77585f9350989c6489cc8b4f727084e5dd2158e59f55e980ebe3514e5f6d66f3",
+      "selectionRows": 359,
+      "testRows": 546,
+      "checks": {
+        "test": 29,
+        "baseline": 29,
+        "dummy": 29,
+        "intervals": 16,
+        "boundsReplayed": true,
+        "resamples": 100
+      },
+      "metric": "roc_auc",
+      "score": 0.7907611755432947,
+      "cutoff": 0.14437936027553686,
+      "comparisons": [
+        {
+          "kind": "champion",
+          "baseline": 0.7907611755432947,
+          "baselineId": "run-9f8f66fb-1054-496f-9a74-ef0d0b44058d",
+          "improvement": 0,
+          "outcome": "tied"
+        },
+        {
+          "kind": "previous",
+          "baseline": 0.7907611755432947,
+          "baselineId": "run-9f8f66fb-1054-496f-9a74-ef0d0b44058d",
+          "improvement": 0,
+          "outcome": "tied"
+        },
+        {
+          "kind": "internal",
+          "baseline": 0.7908597004841796,
+          "baselineId": "Pipeline untuned linear baseline",
+          "improvement": -9.85249408849e-05,
+          "outcome": "worse"
+        },
+        {
+          "kind": "dummy",
+          "baseline": 0.5,
+          "baselineId": "Pipeline dummy predictor",
+          "improvement": 0.2907611755432947,
+          "outcome": "improved"
+        }
+      ],
+      "eligible": false,
+      "report": "961de11d8da2876df0ec1e6939b59690fa37461db2796a9af436431f90c44e42"
+    },
+    {
+      "model": "admission",
+      "environment": "dev",
+      "pipeline": "simple-classification",
+      "commit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+      "budget": 3,
+      "resources": {
+        "cpu": 2,
+        "memory": 8
+      },
+      "template": "762ccffe900ad53daec9cc806a4a3aa3968e547d7429fcf07275330d2900ffd4",
+      "cache": false,
+      "project": "ml-lifecycle-dev",
+      "region": "us-central1",
+      "runner": "lifecycle-dev-runner@ml-lifecycle-dev.iam.gserviceaccount.com",
+      "artifactRoot": "gs://ml-lifecycle-dev-wb-artifacts/archives",
+      "manifest": "gs://ml-lifecycle-dev-wb-synthetic/approved/synthetic/dev/binary.json#1797184528017878",
+      "fingerprint": "69f3dae5523f4b66332f33d11211414d86521c724909ad03aec06ab834222d44",
+      "rows": 3598,
+      "splitId": "30ab4e0c721257d924791e9b3ce4504ee22f3dec478ce7775ef88db8e846d5d1",
+      "basisId": "a2d1d462ebd81ecaf6c080f40a7f21a83b6cb47efa7684b806bdd3e6f0f1bec5",
+      "rule": {
+        "deployment": "fixed",
+        "fixed": 0.375
+      },
+      "job": "projects/ml-lifecycle-dev/locations/us-central1/pipelineJobs/run-6a08042a-c7a7-40df-8d3c-4da753ba7814",
+      "state": "PIPELINE_STATE_SUCCEEDED",
+      "config": "gs://ml-lifecycle-dev-wb-artifacts/config/admission/dev/run-6a08042a-c7a7-40df-8d3c-4da753ba7814.json#1797228804872655",
+      "steps": [
+        {
+          "task": "nbconvert",
+          "state": "SUCCEEDED",
+          "custom": "projects/833860354853/locations/us-central1/customJobs/5535836751437758464",
+          "cache": false,
+          "start": "2026-12-14T06:20:25.761315Z",
+          "end": "2026-12-14T06:21:58.140575Z",
+          "limits": {
+            "cpu": "1",
+            "memory": "2Gi"
+          },
+          "image": "us-central1-docker.pkg.dev/foundation-main-42jk/lifecycle-images/nbconvert@sha256:70c4fe5d03f1ece2934c524ca82cba3967877a1bef101fff99ad08bcc8a5759b"
+        },
+        {
+          "task": "simple-classification-train",
+          "state": "SUCCEEDED",
+          "custom": "projects/833860354853/locations/us-central1/customJobs/2964281364209205248",
+          "cache": false,
+          "start": "2026-12-14T06:13:27.248163Z",
+          "end": "2026-12-14T06:20:25.205069Z",
+          "limits": {
+            "cpu": "2",
+            "memory": "8Gi"
+          },
+          "image": "us-central1-docker.pkg.dev/foundation-main-42jk/lifecycle-images/simple_classification@sha256:9e251dd59761183e47147afbf839b23c326e982e6ad056da9719d168d5128f43"
+        }
+      ],
+      "execution": [
+        "load_validate",
+        "split",
+        "baseline",
+        "optuna_search",
+        "calibration",
+        "choose_policy",
+        "evaluate_test",
+        "save_predictions",
+        "verify_bundle",
+        "notebook_execution",
+        "nbconvert"
+      ],
+      "id": "run-6a08042a-c7a7-40df-8d3c-4da753ba7814",
+      "operation": "op-589b80e2-21ec-48b4-8dcc-df664095075c",
+      "modelVersion": "9de4c8ed39cf088ba436a80deb85aee2bad3bdac956c5be8a3433edb8cfaecca",
+      "configurationHash": "7467fbe3570b089738c200c4910d1ee3472c4772699fe772b95d13a7589c3915",
+      "decisionHash": "4693d83622e5378c156b33d5b7621498e14fb3853a01a1340929a4603e436766",
+      "card": {
+        "uri": "gs://ml-lifecycle-dev-wb-artifacts/archives/admission/dev/runs/run-6a08042a-c7a7-40df-8d3c-4da753ba7814/model_card.html",
+        "generation": "1797229195610642",
+        "sha256": "dba71da47b453709cb18effedd4b63ad637ac7a1e5cbd1a7c84bcbe7a9b8e0ee"
+      },
+      "artifacts": 93,
+      "estimator": "77585f9350989c6489cc8b4f727084e5dd2158e59f55e980ebe3514e5f6d66f3",
+      "selectionRows": 359,
+      "testRows": 546,
+      "checks": {
+        "test": 29,
+        "baseline": 29,
+        "dummy": 29,
+        "intervals": 16,
+        "boundsReplayed": true,
+        "resamples": 100
+      },
+      "metric": "roc_auc",
+      "score": 0.7907611755432947,
+      "cutoff": 0.375,
+      "comparisons": [
+        {
+          "kind": "champion",
+          "baseline": 0.7907611755432947,
+          "baselineId": "run-9f8f66fb-1054-496f-9a74-ef0d0b44058d",
+          "improvement": 0,
+          "outcome": "tied"
+        },
+        {
+          "kind": "previous",
+          "baseline": 0.7907611755432947,
+          "baselineId": "run-60ceb263-a91c-4eb7-a663-887ee7032951",
+          "improvement": 0,
+          "outcome": "tied"
+        },
+        {
+          "kind": "internal",
+          "baseline": 0.7908597004841796,
+          "baselineId": "Pipeline untuned linear baseline",
+          "improvement": -9.85249408849e-05,
+          "outcome": "worse"
+        },
+        {
+          "kind": "dummy",
+          "baseline": 0.5,
+          "baselineId": "Pipeline dummy predictor",
+          "improvement": 0.2907611755432947,
+          "outcome": "improved"
+        }
+      ],
+      "eligible": false,
+      "report": "f1879fb9929db498e39b56b8f7d62dd5e2a8dd67a6cec2ad88b2e060cdffdfec"
+    },
+    {
+      "model": "admission",
+      "environment": "qa",
+      "pipeline": "simple-classification",
+      "commit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+      "budget": 3,
+      "resources": {
+        "cpu": 2,
+        "memory": 8
+      },
+      "template": "762ccffe900ad53daec9cc806a4a3aa3968e547d7429fcf07275330d2900ffd4",
+      "cache": false,
+      "project": "ml-lifecycle-dev",
+      "region": "us-central1",
+      "runner": "lifecycle-test-qa-runner@ml-lifecycle-dev.iam.gserviceaccount.com",
+      "artifactRoot": "gs://ml-lifecycle-dev-wb-qa-artifacts/archives",
+      "manifest": "gs://ml-lifecycle-dev-wb-qa-synthetic/approved/synthetic/qa/binary.json#1797226670518407",
+      "fingerprint": "19b4216f0dd8f7a07799193a655ad017afa6a4e0ee943eaa71bc5bdf0c21f4c7",
+      "rows": 3613,
+      "splitId": "bb81b1473b8aebcff7b681f0714329f064490a8ce53c0a4c235e1855b0cd4800",
+      "basisId": "c639074f647c4a712e13d8b3eb2e7a2b4891cd87ce67965f0873305a4d09ca16",
+      "rule": {
+        "deployment": "best_f2"
+      },
+      "job": "projects/ml-lifecycle-dev/locations/us-central1/pipelineJobs/run-1f0d1bb3-59a4-40fb-9b99-6b8a49fe336d",
+      "state": "PIPELINE_STATE_SUCCEEDED",
+      "config": "gs://ml-lifecycle-dev-wb-qa-artifacts/config/admission/qa/run-1f0d1bb3-59a4-40fb-9b99-6b8a49fe336d.json#1797228670418981",
+      "steps": [
+        {
+          "task": "nbconvert",
+          "state": "SUCCEEDED",
+          "custom": "projects/833860354853/locations/us-central1/customJobs/5656730253934985216",
+          "cache": false,
+          "start": "2026-12-14T06:32:46.731766Z",
+          "end": "2026-12-14T06:34:09.111054Z",
+          "limits": {
+            "cpu": "1",
+            "memory": "2Gi"
+          },
+          "image": "us-central1-docker.pkg.dev/foundation-main-42jk/lifecycle-images/nbconvert@sha256:70c4fe5d03f1ece2934c524ca82cba3967877a1bef101fff99ad08bcc8a5759b"
+        },
+        {
+          "task": "simple-classification-train",
+          "state": "SUCCEEDED",
+          "custom": "projects/833860354853/locations/us-central1/customJobs/2940074516212088832",
+          "cache": false,
+          "start": "2026-12-14T06:11:12.831488Z",
+          "end": "2026-12-14T06:32:46.218449Z",
+          "limits": {
+            "cpu": "2",
+            "memory": "8Gi"
+          },
+          "image": "us-central1-docker.pkg.dev/foundation-main-42jk/lifecycle-images/simple_classification@sha256:9e251dd59761183e47147afbf839b23c326e982e6ad056da9719d168d5128f43"
+        }
+      ],
+      "execution": [
+        "load_validate",
+        "split",
+        "baseline",
+        "optuna_search",
+        "calibration",
+        "choose_policy",
+        "evaluate_test",
+        "save_predictions",
+        "verify_bundle",
+        "notebook_execution",
+        "nbconvert"
+      ],
+      "id": "run-1f0d1bb3-59a4-40fb-9b99-6b8a49fe336d",
+      "operation": "op-246cf5e2-373f-428b-a757-e2f3d65ed21e",
+      "modelVersion": "560da798d1e08a8c928b3b3a233301de572f25a27bfc7cd7735e834fd482d1bd",
+      "source": "run-9f8f66fb-1054-496f-9a74-ef0d0b44058d",
+      "configurationHash": "193b2a6da267ee42c1bfe7ecd2c78b8440b7ce0534fa971007f91d79b5eca087",
+      "decisionHash": "b02aa66f808e8e918d49dfdb79bfb5884ab554e613b77b327187fc477de72aeb",
+      "card": {
+        "uri": "gs://ml-lifecycle-dev-wb-qa-artifacts/archives/admission/qa/runs/run-1f0d1bb3-59a4-40fb-9b99-6b8a49fe336d/model_card.html",
+        "generation": "1797229946224097",
+        "sha256": "0519c8cb801baa6354ea7ab6de474a06d61a98f8e193138c0f0aec25ea782954"
+      },
+      "artifacts": 93,
+      "estimator": "1eb7cbe04fc7b13055852debf88c42d1775615590945b37b525738cb359fb039",
+      "selectionRows": 366,
+      "testRows": 557,
+      "checks": {
+        "test": 29,
+        "baseline": 29,
+        "dummy": 29,
+        "intervals": 16,
+        "boundsReplayed": true,
+        "resamples": 100
+      },
+      "metric": "roc_auc",
+      "score": 0.7843480103852065,
+      "cutoff": 0.25718521094383334,
+      "comparisons": [
+        {
+          "kind": "champion",
+          "baseline": null,
+          "improvement": null,
+          "outcome": "no baseline"
+        },
+        {
+          "kind": "previous",
+          "baseline": null,
+          "improvement": null,
+          "outcome": "no baseline"
+        },
+        {
+          "kind": "internal",
+          "baseline": 0.7841625602712871,
+          "baselineId": "Pipeline untuned linear baseline",
+          "improvement": 0.0001854501139194,
+          "outcome": "improved but below margin"
+        },
+        {
+          "kind": "dummy",
+          "baseline": 0.5,
+          "baselineId": "Pipeline dummy predictor",
+          "improvement": 0.2843480103852065,
+          "outcome": "improved"
+        }
+      ],
+      "eligible": true,
+      "report": "0c778fa9bd84f1642395dfee0979eba4b98a41e4a1d936b2405ef6a5f74fda9a"
+    },
+    {
+      "model": "admission",
+      "environment": "prod",
+      "pipeline": "simple-classification",
+      "commit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+      "budget": 3,
+      "resources": {
+        "cpu": 2,
+        "memory": 8
+      },
+      "template": "762ccffe900ad53daec9cc806a4a3aa3968e547d7429fcf07275330d2900ffd4",
+      "cache": false,
+      "project": "ml-lifecycle-dev",
+      "region": "us-central1",
+      "runner": "lifecycle-test-prod-runner@ml-lifecycle-dev.iam.gserviceaccount.com",
+      "artifactRoot": "gs://ml-lifecycle-dev-wb-prod-artifacts/archives",
+      "manifest": "gs://ml-lifecycle-dev-wb-prod-synthetic/approved/synthetic/prod/binary.json#1797226670717461",
+      "fingerprint": "3c02bc24ff07eede7f184d4b819014dbc9fb651cccd8b872b61d1126b26d2d36",
+      "rows": 3634,
+      "splitId": "73594357765e928cea2d3d54c8cd7464034f9c8140d99f117669e5e54cf4b9b0",
+      "basisId": "b04953fdd034c188f8c4ad22786279aacd7692d8267f8765594d8e725e4f2e51",
+      "rule": {
+        "deployment": "best_f2"
+      },
+      "job": "projects/ml-lifecycle-dev/locations/us-central1/pipelineJobs/run-c8489845-5655-4e10-9964-0f439a56a70b",
+      "state": "PIPELINE_STATE_SUCCEEDED",
+      "config": "gs://ml-lifecycle-dev-wb-prod-artifacts/config/admission/prod/run-c8489845-5655-4e10-9964-0f439a56a70b.json#1797230178913434",
+      "steps": [
+        {
+          "task": "nbconvert",
+          "state": "SUCCEEDED",
+          "custom": "projects/833860354853/locations/us-central1/customJobs/8837397490765398016",
+          "cache": false,
+          "start": "2026-12-14T06:40:47.431665Z",
+          "end": "2026-12-14T06:41:19.021274Z",
+          "limits": {
+            "cpu": "1",
+            "memory": "2Gi"
+          },
+          "image": "us-central1-docker.pkg.dev/foundation-main-42jk/lifecycle-images/nbconvert@sha256:70c4fe5d03f1ece2934c524ca82cba3967877a1bef101fff99ad08bcc8a5759b"
+        },
+        {
+          "task": "simple-classification-train",
+          "state": "SUCCEEDED",
+          "custom": "projects/833860354853/locations/us-central1/customJobs/7257759921465196544",
+          "cache": false,
+          "start": "2026-12-14T06:36:21.322406Z",
+          "end": "2026-12-14T06:40:46.936964Z",
+          "limits": {
+            "cpu": "2",
+            "memory": "8Gi"
+          },
+          "image": "us-central1-docker.pkg.dev/foundation-main-42jk/lifecycle-images/simple_classification@sha256:9e251dd59761183e47147afbf839b23c326e982e6ad056da9719d168d5128f43"
+        }
+      ],
+      "execution": [
+        "load_validate",
+        "split",
+        "baseline",
+        "optuna_search",
+        "calibration",
+        "choose_policy",
+        "evaluate_test",
+        "save_predictions",
+        "verify_bundle",
+        "notebook_execution",
+        "nbconvert"
+      ],
+      "id": "run-c8489845-5655-4e10-9964-0f439a56a70b",
+      "operation": "op-22a92e97-ba5f-4ef1-a036-4d9fa2d14945",
+      "modelVersion": "6470f69a413dcd88f97ebd92d2385656cee9266662c3440f6c19a2cb4159d50e",
+      "source": "run-1f0d1bb3-59a4-40fb-9b99-6b8a49fe336d",
+      "configurationHash": "723cf4b3ae4171d7fd9bdca862a375ca0a7f4d4a1c67323db0922d809e79f180",
+      "decisionHash": "6e7e1594d605ee809a4c150762c0f1ed069a069d9796361cb32eb07c9e013bfc",
+      "card": {
+        "uri": "gs://ml-lifecycle-dev-wb-prod-artifacts/archives/admission/prod/runs/run-c8489845-5655-4e10-9964-0f439a56a70b/model_card.html",
+        "generation": "1797230410715718",
+        "sha256": "bf2702fab90aeaf4364864c4c3f6cc2fe2270b3a93daed6ac170ed46a42e4dc7"
+      },
+      "artifacts": 93,
+      "estimator": "6e1577eb3d41f6be24306270fe71c70d7608b59a28d670fc1430102d2927feeb",
+      "selectionRows": 343,
+      "testRows": 542,
+      "checks": {
+        "test": 29,
+        "baseline": 29,
+        "dummy": 29,
+        "intervals": 16,
+        "boundsReplayed": true,
+        "resamples": 100
+      },
+      "metric": "roc_auc",
+      "score": 0.8170752124112336,
+      "cutoff": 0.2350590668696497,
+      "comparisons": [
+        {
+          "kind": "champion",
+          "baseline": null,
+          "improvement": null,
+          "outcome": "no baseline"
+        },
+        {
+          "kind": "previous",
+          "baseline": null,
+          "improvement": null,
+          "outcome": "no baseline"
+        },
+        {
+          "kind": "internal",
+          "baseline": 0.8170333579809421,
+          "baselineId": "Pipeline untuned linear baseline",
+          "improvement": 4.18544302915e-05,
+          "outcome": "improved but below margin"
+        },
+        {
+          "kind": "dummy",
+          "baseline": 0.5,
+          "baselineId": "Pipeline dummy predictor",
+          "improvement": 0.3170752124112336,
+          "outcome": "improved"
+        }
+      ],
+      "eligible": true,
+      "report": "6bdb8c782335592d99c9c6eb5c5c5b65ae86b92e2aaa4b0111e794cfbc11f0ff"
+    }
+  ],
+  "issuance": [
+    {
+      "id": "run-1f0d1bb3-59a4-40fb-9b99-6b8a49fe336d",
+      "digest": "fcfcfce4601d52a9c7b4c8229a31b18c06ca335790873782a6297158893e400f",
+      "revision": 1,
+      "verified": true,
+      "tamperRejected": true,
+      "lineage": [
+        "run-9f8f66fb-1054-496f-9a74-ef0d0b44058d"
+      ],
+      "approvalGates": []
+    },
+    {
+      "id": "run-c8489845-5655-4e10-9964-0f439a56a70b",
+      "digest": "e0c7aba65eb804af6477a2e03f7f163aa7bd9e4db8d61061ea78dd49e8b313f7",
+      "revision": 1,
+      "verified": true,
+      "tamperRejected": true,
+      "lineage": [
+        "run-9f8f66fb-1054-496f-9a74-ef0d0b44058d",
+        "run-1f0d1bb3-59a4-40fb-9b99-6b8a49fe336d"
+      ],
+      "approvalGates": []
+    }
+  ],
+  "catalog": {
+    "schemaVersion": 1,
+    "checkedAt": "2026-12-14T06:42:54.700Z",
+    "catalog": "foundation-main-42jk.lifecycle",
+    "location": "us-central1",
+    "views": {
+      "attempts": {
+        "job": "419bdb44-43e9-4973-9c0b-cc9bf89028fa",
+        "rows": 7,
+        "dryRunBytes": 4108142
+      },
+      "runs": {
+        "job": "2bcc2cef-40b9-4d90-bc91-2081b0a8ebe3",
+        "rows": 7,
+        "dryRunBytes": 4108142
+      },
+      "promotions": {
+        "job": "55277508-33de-4651-8f30-5b04e9d8f198",
+        "rows": 2,
+        "dryRunBytes": 4108142
+      },
+      "versions": {
+        "job": "8ed12cbf-fda8-4416-9fee-5e5b5325f908",
+        "rows": 7,
+        "dryRunBytes": 4108142
+      },
+      "splits": {
+        "job": "51fb51ca-0cc6-4943-b932-e6993d2ce658",
+        "rows": 35,
+        "dryRunBytes": 4108142
+      },
+      "bases": {
+        "job": "32ce3d36-1d93-4aae-a004-f9a695eb3473",
+        "rows": 7,
+        "dryRunBytes": 4108142
+      },
+      "baselines": {
+        "job": "55f670f6-e67a-4767-862a-df61df1eb695",
+        "rows": 28,
+        "dryRunBytes": 4108142
+      },
+      "comparisons": {
+        "job": "57c60e12-e5fa-4595-9032-d11d2053225d",
+        "rows": 7,
+        "dryRunBytes": 4108142
+      },
+      "metrics": {
+        "job": "428575a3-2c0c-4396-a1d8-313d50f40ea3",
+        "rows": 534,
+        "dryRunBytes": 4108142
+      },
+      "handoffs": {
+        "job": "dc02b0d3-6450-494b-9414-14d6bd13542e",
+        "rows": 3,
+        "dryRunBytes": 4108142
+      },
+      "approvals": {
+        "job": "748552dd-8781-4b0f-90f2-057e3b3422f1",
+        "rows": 0,
+        "dryRunBytes": 4108142
+      },
+      "champions": {
+        "job": "32b22b2f-18e0-4594-877a-ddc5d27eaa1e",
+        "rows": 3,
+        "dryRunBytes": 4108142
+      },
+      "artifacts": {
+        "job": "57dc459c-632d-40e0-8951-73fa18b994f8",
+        "rows": 626,
+        "dryRunBytes": 4108142
+      }
+    },
+    "runs": [
+      {
+        "id": "run-c8489845-5655-4e10-9964-0f439a56a70b",
+        "environment": "prod",
+        "model": "admission",
+        "observations": 87,
+        "nulls": 2,
+        "artifacts": 93,
+        "decision": "6e7e1594d605ee809a4c150762c0f1ed069a069d9796361cb32eb07c9e013bfc",
+        "runRevision": 19
+      },
+      {
+        "id": "run-6a08042a-c7a7-40df-8d3c-4da753ba7814",
+        "environment": "dev",
+        "model": "admission",
+        "observations": 87,
+        "nulls": 2,
+        "artifacts": 93,
+        "decision": "4693d83622e5378c156b33d5b7621498e14fb3853a01a1340929a4603e436766",
+        "runRevision": 23
+      },
+      {
+        "id": "run-1f0d1bb3-59a4-40fb-9b99-6b8a49fe336d",
+        "environment": "qa",
+        "model": "admission",
+        "observations": 87,
+        "nulls": 2,
+        "artifacts": 93,
+        "decision": "b02aa66f808e8e918d49dfdb79bfb5884ab554e613b77b327187fc477de72aeb",
+        "runRevision": 54
+      },
+      {
+        "id": "run-60ceb263-a91c-4eb7-a663-887ee7032951",
+        "environment": "dev",
+        "model": "admission",
+        "observations": 87,
+        "nulls": 2,
+        "artifacts": 93,
+        "decision": "d7fb0fd0d546e14eb2edb75b55b48a713479aa762e35637b045eed253936cd17",
+        "runRevision": 12
+      },
+      {
+        "id": "run-cdf5c931-79f9-4df3-bdad-c0cb4ca75345",
+        "environment": "dev",
+        "model": "utilization",
+        "observations": 36,
+        "nulls": 3,
+        "artifacts": 72,
+        "decision": "f2c8649906274276225051daa9ef394ceb5c3c597f4917a92542118f16ca491e",
+        "runRevision": 20
+      },
+      {
+        "id": "run-9f8f66fb-1054-496f-9a74-ef0d0b44058d",
+        "environment": "dev",
+        "model": "admission",
+        "observations": 87,
+        "nulls": 2,
+        "artifacts": 93,
+        "decision": "06d000465e70c176b8e789bd8eb3ff3bc68df8863cd4ac33e5ef41b0c7c9406a",
+        "runRevision": 25
+      },
+      {
+        "id": "run-37600f0f-fd06-4c78-bfd0-bf2ce0058ed8",
+        "environment": "dev",
+        "model": "state",
+        "observations": 63,
+        "nulls": 0,
+        "artifacts": 89,
+        "decision": "fa7a3e0a64d41b0a13329a6da503843781dd27e4bcae3b1c33d851091b559622",
+        "runRevision": 51
+      }
+    ]
+  }
+}

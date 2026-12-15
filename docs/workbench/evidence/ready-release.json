@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "project": "foundation-main-42jk",
+  "region": "us-central1",
+  "image": "us-central1-docker.pkg.dev/foundation-main-42jk/lifecycle-images/workbench@sha256:3caf3598b7b20776ef147dcc5e8e6e81d4fc2460067d4e96318719e0182e0efb",
+  "policyVersion": "5",
+  "firestore": "foundation-main-42jk/lifecycle",
+  "catalog": "foundation-main-42jk.lifecycle",
+  "queryProject": "foundation-main-42jk",
+  "api": {
+    "revision": "lifecycle-api-00011-bx7",
+    "account": "lifecycle-api@foundation-main-42jk.iam.gserviceaccount.com",
+    "allocation": 100,
+    "iap": true
+  },
+  "worker": {
+    "revision": "lifecycle-worker-00011-xs5",
+    "account": "lifecycle-worker@foundation-main-42jk.iam.gserviceaccount.com",
+    "allocation": 100,
+    "instances": 1
+  },
+  "checkedAt": "2026-12-14T07:42:38Z"
+}

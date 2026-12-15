@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "observed": "2026-12-13T17:12:39.434Z",
+  "source": "Synthetic lifecycle checks in separate local workspaces. Application response sizes are JSON bytes before any transport encoding. This report includes no live-cloud measurements.",
+  "sqlite": {
+    "command": "npm run wb:test",
+    "fixture": "Lightweight run records for refresh load and permission checks, without fitting",
+    "models": 20,
+    "bindings": 60,
+    "initialRuns": 1000,
+    "activeRuns": 20,
+    "changedRuns": 1,
+    "responseBytes": {
+      "initial": 182480,
+      "active": 4127,
+      "one": 415,
+      "idle": 237
+    },
+    "idleRunReads": 0,
+    "idleJournalRecords": 4
+  },
+  "firestoreEmulator": {
+    "version": "1.22.0",
+    "command": "bash server/catalog/emulator.sh",
+    "suites": "Shared authority tests and catalog tests",
+    "summary": [
+      "ℹ tests 7",
+      "ℹ suites 0",
+      "ℹ pass 7",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ duration_ms 7927.2895"
+    ],
+    "verification": "Two store clients committed 20 concurrent run updates across models. All 20 references were present in the next refresh. Identical and conflicting event replays did not invalidate run records."
+  },
+  "browser": {
+    "command": "WB_BROWSER_PORT=4398 WB_BROWSER_EVIDENCE=/tmp/wb-dashboard-verified TMPDIR=/tmp npm run wb:browser",
+    "version": "158.0.8127.108",
+    "runIds": [
+      "run-760ca916-ff84-4634-b5e6-b3b5260e08bc",
+      "run-08e7a194-2f68-429f-a4d1-ee9cd8ba32c4",
+      "run-6cba021a-7f3c-445b-91f5-698e1b5b7960",
+      "run-0cea1184-5800-4efa-a2ec-b42d69d93822",
+      "run-9315e236-51fd-4374-8b0e-571d9498bb0c"
+    ],
+    "catalog": {
+      "pending": 0,
+      "quarantined": 0
+    },
+    "errors": [],
+    "cancellation": {
+      "run": "run-1b42a2d8-aa04-4312-9249-6994f9522922",
+      "states": [
+        "running",
+        "cancel requested",
+        "cancelled"
+      ],
+      "catalog": {
+        "pending": 0,
+        "quarantined": 0
+      },
+      "errors": []
+    },
+    "idleBytes": 222,
+    "snapshotBytes": 390646,
+    "runs": 5,
+    "champions": 3,
+    "refreshes": [
+      {
+        "runs": 1,
+        "champions": 0,
+        "bytes": 10141
+      },
+      {
+        "runs": 1,
+        "champions": 0,
+        "bytes": 10297
+      },
+      {
+        "runs": 0,
+        "champions": 0,
+        "bytes": 207
+      },
+      {
+        "runs": 0,
+        "champions": 0,
+        "bytes": 207
+      },
+      {
+        "runs": 1,
+        "champions": 0,
+        "bytes": 69651
+      },
+      {
+        "runs": 1,
+        "champions": 0,
+        "bytes": 69650
+      },
+      {
+        "runs": 1,
+        "champions": 0,
+        "bytes": 69651
+      },
+      {
+        "runs": 1,
+        "champions": 1,
+        "bytes": 70109
+      },
+      {
+        "runs": 1,
+        "champions": 0,
+        "bytes": 10653
+      },
+      {
+        "runs": 1,
+        "champions": 0,
+        "bytes": 10992
+      },
+      {
+        "runs": 1,
+        "champions": 0,
+        "bytes": 10706
+      },
+      {
+        "runs": 1,
+        "champions": 0,
+        "bytes": 10862
+      },
+      {
+        "runs": 0,
+        "champions": 0,
+        "bytes": 222
+      },
+      {
+        "runs": 0,
+        "champions": 0,
+        "bytes": 222
+      },
+      {
+        "runs": 1,
+        "champions": 0,
+        "bytes": 70445
+      },
+      {
+        "runs": 1,
+        "champions": 0,
+        "bytes": 70730
+      },
+      {
+        "runs": 1,
+        "champions": 1,
+        "bytes": 71184
+      },
+      {
+        "runs": 1,
+        "champions": 0,
+        "bytes": 11301
+      },
+      {
+        "runs": 1,
+        "champions": 0,
+        "bytes": 11572
+      },
+      {
+        "runs": 1,
+        "champions": 0,
+        "bytes": 11728
+      },
+      {
+        "runs": 0,
+        "champions": 0,
+        "bytes": 222
+      },
+      {
+        "runs": 0,
+        "champions": 0,
+        "bytes": 222
+      },
+      {
+        "runs": 1,
+        "champions": 0,
+        "bytes": 72114
+      },
+      {
+        "runs": 1,
+        "champions": 0,
+        "bytes": 72400
+      },
+      {
+        "runs": 1,
+        "champions": 1,
+        "bytes": 72886
+      },
+      {
+        "runs": 1,
+        "champions": 0,
+        "bytes": 72981
+      },
+      {
+        "runs": 1,
+        "champions": 0,
+        "bytes": 145019
+      },
+      {
+        "runs": 0,
+        "champions": 0,
+        "bytes": 222
+      },
+      {
+        "runs": 1,
+        "champions": 0,
+        "bytes": 10221
+      },
+      {
+        "runs": 1,
+        "champions": 0,
+        "bytes": 10377
+      },
+      {
+        "runs": 0,
+        "champions": 0,
+        "bytes": 222
+      },
+      {
+        "runs": 0,
+        "champions": 0,
+        "bytes": 222
+      },
+      {
+        "runs": 1,
+        "champions": 0,
+        "bytes": 67362
+      },
+      {
+        "runs": 1,
+        "champions": 0,
+        "bytes": 69797
+      },
+      {
+        "runs": 1,
+        "champions": 0,
+        "bytes": 67516
+      },
+      {
+        "runs": 1,
+        "champions": 0,
+        "bytes": 69945
+      },
+      {
+        "runs": 0,
+        "champions": 0,
+        "bytes": 222
+      }
+    ]
+  },
+  "image": {
+    "tag": "lifecycle-workbench:local",
+    "manifestList": "sha256:c87c29c31db30b47b48ede571925864d0eb1f2a654361775ab8dcbf23cae3486",
+    "checks": [
+      "Guarded cloud startup",
+      "Ready local API and worker",
+      "Four examples and seven pipeline connections",
+      "Incremental idle response",
+      "Admission preflight"
+    ]
+  },
+  "existingWorkspace": {
+    "models": 5,
+    "runs": 13,
+    "champions": 6,
+    "canonicalSnapshotSHA256BeforeAndAfterRestart": "1e90920328fd10a36d2243ccf50024c21f02edfcb5e95e9d5885b5664e9749d0",
+    "excludedFields": [
+      "cursor"
+    ],
+    "snapshotBytes": 817728,
+    "idleBytes": 177,
+    "pending": 0,
+    "quarantined": 0
+  }
+}

@@ -1,0 +1,1476 @@
+{
+  "schemaVersion": 1,
+  "browser": "Google Chrome 158.0.8127.108",
+  "scope": "Local loopback dashboard, authenticated GCP services and synthetic Vertex results. The interaction test simulates disconnection and access revocation.",
+  "quality": {
+    "results": [
+      {
+        "name": "portfolio",
+        "width": 1366,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "overview",
+        "width": 1366,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "models",
+        "width": 1366,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "data",
+        "width": 1366,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "source",
+        "width": 1366,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "splits",
+        "width": 1366,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "evaluation",
+        "width": 1366,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "dataset",
+        "width": 1366,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "train",
+        "width": 1366,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "runs",
+        "width": 1366,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "promotions",
+        "width": 1366,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "pipelines",
+        "width": 1366,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "resources",
+        "width": 1366,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "family",
+        "width": 1366,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "unavailable",
+        "width": 1366,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "registration",
+        "width": 1366,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "run",
+        "width": 1366,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "failed",
+        "width": 1366,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "issued",
+        "width": 1366,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "eligible",
+        "width": 1366,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "qa-overview",
+        "width": 1366,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "qa-data",
+        "width": 1366,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "qa-promotions",
+        "width": 1366,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "qa-issued",
+        "width": 1366,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "prod-overview",
+        "width": 1366,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "prod-data",
+        "width": 1366,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "prod-promotions",
+        "width": 1366,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "prod-issued",
+        "width": 1366,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "portfolio",
+        "width": 1024,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "overview",
+        "width": 1024,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "models",
+        "width": 1024,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "data",
+        "width": 1024,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "source",
+        "width": 1024,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "splits",
+        "width": 1024,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "evaluation",
+        "width": 1024,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "dataset",
+        "width": 1024,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "train",
+        "width": 1024,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "runs",
+        "width": 1024,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "promotions",
+        "width": 1024,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "pipelines",
+        "width": 1024,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "resources",
+        "width": 1024,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "family",
+        "width": 1024,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "unavailable",
+        "width": 1024,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "registration",
+        "width": 1024,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "run",
+        "width": 1024,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "failed",
+        "width": 1024,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "issued",
+        "width": 1024,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "eligible",
+        "width": 1024,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "qa-overview",
+        "width": 1024,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "qa-data",
+        "width": 1024,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "qa-promotions",
+        "width": 1024,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "qa-issued",
+        "width": 1024,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "prod-overview",
+        "width": 1024,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "prod-data",
+        "width": 1024,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "prod-promotions",
+        "width": 1024,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "prod-issued",
+        "width": 1024,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "portfolio",
+        "width": 390,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "overview",
+        "width": 390,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "models",
+        "width": 390,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "data",
+        "width": 390,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "source",
+        "width": 390,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "splits",
+        "width": 390,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "evaluation",
+        "width": 390,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "dataset",
+        "width": 390,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "train",
+        "width": 390,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "runs",
+        "width": 390,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "promotions",
+        "width": 390,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "pipelines",
+        "width": 390,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "resources",
+        "width": 390,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "family",
+        "width": 390,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "unavailable",
+        "width": 390,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "registration",
+        "width": 390,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "run",
+        "width": 390,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "failed",
+        "width": 390,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "issued",
+        "width": 390,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "eligible",
+        "width": 390,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "qa-overview",
+        "width": 390,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "qa-data",
+        "width": 390,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "qa-promotions",
+        "width": 390,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "qa-issued",
+        "width": 390,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "prod-overview",
+        "width": 390,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "prod-data",
+        "width": 390,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "prod-promotions",
+        "width": 390,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "prod-issued",
+        "width": 390,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "portfolio",
+        "width": 1440,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "overview",
+        "width": 1440,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "models",
+        "width": 1440,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "data",
+        "width": 1440,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "source",
+        "width": 1440,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "splits",
+        "width": 1440,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "evaluation",
+        "width": 1440,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "dataset",
+        "width": 1440,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "train",
+        "width": 1440,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "runs",
+        "width": 1440,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "promotions",
+        "width": 1440,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "pipelines",
+        "width": 1440,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "resources",
+        "width": 1440,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "family",
+        "width": 1440,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "unavailable",
+        "width": 1440,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "registration",
+        "width": 1440,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "run",
+        "width": 1440,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "failed",
+        "width": 1440,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "issued",
+        "width": 1440,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "eligible",
+        "width": 1440,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "qa-overview",
+        "width": 1440,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "qa-data",
+        "width": 1440,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "qa-promotions",
+        "width": 1440,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "qa-issued",
+        "width": 1440,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "prod-overview",
+        "width": 1440,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "prod-data",
+        "width": 1440,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "prod-promotions",
+        "width": 1440,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      },
+      {
+        "name": "prod-issued",
+        "width": 1440,
+        "overflow": false,
+        "tables": 0,
+        "heading": true,
+        "violations": []
+      }
+    ],
+    "errors": []
+  },
+  "bindings": {
+    "views": [
+      {
+        "step": "binding",
+        "width": 1366,
+        "overflow": false,
+        "tables": 0,
+        "violations": []
+      },
+      {
+        "step": "policy",
+        "width": 1366,
+        "overflow": false,
+        "tables": 0,
+        "violations": []
+      },
+      {
+        "step": "review",
+        "width": 1366,
+        "overflow": false,
+        "tables": 0,
+        "violations": []
+      },
+      {
+        "step": "binding",
+        "width": 390,
+        "overflow": false,
+        "tables": 0,
+        "violations": []
+      },
+      {
+        "step": "policy",
+        "width": 390,
+        "overflow": false,
+        "tables": 0,
+        "violations": []
+      },
+      {
+        "step": "review",
+        "width": 390,
+        "overflow": false,
+        "tables": 0,
+        "violations": []
+      }
+    ],
+    "errors": [],
+    "previews": 2
+  },
+  "interactions": {
+    "checks": [
+      "Keyboard search, no results, operation deep link, Vertex link and clipboard fallback",
+      "Real BigQuery scoped run history, event details, revision and two-way pagination",
+      "Failed run, back navigation, saved status, empty search and clear",
+      "Mobile menu, model switch preserving section and environment, nested permissions and Escape",
+      "Simulated disconnection and access revocation, sensitive UI cleared, authenticated recovery"
+    ],
+    "violations": [],
+    "errors": [],
+    "catalog": {
+      "id": "run-9f8f66fb-1054-496f-9a74-ef0d0b44058d",
+      "count": 20,
+      "latestRevision": 25,
+      "action": "handoff"
+    }
+  },
+  "timing": {
+    "previews": 2,
+    "exports": 1,
+    "interrupted": true,
+    "views": [
+      {
+        "width": 1366,
+        "violations": [],
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "violations": [],
+        "overflow": false
+      }
+    ],
+    "errors": [],
+    "medianMs": 541008,
+    "samples": [
+      {
+        "runId": "run-9f8f66fb-1054-496f-9a74-ef0d0b44058d",
+        "finishedAt": "2026-12-13T21:10:01.625Z",
+        "durationMs": 541008
+      }
+    ],
+    "reviewedDeadline": 812,
+    "newReview": true,
+    "submitted": false
+  },
+  "monthly": {
+    "views": [
+      {
+        "name": "monthly",
+        "width": 1366,
+        "overflow": false,
+        "violations": []
+      },
+      {
+        "name": "monthly",
+        "width": 1024,
+        "overflow": false,
+        "violations": []
+      },
+      {
+        "name": "monthly",
+        "width": 768,
+        "overflow": false,
+        "violations": []
+      },
+      {
+        "name": "monthly",
+        "width": 390,
+        "overflow": false,
+        "violations": []
+      },
+      {
+        "name": "file",
+        "width": 390,
+        "overflow": false,
+        "violations": []
+      },
+      {
+        "name": "file",
+        "width": 1366,
+        "overflow": false,
+        "violations": []
+      }
+    ],
+    "reads": 6,
+    "actions": [
+      "download",
+      "copy"
+    ],
+    "errors": [],
+    "server": {
+      "unknownUri": 400,
+      "changedDigest": 409,
+      "otherEnvironment": 404
+    },
+    "recovered": true
+  },
+  "results": [
+    {
+      "model": "admission",
+      "id": "run-6a08042a-c7a7-40df-8d3c-4da753ba7814",
+      "task": "binary",
+      "metric": "roc_auc",
+      "score": 0.7907611755432947,
+      "eligible": false,
+      "incumbent": 1,
+      "rows": 546,
+      "artifactCount": 93,
+      "parity": true,
+      "modelVersion": "9de4c8ed39cf088ba436a80deb85aee2bad3bdac956c5be8a3433edb8cfaecca",
+      "card": {
+        "generation": "1797229195610642",
+        "sha256": "dba71da47b453709cb18effedd4b63ad637ac7a1e5cbd1a7c84bcbe7a9b8e0ee",
+        "size": 3797550
+      },
+      "apiParity": [
+        "comparison",
+        "execution",
+        "resolved",
+        "runtime",
+        "metrics"
+      ],
+      "search": {
+        "requested": 3,
+        "archived": 3,
+        "optuna": 3,
+        "baselines": 2
+      },
+      "comparisons": [
+        {
+          "kind": "champion",
+          "outcome": "tied",
+          "baselineId": "run-9f8f66fb-1054-496f-9a74-ef0d0b44058d",
+          "baseline": 0.7907611755432947,
+          "improvement": 0
+        },
+        {
+          "kind": "previous",
+          "outcome": "tied",
+          "baselineId": "run-60ceb263-a91c-4eb7-a663-887ee7032951",
+          "baseline": 0.7907611755432947,
+          "improvement": 0
+        },
+        {
+          "kind": "internal",
+          "outcome": "worse",
+          "baselineId": "Pipeline untuned linear baseline",
+          "baseline": 0.7908597004841796,
+          "improvement": -9.85249408849e-05
+        },
+        {
+          "kind": "dummy",
+          "outcome": "improved",
+          "baselineId": "Pipeline dummy predictor",
+          "baseline": 0.5,
+          "improvement": 0.2907611755432947
+        }
+      ],
+      "viewer": "isolated",
+      "downloadVerified": true,
+      "unauthenticated": 401,
+      "unknownArtifact": 404
+    },
+    {
+      "model": "admission",
+      "id": "run-1f0d1bb3-59a4-40fb-9b99-6b8a49fe336d",
+      "task": "binary",
+      "metric": "roc_auc",
+      "score": 0.7843480103852065,
+      "eligible": true,
+      "incumbent": 0,
+      "rows": 557,
+      "artifactCount": 93,
+      "parity": true,
+      "modelVersion": "560da798d1e08a8c928b3b3a233301de572f25a27bfc7cd7735e834fd482d1bd",
+      "card": {
+        "generation": "1797229946224097",
+        "sha256": "0519c8cb801baa6354ea7ab6de474a06d61a98f8e193138c0f0aec25ea782954",
+        "size": 3783885
+      },
+      "apiParity": [
+        "comparison",
+        "execution",
+        "resolved",
+        "runtime",
+        "metrics"
+      ],
+      "search": {
+        "requested": 3,
+        "archived": 3,
+        "optuna": 3,
+        "baselines": 2
+      },
+      "viewer": "isolated",
+      "downloadVerified": true,
+      "unauthenticated": 401,
+      "unknownArtifact": 404
+    },
+    {
+      "model": "admission",
+      "id": "run-c8489845-5655-4e10-9964-0f439a56a70b",
+      "task": "binary",
+      "metric": "roc_auc",
+      "score": 0.8170752124112336,
+      "eligible": true,
+      "incumbent": 0,
+      "rows": 542,
+      "artifactCount": 93,
+      "parity": true,
+      "modelVersion": "6470f69a413dcd88f97ebd92d2385656cee9266662c3440f6c19a2cb4159d50e",
+      "card": {
+        "generation": "1797230410715718",
+        "sha256": "bf2702fab90aeaf4364864c4c3f6cc2fe2270b3a93daed6ac170ed46a42e4dc7",
+        "size": 3767631
+      },
+      "apiParity": [
+        "comparison",
+        "execution",
+        "resolved",
+        "runtime",
+        "metrics"
+      ],
+      "search": {
+        "requested": 3,
+        "archived": 3,
+        "optuna": 3,
+        "baselines": 2
+      },
+      "viewer": "isolated",
+      "downloadVerified": true,
+      "unauthenticated": 401,
+      "unknownArtifact": 404
+    }
+  ],
+  "revisit": {
+    "results": [
+      {
+        "id": "run-9f8f66fb-1054-496f-9a74-ef0d0b44058d",
+        "stage": "dev",
+        "cutoff": 0.14437936027553686,
+        "sample_count": 546,
+        "alert_count": 474,
+        "tp": 205,
+        "fp": 269,
+        "tn": 63,
+        "fn": 9,
+        "precision": 0.43248945147679324,
+        "recall": 0.9579439252336449
+      },
+      {
+        "id": "run-1f0d1bb3-59a4-40fb-9b99-6b8a49fe336d",
+        "stage": "qa",
+        "cutoff": 0.25718521094383334,
+        "sample_count": 557,
+        "alert_count": 350,
+        "tp": 194,
+        "fp": 156,
+        "tn": 168,
+        "fn": 39,
+        "precision": 0.5542857142857143,
+        "recall": 0.8326180257510729
+      },
+      {
+        "id": "run-c8489845-5655-4e10-9964-0f439a56a70b",
+        "stage": "prod",
+        "cutoff": 0.2350590668696497,
+        "sample_count": 542,
+        "alert_count": 363,
+        "tp": 203,
+        "fp": 160,
+        "tn": 153,
+        "fn": 26,
+        "precision": 0.559228650137741,
+        "recall": 0.8864628820960698
+      },
+      {
+        "id": "run-6a08042a-c7a7-40df-8d3c-4da753ba7814",
+        "stage": "dev",
+        "cutoff": 0.375,
+        "sample_count": 546,
+        "alert_count": 261,
+        "tp": 160,
+        "fp": 101,
+        "tn": 231,
+        "fn": 54,
+        "precision": 0.6130268199233716,
+        "recall": 0.7476635514018691
+      }
+    ],
+    "issued": [
+      "run-9f8f66fb-1054-496f-9a74-ef0d0b44058d",
+      "run-1f0d1bb3-59a4-40fb-9b99-6b8a49fe336d",
+      "run-c8489845-5655-4e10-9964-0f439a56a70b"
+    ],
+    "repeatPreflights": 2,
+    "commands": 0
+  },
+  "rules": {
+    "previews": [
+      {
+        "run": "run-9f8f66fb-1054-496f-9a74-ef0d0b44058d",
+        "rule": {
+          "deployment": "best_f_beta",
+          "beta": 0.7
+        },
+        "rows": 359,
+        "patients": 120,
+        "cutoff": 0.35277511958408686,
+        "metrics": {
+          "accuracy": 0.6963788300835655,
+          "alert_count": 195,
+          "alert_rate": 0.5431754874651811,
+          "balanced_accuracy": 0.7066835603420969,
+          "beta": 0.7,
+          "expected_cost": 0.5877437325905293,
+          "f1": 0.6876790830945558,
+          "f2": 0.7398273736128237,
+          "f_beta": 0.6610959106707093,
+          "fn": 34,
+          "fp": 75,
+          "mcc": 0.41070878365288077,
+          "net_benefit": 0.2203917760435502,
+          "net_benefit_all": 0.11772452211420899,
+          "net_benefit_none": 0,
+          "npv": 0.7926829268292683,
+          "precision": 0.6153846153846154,
+          "prevalence": 0.42896935933147634,
+          "recall": 0.7792207792207793,
+          "sample_count": 359,
+          "specificity": 0.6341463414634146,
+          "threshold": 0.35277511958408686,
+          "tn": 130,
+          "tp": 120
+        },
+        "revision": "edaa8950864725ee7625e3108d99f53d7666df5b18022fdfe504f13f9d5dcf32"
+      },
+      {
+        "run": "run-9f8f66fb-1054-496f-9a74-ef0d0b44058d",
+        "rule": {
+          "deployment": "min_cost",
+          "fp_cost": 2,
+          "fn_cost": 9
+        },
+        "rows": 359,
+        "patients": 120,
+        "cutoff": 0.14437936027553686,
+        "metrics": {
+          "accuracy": 0.5403899721448467,
+          "alert_count": 311,
+          "alert_rate": 0.8662952646239555,
+          "balanced_accuracy": 0.5943300601837187,
+          "beta": 2,
+          "expected_cost": 0.9972144846796658,
+          "f1": 0.6451612903225806,
+          "f2": 0.8090614886731392,
+          "f_beta": 0.8090614886731392,
+          "fn": 4,
+          "fp": 161,
+          "mcc": 0.27435734087058883,
+          "net_benefit": 0.34215179992418265,
+          "net_benefit_all": 0.33261235861209054,
+          "net_benefit_none": 0,
+          "npv": 0.9166666666666666,
+          "precision": 0.48231511254019294,
+          "prevalence": 0.42896935933147634,
+          "recall": 0.974025974025974,
+          "sample_count": 359,
+          "specificity": 0.2146341463414634,
+          "threshold": 0.14437936027553686,
+          "tn": 44,
+          "tp": 150
+        },
+        "revision": "9c61089ce36c0067ae36cf2080dc32823cf7b248f4853a403553d08021536ca6"
+      },
+      {
+        "run": "run-9f8f66fb-1054-496f-9a74-ef0d0b44058d",
+        "rule": {
+          "deployment": "precision_at_min_recall",
+          "min_recall": 0.82
+        },
+        "rows": 359,
+        "patients": 120,
+        "cutoff": 0.3149465922246614,
+        "metrics": {
+          "accuracy": 0.6768802228412256,
+          "alert_count": 216,
+          "alert_rate": 0.6016713091922006,
+          "balanced_accuracy": 0.6952644916059549,
+          "beta": 2,
+          "expected_cost": 0.5487465181058496,
+          "f1": 0.6864864864864865,
+          "f2": 0.7632211538461539,
+          "f_beta": 0.7632211538461539,
+          "fn": 27,
+          "fp": 89,
+          "mcc": 0.3948168391884043,
+          "net_benefit": 0.23978585515902973,
+          "net_benefit_all": 0.1664436171146066,
+          "net_benefit_none": 0,
+          "npv": 0.8111888111888111,
+          "precision": 0.5879629629629629,
+          "prevalence": 0.42896935933147634,
+          "recall": 0.8246753246753247,
+          "sample_count": 359,
+          "specificity": 0.5658536585365853,
+          "threshold": 0.3149465922246614,
+          "tn": 116,
+          "tp": 127
+        },
+        "revision": "de5e784829f3b3c83f850933f40a1d314e31c3e684ac96df5dcaff1329b30332"
+      },
+      {
+        "run": "run-9f8f66fb-1054-496f-9a74-ef0d0b44058d",
+        "rule": {
+          "deployment": "recall_at_min_precision",
+          "min_precision": 0.65
+        },
+        "rows": 359,
+        "patients": 120,
+        "cutoff": 0.41687163221849544,
+        "metrics": {
+          "accuracy": 0.7075208913649025,
+          "alert_count": 157,
+          "alert_rate": 0.4373259052924791,
+          "balanced_accuracy": 0.7027082673424137,
+          "beta": 2,
+          "expected_cost": 0.7186629526462396,
+          "f1": 0.662379421221865,
+          "f2": 0.666235446313066,
+          "f_beta": 0.666235446313066,
+          "fn": 51,
+          "fp": 54,
+          "mcc": 0.404495074105285,
+          "net_benefit": 0.17937613709596603,
+          "net_benefit_all": 0.020746250365089192,
+          "net_benefit_none": 0,
+          "npv": 0.7475247524752475,
+          "precision": 0.6560509554140127,
+          "prevalence": 0.42896935933147634,
+          "recall": 0.6688311688311688,
+          "sample_count": 359,
+          "specificity": 0.7365853658536585,
+          "threshold": 0.41687163221849544,
+          "tn": 151,
+          "tp": 103
+        },
+        "revision": "9728f61686e9213872d639e5a8039cdf3c77fde14f531bde600d1e6455728f3d"
+      },
+      {
+        "run": "run-9f8f66fb-1054-496f-9a74-ef0d0b44058d",
+        "rule": {
+          "deployment": "recall_at_max_alert_rate",
+          "max_alert_rate": 0.18
+        },
+        "rows": 359,
+        "patients": 120,
+        "cutoff": 0.7111196803324793,
+        "metrics": {
+          "accuracy": 0.6908077994428969,
+          "alert_count": 63,
+          "alert_rate": 0.17548746518105848,
+          "balanced_accuracy": 0.647687678175483,
+          "beta": 2,
+          "expected_cost": 1.1532033426183843,
+          "f1": 0.48847926267281105,
+          "f2": 0.390279823269514,
+          "f_beta": 0.390279823269514,
+          "fn": 101,
+          "fp": 10,
+          "mcc": 0.38432215353113186,
+          "net_benefit": 0.07906292080433604,
+          "net_benefit_all": -0.9767031597228103,
+          "net_benefit_none": 0,
+          "npv": 0.6587837837837838,
+          "precision": 0.8412698412698413,
+          "prevalence": 0.42896935933147634,
+          "recall": 0.34415584415584416,
+          "sample_count": 359,
+          "specificity": 0.9512195121951219,
+          "threshold": 0.7111196803324793,
+          "tn": 195,
+          "tp": 53
+        },
+        "revision": "4e0d38669b882e585bfd0f5f2a01a880dd2a9c89ce285a5fe1a73ed25617e4a0"
+      },
+      {
+        "run": "run-37600f0f-fd06-4c78-bfd0-bf2ce0058ed8",
+        "rule": {
+          "min_confidence": 0.67
+        },
+        "rows": 359,
+        "patients": 120,
+        "cutoff": 0.67,
+        "metrics": {
+          "accepted_count": 11,
+          "accuracy_on_accepted": 1,
+          "coverage": 0.03064066852367688,
+          "review_count": 348
+        },
+        "revision": "cdb95e7968864ad19d6e14e38a63a79e2296b62ea67be975f83613c1127c2f96"
+      }
+    ],
+    "recoveries": [
+      {
+        "runId": "run-9f8f66fb-1054-496f-9a74-ef0d0b44058d",
+        "previewRule": {
+          "deployment": "min_cost",
+          "fp_cost": 2,
+          "fn_cost": 9
+        }
+      },
+      {
+        "runId": "run-37600f0f-fd06-4c78-bfd0-bf2ce0058ed8",
+        "previewCutoff": 0.67
+      }
+    ],
+    "accessibilityScans": 4,
+    "preflights": 2,
+    "unchanged": true,
+    "commands": 0
+  }
+}

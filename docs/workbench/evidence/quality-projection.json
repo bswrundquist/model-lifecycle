@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-13T22:52:20.207Z",
+  "catalog": "foundation-main-42jk.lifecycle",
+  "location": "us-central1",
+  "views": {
+    "attempts": {
+      "jobId": "3668bdcd-247b-41b7-bf85-97654d3db4ba",
+      "estimatedBytes": 2292410,
+      "rows": 6
+    },
+    "runs": {
+      "jobId": "cc760451-51ca-4acd-afcc-e8a2ec797517",
+      "estimatedBytes": 2292410,
+      "rows": 6
+    },
+    "versions": {
+      "jobId": "018d7abf-1b39-4e27-92eb-4fbebc1fd537",
+      "estimatedBytes": 2292410,
+      "rows": 4
+    },
+    "metrics": {
+      "jobId": "b5b8bd4e-f7db-4d41-8c39-aa67d5fe2281",
+      "estimatedBytes": 2292410,
+      "rows": 4
+    },
+    "splits": {
+      "jobId": "157a666c-d5f3-47b1-92df-e961fbc8fcc6",
+      "estimatedBytes": 2292410,
+      "rows": 20
+    },
+    "bases": {
+      "jobId": "f95bee7c-e10e-4002-84f3-8051ed242317",
+      "estimatedBytes": 2292410,
+      "rows": 4
+    },
+    "artifacts": {
+      "jobId": "1a385efe-98cb-404b-8de9-3b145003b7e8",
+      "estimatedBytes": 2292410,
+      "rows": 4
+    },
+    "baselines": {
+      "jobId": "4ca1d11e-3c6d-47e0-8104-855ec8df2c2e",
+      "estimatedBytes": 2292410,
+      "rows": 16
+    },
+    "comparisons": {
+      "jobId": "2126f812-6222-4e7a-93ed-daabe28b2b06",
+      "estimatedBytes": 2292410,
+      "rows": 4
+    },
+    "handoffs": {
+      "jobId": "810cd469-618c-42d5-94a5-0cf74bf09449",
+      "estimatedBytes": 2292410,
+      "rows": 1
+    },
+    "champions": {
+      "jobId": "08a38bd7-5c91-471f-b386-c0965f6e87ec",
+      "estimatedBytes": 2292410,
+      "rows": 1
+    }
+  },
+  "verified": [
+    {
+      "id": "run-9f8f66fb-1054-496f-9a74-ef0d0b44058d",
+      "revision": 25,
+      "metric": "roc_auc",
+      "score": "0.7907611755432947",
+      "roles": 5,
+      "comparisons": 4,
+      "objects": 93,
+      "generation": "1797195946994671"
+    },
+    {
+      "id": "run-37600f0f-fd06-4c78-bfd0-bf2ce0058ed8",
+      "revision": 51,
+      "metric": "f1_macro",
+      "score": "0.4281684125985907",
+      "roles": 5,
+      "comparisons": 4,
+      "objects": 89,
+      "generation": "1797196870839858"
+    },
+    {
+      "id": "run-cdf5c931-79f9-4df3-bdad-c0cb4ca75345",
+      "revision": 20,
+      "metric": "rmse",
+      "score": "2.0711638275024358",
+      "roles": 5,
+      "comparisons": 4,
+      "objects": 72,
+      "generation": "1797196469814866"
+    },
+    {
+      "id": "run-60ceb263-a91c-4eb7-a663-887ee7032951",
+      "revision": 12,
+      "metric": "roc_auc",
+      "score": "0.7907611755432947",
+      "roles": 5,
+      "comparisons": 4,
+      "objects": 93,
+      "generation": "1797197301779761"
+    }
+  ],
+  "handoff": {
+    "id": "run-9f8f66fb-1054-496f-9a74-ef0d0b44058d",
+    "digest": "181a39504ea9fd2d5a829b00120a0a726b655cf74046a0575bea10e3077350e3",
+    "revision": 1
+  }
+}

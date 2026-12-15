@@ -1,0 +1,949 @@
+{
+  "schemaVersion": 1,
+  "exportType": "monthly-report",
+  "id": "encounters",
+  "createdAt": "2026-12-13T22:35:23.585Z",
+  "provenance": {
+    "producer": "model-lifecycle",
+    "revision": "b0a5056527f7e27770603b3d371ecc254180af1b83be138dd80763409e1cc6c5"
+  },
+  "value": {
+    "registration": {
+      "id": "encounters",
+      "model": "admission",
+      "environment": "dev",
+      "dataProject": "ml-lifecycle-dev",
+      "uri": "gs://ml-lifecycle-dev-wb-synthetic/approved/synthetic/dev/encounters-v1/through-2026-11.json#1797199909117011",
+      "sha256": "b0a5056527f7e27770603b3d371ecc254180af1b83be138dd80763409e1cc6c5"
+    },
+    "report": {
+      "schemaVersion": 1,
+      "kind": "monthly-encounters",
+      "environment": "dev",
+      "sensitivity": "synthetic",
+      "publisher": "Synthetic test publisher",
+      "reference": "2025-12",
+      "limits": {
+        "watch": 0.1,
+        "drift": 0.25,
+        "quality": 0.01,
+        "volume": 0.25
+      },
+      "months": [
+        {
+          "month": "2025-12",
+          "files": {
+            "patients": {
+              "rows": 432,
+              "generation": "1797199904386110",
+              "size": 2721,
+              "sha256": "27704f5fe0ca58023fcac844c0a61f3767ca3243341dbf7bbe0527c3b6872134"
+            },
+            "encounters": {
+              "rows": 906,
+              "generation": "1797199904465423",
+              "size": 14972,
+              "sha256": "45f6f010d50da935d07d4297707213e7fc6a3091ac37c158e381db19108911b7"
+            },
+            "diagnoses": {
+              "rows": 984,
+              "generation": "1797199904545670",
+              "size": 11839,
+              "sha256": "83611f9cfcee519aef142988a573ab7e54ee82c24696f017a455cdf04704329b"
+            },
+            "labs": {
+              "rows": 585,
+              "generation": "1797199904631379",
+              "size": 12817,
+              "sha256": "75696b440accf09cce35d388789f41acc970b7cb02bd9e4955022b40dbffb145"
+            },
+            "medication_orders": {
+              "rows": 216,
+              "generation": "1797199904702813",
+              "size": 5896,
+              "sha256": "ec2cf14d7b3c37f0007d79ac74f4e4b09f23943a119d198d2be69281fbd2ef15"
+            }
+          },
+          "activePatients": 369,
+          "visits": {
+            "outpatient": 678,
+            "emergency": 159,
+            "inpatient": 69
+          },
+          "checks": {
+            "missing_facility": {
+              "count": 1,
+              "rows": 906
+            },
+            "duplicate_lab_keys": {
+              "count": 1,
+              "rows": 585
+            },
+            "missing_final_result": {
+              "count": 1,
+              "rows": 555
+            },
+            "negative_result": {
+              "count": 1,
+              "rows": 585
+            },
+            "orphan_encounters": {
+              "count": 0,
+              "rows": 906
+            }
+          },
+          "psi": {
+            "age_years": 0,
+            "chronic_conditions": 0,
+            "preferred_language": 0,
+            "encounter_type": 0,
+            "encounters_per_patient": 0,
+            "facility_id": 0,
+            "sodium": 0,
+            "hemoglobin": 0,
+            "lab_coverage": 0,
+            "diagnosis_code": 0,
+            "medication": 0
+          }
+        },
+        {
+          "month": "2026-01",
+          "files": {
+            "patients": {
+              "rows": 448,
+              "generation": "1797199904794342",
+              "size": 2743,
+              "sha256": "aa0a8d99ea995bd59533f0623c364c29f751f65c1a63fa0b046e4b628b34d874"
+            },
+            "encounters": {
+              "rows": 831,
+              "generation": "1797199904876015",
+              "size": 14063,
+              "sha256": "fdc23a37a212893e04ed97a8ddea224314f251ddaf29ad46fc38d919e739a0fb"
+            },
+            "diagnoses": {
+              "rows": 922,
+              "generation": "1797199904947761",
+              "size": 11405,
+              "sha256": "96bdc4e84c614ed06be4c695db4cf8af37de00f4bf67c080e46ac961296be97c"
+            },
+            "labs": {
+              "rows": 473,
+              "generation": "1797199905015130",
+              "size": 11264,
+              "sha256": "53ea9eedc8163544f3ceca7bbe971fb85b9076bf4e90df79e6c456acacde483b"
+            },
+            "medication_orders": {
+              "rows": 221,
+              "generation": "1797199905082940",
+              "size": 5868,
+              "sha256": "a7bfdfaf93ddf91f6bd842d4146a7325ad939acd40306e55f294aa48bef615ce"
+            }
+          },
+          "activePatients": 367,
+          "visits": {
+            "outpatient": 659,
+            "emergency": 117,
+            "inpatient": 55
+          },
+          "checks": {
+            "missing_facility": {
+              "count": 1,
+              "rows": 831
+            },
+            "duplicate_lab_keys": {
+              "count": 1,
+              "rows": 473
+            },
+            "missing_final_result": {
+              "count": 1,
+              "rows": 449
+            },
+            "negative_result": {
+              "count": 1,
+              "rows": 473
+            },
+            "orphan_encounters": {
+              "count": 0,
+              "rows": 831
+            }
+          },
+          "psi": {
+            "age_years": 0.0003,
+            "chronic_conditions": 0.0003,
+            "preferred_language": 0.0004,
+            "encounter_type": 0.0116,
+            "encounters_per_patient": 0.0322,
+            "facility_id": 0.0154,
+            "sodium": 0.0495,
+            "hemoglobin": 0.1144,
+            "lab_coverage": 0.008,
+            "diagnosis_code": 0.0166,
+            "medication": 0.0089
+          }
+        },
+        {
+          "month": "2026-02",
+          "files": {
+            "patients": {
+              "rows": 464,
+              "generation": "1797199905159627",
+              "size": 2774,
+              "sha256": "9a70e6bc04983153d1bee5b9f98f508f45d7902c1cbb9357dcb0792962a1e6cc"
+            },
+            "encounters": {
+              "rows": 808,
+              "generation": "1797199905231209",
+              "size": 13769,
+              "sha256": "ade2d2f392e89147ae9c318e8f23cea9e28d65bd6416c000f50c8e9455db6395"
+            },
+            "diagnoses": {
+              "rows": 855,
+              "generation": "1797199905304515",
+              "size": 10786,
+              "sha256": "4c8a55faa186cc19565bef5c4a20e4920841b0ccb4a49f93b81c5eea974414ec"
+            },
+            "labs": {
+              "rows": 465,
+              "generation": "1797199905382482",
+              "size": 11110,
+              "sha256": "925c9156b9d7406eda530fb3e25748e1371bc228f879bee56595706e59a7f216"
+            },
+            "medication_orders": {
+              "rows": 216,
+              "generation": "1797199905454950",
+              "size": 5914,
+              "sha256": "971754aa551c551f3b92c1c7312f708b22a74c6b21e8769f99e475a2cca127ab"
+            }
+          },
+          "activePatients": 383,
+          "visits": {
+            "outpatient": 641,
+            "emergency": 107,
+            "inpatient": 60
+          },
+          "checks": {
+            "missing_facility": {
+              "count": 1,
+              "rows": 808
+            },
+            "duplicate_lab_keys": {
+              "count": 1,
+              "rows": 465
+            },
+            "missing_final_result": {
+              "count": 1,
+              "rows": 439
+            },
+            "negative_result": {
+              "count": 1,
+              "rows": 465
+            },
+            "orphan_encounters": {
+              "count": 0,
+              "rows": 808
+            }
+          },
+          "psi": {
+            "age_years": 0.001,
+            "chronic_conditions": 0.0004,
+            "preferred_language": 0.0004,
+            "encounter_type": 0.0148,
+            "encounters_per_patient": 0.095,
+            "facility_id": 0.0386,
+            "sodium": 0.0348,
+            "hemoglobin": 0.0316,
+            "lab_coverage": 0.009,
+            "diagnosis_code": 0.0225,
+            "medication": 0.029
+          }
+        },
+        {
+          "month": "2026-03",
+          "files": {
+            "patients": {
+              "rows": 480,
+              "generation": "1797199905547063",
+              "size": 2805,
+              "sha256": "e35322e5a81d0b2381ba5fcef30c7c891453f28bdc56472d16dc32407f6aa2ee"
+            },
+            "encounters": {
+              "rows": 907,
+              "generation": "1797199905628293",
+              "size": 15053,
+              "sha256": "852206ee3fd438069857baf52fcae4d7237d94e293f196c68b038febda1ce4ae"
+            },
+            "diagnoses": {
+              "rows": 964,
+              "generation": "1797199905701992",
+              "size": 11756,
+              "sha256": "5225f69c9208ce5dd91a0dc33e7e032387b022730f8015aa309ae47588b02a2d"
+            },
+            "labs": {
+              "rows": 544,
+              "generation": "1797199905785438",
+              "size": 12397,
+              "sha256": "161ecca1be764502d1eeb84e27ebf77aeb10fbbaa2ae02b0f89c10fc28d6c56c"
+            },
+            "medication_orders": {
+              "rows": 230,
+              "generation": "1797199905863949",
+              "size": 6087,
+              "sha256": "da0157e0cd1ee744cb8c2c8e917d6f798c653f2822a9f52dd515a74aca7c53e4"
+            }
+          },
+          "activePatients": 396,
+          "visits": {
+            "outpatient": 694,
+            "emergency": 135,
+            "inpatient": 78
+          },
+          "checks": {
+            "missing_facility": {
+              "count": 1,
+              "rows": 907
+            },
+            "duplicate_lab_keys": {
+              "count": 1,
+              "rows": 544
+            },
+            "missing_final_result": {
+              "count": 1,
+              "rows": 518
+            },
+            "negative_result": {
+              "count": 1,
+              "rows": 544
+            },
+            "orphan_encounters": {
+              "count": 0,
+              "rows": 907
+            }
+          },
+          "psi": {
+            "age_years": 0.0018,
+            "chronic_conditions": 0.0003,
+            "preferred_language": 0.0004,
+            "encounter_type": 0.006,
+            "encounters_per_patient": 0.0215,
+            "facility_id": 0.0196,
+            "sodium": 0.0354,
+            "hemoglobin": 0.0689,
+            "lab_coverage": 0.0009,
+            "diagnosis_code": 0.0135,
+            "medication": 0.0323
+          }
+        },
+        {
+          "month": "2026-04",
+          "files": {
+            "patients": {
+              "rows": 496,
+              "generation": "1797199905954027",
+              "size": 2836,
+              "sha256": "eaf49e9eaf853e314c44623df10f69b826113b5cb368ad204a5c332d2d36d109"
+            },
+            "encounters": {
+              "rows": 914,
+              "generation": "1797199906026568",
+              "size": 15074,
+              "sha256": "9bc580188b29923f5c33557951768babfc9581594b2265e0c6279dbf2bf13925"
+            },
+            "diagnoses": {
+              "rows": 948,
+              "generation": "1797199906098890",
+              "size": 11609,
+              "sha256": "6248c30bb643a634d8013422c0c88b1748332e8e5bbb967b79ed3fe189dd4b3a"
+            },
+            "labs": {
+              "rows": 529,
+              "generation": "1797199906173086",
+              "size": 12197,
+              "sha256": "c5e5adff2e5ef329a2b8c35c40f72bf316bdbbcaf8d815f6b6aa59f577b6dcbc"
+            },
+            "medication_orders": {
+              "rows": 207,
+              "generation": "1797199906249042",
+              "size": 5595,
+              "sha256": "8b4dccbb46701566bce048a79a5bc584992a5cc8634bb6c492e5d585f19df153"
+            }
+          },
+          "activePatients": 423,
+          "visits": {
+            "outpatient": 717,
+            "emergency": 132,
+            "inpatient": 65
+          },
+          "checks": {
+            "missing_facility": {
+              "count": 1,
+              "rows": 914
+            },
+            "duplicate_lab_keys": {
+              "count": 1,
+              "rows": 529
+            },
+            "missing_final_result": {
+              "count": 1,
+              "rows": 508
+            },
+            "negative_result": {
+              "count": 1,
+              "rows": 529
+            },
+            "orphan_encounters": {
+              "count": 0,
+              "rows": 914
+            }
+          },
+          "psi": {
+            "age_years": 0.0023,
+            "chronic_conditions": 0.0009,
+            "preferred_language": 0.0012,
+            "encounter_type": 0.0081,
+            "encounters_per_patient": 0.0715,
+            "facility_id": 0.0261,
+            "sodium": 0.0198,
+            "hemoglobin": 0.0725,
+            "lab_coverage": 0.0038,
+            "diagnosis_code": 0.0182,
+            "medication": 0.0303
+          }
+        },
+        {
+          "month": "2026-05",
+          "files": {
+            "patients": {
+              "rows": 512,
+              "generation": "1797199906327848",
+              "size": 2871,
+              "sha256": "820192e31f150f820967fb05bcb2ed2a7455d1ae731e6e726b04a3d7e8f1e287"
+            },
+            "encounters": {
+              "rows": 928,
+              "generation": "1797199906398663",
+              "size": 15289,
+              "sha256": "a335d2195cb4359c606229c02c31909838b242cfd05e987f6825342df5a5da55"
+            },
+            "diagnoses": {
+              "rows": 1017,
+              "generation": "1797199906476716",
+              "size": 12270,
+              "sha256": "495b7554ee4d7ae48acf2976f0dff1fa271fefd8ace1d3a4962630a0d46a628f"
+            },
+            "labs": {
+              "rows": 536,
+              "generation": "1797199906555174",
+              "size": 12280,
+              "sha256": "f113fbaff9864fcbe519368f88293908c95651eac95e6bca72a2b18af9a39929"
+            },
+            "medication_orders": {
+              "rows": 212,
+              "generation": "1797199906630957",
+              "size": 5700,
+              "sha256": "b0e7a14c42ee5b33eee9122f064eebf5dee0f724bce83839381ee455b2967845"
+            }
+          },
+          "activePatients": 421,
+          "visits": {
+            "outpatient": 722,
+            "emergency": 137,
+            "inpatient": 69
+          },
+          "checks": {
+            "missing_facility": {
+              "count": 1,
+              "rows": 928
+            },
+            "duplicate_lab_keys": {
+              "count": 1,
+              "rows": 536
+            },
+            "missing_final_result": {
+              "count": 1,
+              "rows": 501
+            },
+            "negative_result": {
+              "count": 1,
+              "rows": 536
+            },
+            "orphan_encounters": {
+              "count": 0,
+              "rows": 928
+            }
+          },
+          "psi": {
+            "age_years": 0.0043,
+            "chronic_conditions": 0.0021,
+            "preferred_language": 0.0008,
+            "encounter_type": 0.006,
+            "encounters_per_patient": 0.0495,
+            "facility_id": 0.03,
+            "sodium": 0.0196,
+            "hemoglobin": 0.0834,
+            "lab_coverage": 0.004,
+            "diagnosis_code": 0.019,
+            "medication": 0.0266
+          }
+        },
+        {
+          "month": "2026-06",
+          "files": {
+            "patients": {
+              "rows": 512,
+              "generation": "1797199906707269",
+              "size": 2871,
+              "sha256": "820192e31f150f820967fb05bcb2ed2a7455d1ae731e6e726b04a3d7e8f1e287"
+            },
+            "encounters": {
+              "rows": 941,
+              "generation": "1797199906780360",
+              "size": 15460,
+              "sha256": "e2c6fa49dfac734d528978522b6a8e0aceb478677d0d3f62d547d8505559a9d8"
+            },
+            "diagnoses": {
+              "rows": 1018,
+              "generation": "1797199906850589",
+              "size": 12240,
+              "sha256": "f6b0aca528279a07ff9e33c901c0c0c607a28c67cf759e60443e6564439e719c"
+            },
+            "labs": {
+              "rows": 533,
+              "generation": "1797199906926455",
+              "size": 12211,
+              "sha256": "277abd3c79e76218dbd70f6c9a72fede4c3aeac29bf29ac12d8d5a7993481965"
+            },
+            "medication_orders": {
+              "rows": 274,
+              "generation": "1797199907000818",
+              "size": 6664,
+              "sha256": "f675355648c0be526abbbfc769d919774dcd7f59935fa71e615873ad014f822d"
+            }
+          },
+          "activePatients": 423,
+          "visits": {
+            "outpatient": 728,
+            "emergency": 138,
+            "inpatient": 75
+          },
+          "checks": {
+            "missing_facility": {
+              "count": 1,
+              "rows": 941
+            },
+            "duplicate_lab_keys": {
+              "count": 1,
+              "rows": 533
+            },
+            "missing_final_result": {
+              "count": 1,
+              "rows": 511
+            },
+            "negative_result": {
+              "count": 1,
+              "rows": 533
+            },
+            "orphan_encounters": {
+              "count": 0,
+              "rows": 941
+            }
+          },
+          "psi": {
+            "age_years": 0.0043,
+            "chronic_conditions": 0.0021,
+            "preferred_language": 0.0008,
+            "encounter_type": 0.0062,
+            "encounters_per_patient": 0.0552,
+            "facility_id": 0.0207,
+            "sodium": 0.0382,
+            "hemoglobin": 0.0653,
+            "lab_coverage": 0.0068,
+            "diagnosis_code": 0.0228,
+            "medication": 0.0394
+          }
+        },
+        {
+          "month": "2026-07",
+          "files": {
+            "patients": {
+              "rows": 512,
+              "generation": "1797199907075165",
+              "size": 2871,
+              "sha256": "820192e31f150f820967fb05bcb2ed2a7455d1ae731e6e726b04a3d7e8f1e287"
+            },
+            "encounters": {
+              "rows": 980,
+              "generation": "1797199907152056",
+              "size": 16009,
+              "sha256": "51e497742bd3f771b2137bdf482ebb8f3371eccc5ace2e8ff2be35b68039e47e"
+            },
+            "diagnoses": {
+              "rows": 1067,
+              "generation": "1797199907230852",
+              "size": 12644,
+              "sha256": "3c72af3f4fea4595ccd525fdeef0b7e9dac69c29e7fb5cc46e196fa0cf7f970d"
+            },
+            "labs": {
+              "rows": 564,
+              "generation": "1797199907298963",
+              "size": 12686,
+              "sha256": "23b1e8abde2b4b363814b1b934f010bef10951d4dbd333c113e5d328794e0042"
+            },
+            "medication_orders": {
+              "rows": 225,
+              "generation": "1797199907374370",
+              "size": 5971,
+              "sha256": "e7019e01875c89fb0a1bc70573b79f5b008c44a01eff084adb5a440b22de3068"
+            }
+          },
+          "activePatients": 420,
+          "visits": {
+            "outpatient": 782,
+            "emergency": 127,
+            "inpatient": 71
+          },
+          "checks": {
+            "missing_facility": {
+              "count": 1,
+              "rows": 980
+            },
+            "duplicate_lab_keys": {
+              "count": 1,
+              "rows": 564
+            },
+            "missing_final_result": {
+              "count": 1,
+              "rows": 536
+            },
+            "negative_result": {
+              "count": 1,
+              "rows": 564
+            },
+            "orphan_encounters": {
+              "count": 0,
+              "rows": 980
+            }
+          },
+          "psi": {
+            "age_years": 0.0043,
+            "chronic_conditions": 0.0021,
+            "preferred_language": 0.0008,
+            "encounter_type": 0.0173,
+            "encounters_per_patient": 0.0414,
+            "facility_id": 0.03,
+            "sodium": 0.0577,
+            "hemoglobin": 0.0612,
+            "lab_coverage": 0.0046,
+            "diagnosis_code": 0.0103,
+            "medication": 0.0412
+          }
+        },
+        {
+          "month": "2026-08",
+          "files": {
+            "patients": {
+              "rows": 512,
+              "generation": "1797199907463963",
+              "size": 2871,
+              "sha256": "820192e31f150f820967fb05bcb2ed2a7455d1ae731e6e726b04a3d7e8f1e287"
+            },
+            "encounters": {
+              "rows": 939,
+              "generation": "1797199907535785",
+              "size": 15439,
+              "sha256": "68b3b9a9bcadb25d6bddc18189c9164c63f3133b8dcac66a5bc3878203e4f1e8"
+            },
+            "diagnoses": {
+              "rows": 1016,
+              "generation": "1797199907611499",
+              "size": 12238,
+              "sha256": "532361751243180c5af145cf6c81559fd4497a3ca9e7091ba5c99be6e0990ee5"
+            },
+            "labs": {
+              "rows": 573,
+              "generation": "1797199907684901",
+              "size": 12773,
+              "sha256": "cbe324d1246e7a35392c7bc3d3e5f2d105e4eed37f740687cadf1ecd1746e8c8"
+            },
+            "medication_orders": {
+              "rows": 272,
+              "generation": "1797199907749066",
+              "size": 6628,
+              "sha256": "2bb1471999c5554b2e38bc3647bb919b18001c72a287a8575ea05bf399237507"
+            }
+          },
+          "activePatients": 424,
+          "visits": {
+            "outpatient": 736,
+            "emergency": 133,
+            "inpatient": 70
+          },
+          "checks": {
+            "missing_facility": {
+              "count": 1,
+              "rows": 939
+            },
+            "duplicate_lab_keys": {
+              "count": 1,
+              "rows": 573
+            },
+            "missing_final_result": {
+              "count": 1,
+              "rows": 556
+            },
+            "negative_result": {
+              "count": 1,
+              "rows": 573
+            },
+            "orphan_encounters": {
+              "count": 0,
+              "rows": 939
+            }
+          },
+          "psi": {
+            "age_years": 0.0043,
+            "chronic_conditions": 0.0021,
+            "preferred_language": 0.0008,
+            "encounter_type": 0.0089,
+            "encounters_per_patient": 0.0437,
+            "facility_id": 0.0403,
+            "sodium": 0.0229,
+            "hemoglobin": 0.0945,
+            "lab_coverage": 0.0004,
+            "diagnosis_code": 0.0021,
+            "medication": 0.0338
+          }
+        },
+        {
+          "month": "2026-09",
+          "files": {
+            "patients": {
+              "rows": 512,
+              "generation": "1797199907837187",
+              "size": 2871,
+              "sha256": "820192e31f150f820967fb05bcb2ed2a7455d1ae731e6e726b04a3d7e8f1e287"
+            },
+            "encounters": {
+              "rows": 924,
+              "generation": "1797199907907597",
+              "size": 15243,
+              "sha256": "0d8a4f91ac759fdd5c1921d1a925b1d51dce809711be58e30bad6574cf17b446"
+            },
+            "diagnoses": {
+              "rows": 988,
+              "generation": "1797199907983269",
+              "size": 11931,
+              "sha256": "6d43de4cd77d146cd7ac9d679c5981d00a679b3a9a8aeed341a353a7365e30cd"
+            },
+            "labs": {
+              "rows": 569,
+              "generation": "1797199908052735",
+              "size": 12715,
+              "sha256": "085cd76829701ccd03d3ae760848d1daaa0eed1d2845099ce045041cba9ff07e"
+            },
+            "medication_orders": {
+              "rows": 242,
+              "generation": "1797199908112349",
+              "size": 6266,
+              "sha256": "962a84b986c780a0d5d98053c48369f9fa4b0195962033e8a60032c00b5292cb"
+            }
+          },
+          "activePatients": 420,
+          "visits": {
+            "outpatient": 707,
+            "emergency": 146,
+            "inpatient": 71
+          },
+          "checks": {
+            "missing_facility": {
+              "count": 1,
+              "rows": 924
+            },
+            "duplicate_lab_keys": {
+              "count": 1,
+              "rows": 569
+            },
+            "missing_final_result": {
+              "count": 1,
+              "rows": 539
+            },
+            "negative_result": {
+              "count": 1,
+              "rows": 569
+            },
+            "orphan_encounters": {
+              "count": 0,
+              "rows": 924
+            }
+          },
+          "psi": {
+            "age_years": 0.0043,
+            "chronic_conditions": 0.0021,
+            "preferred_language": 0.0008,
+            "encounter_type": 0.0022,
+            "encounters_per_patient": 0.037,
+            "facility_id": 0.0185,
+            "sodium": 0.0353,
+            "hemoglobin": 0.0681,
+            "lab_coverage": 0.0002,
+            "diagnosis_code": 0.0054,
+            "medication": 0.0343
+          }
+        },
+        {
+          "month": "2026-10",
+          "files": {
+            "patients": {
+              "rows": 576,
+              "generation": "1797199908204609",
+              "size": 2992,
+              "sha256": "c00a0e6c2ee0705edbedadea961a47fd6d33954f9f9abd8ba05ece29d1d8eafc"
+            },
+            "encounters": {
+              "rows": 1102,
+              "generation": "1797199908287047",
+              "size": 17561,
+              "sha256": "04b3580c9d562d154bbb19cc544e46fcb4ea43a8e6425ffc61b0a7d7fe831991"
+            },
+            "diagnoses": {
+              "rows": 1241,
+              "generation": "1797199908359310",
+              "size": 14100,
+              "sha256": "3713bd32831465c8cf5db0987902fdbd566aa24a377dc6580b96d0d126b4b9a0"
+            },
+            "labs": {
+              "rows": 622,
+              "generation": "1797199908436815",
+              "size": 13631,
+              "sha256": "0c257aa3cb16c787ff5a6851424989c1ce71ce15848d10a510db68463164bd99"
+            },
+            "medication_orders": {
+              "rows": 259,
+              "generation": "1797199908506784",
+              "size": 6366,
+              "sha256": "4012dae466c8ca0d0b305cb99ac560ea3a04eaf7bb7b1656092c1ea4db40df99"
+            }
+          },
+          "activePatients": 491,
+          "visits": {
+            "outpatient": 861,
+            "emergency": 166,
+            "inpatient": 75
+          },
+          "checks": {
+            "missing_facility": {
+              "count": 1,
+              "rows": 1102
+            },
+            "duplicate_lab_keys": {
+              "count": 1,
+              "rows": 622
+            },
+            "missing_final_result": {
+              "count": 1,
+              "rows": 591
+            },
+            "negative_result": {
+              "count": 1,
+              "rows": 622
+            },
+            "orphan_encounters": {
+              "count": 0,
+              "rows": 1102
+            }
+          },
+          "psi": {
+            "age_years": 0.007,
+            "chronic_conditions": 0.0038,
+            "preferred_language": 0.0036,
+            "encounter_type": 0.0061,
+            "encounters_per_patient": 0.0288,
+            "facility_id": 0.0392,
+            "sodium": 0.0538,
+            "hemoglobin": 0.0193,
+            "lab_coverage": 0.0042,
+            "diagnosis_code": 0.0106,
+            "medication": 0.0208
+          }
+        },
+        {
+          "month": "2026-11",
+          "files": {
+            "patients": {
+              "rows": 592,
+              "generation": "1797199908587211",
+              "size": 3027,
+              "sha256": "b1ecaed034ec7bb4b09016ff08fdeb0ea90ebb40ad76bfbe69600dd5f9a3d4bf"
+            },
+            "encounters": {
+              "rows": 1071,
+              "generation": "1797199908669046",
+              "size": 17007,
+              "sha256": "461f3f5739fac1437c6868a7231478e23e03aad06e62f930b0deff60cd669965"
+            },
+            "diagnoses": {
+              "rows": 1174,
+              "generation": "1797199908742151",
+              "size": 13604,
+              "sha256": "dd7e82234d775f0691a6454005c63697033047ef99ecd4e8157373c51ed4aad3"
+            },
+            "labs": {
+              "rows": 560,
+              "generation": "1797199908810561",
+              "size": 12614,
+              "sha256": "80fd3d0078ac98e6e8b92ae612e1f1d307a3c1181ab5cba87e915b7017f9163f"
+            },
+            "medication_orders": {
+              "rows": 275,
+              "generation": "1797199908878867",
+              "size": 6628,
+              "sha256": "1b182e625aa45d189c956388187271cc65d4b55fecf5331a3ecbfa5d10b44938"
+            }
+          },
+          "activePatients": 489,
+          "visits": {
+            "outpatient": 840,
+            "emergency": 149,
+            "inpatient": 82
+          },
+          "checks": {
+            "missing_facility": {
+              "count": 1,
+              "rows": 1071
+            },
+            "duplicate_lab_keys": {
+              "count": 1,
+              "rows": 560
+            },
+            "missing_final_result": {
+              "count": 1,
+              "rows": 533
+            },
+            "negative_result": {
+              "count": 1,
+              "rows": 560
+            },
+            "orphan_encounters": {
+              "count": 0,
+              "rows": 1071
+            }
+          },
+          "psi": {
+            "age_years": 0.0071,
+            "chronic_conditions": 0.0045,
+            "preferred_language": 0.0036,
+            "encounter_type": 0.0101,
+            "encounters_per_patient": 0.0441,
+            "facility_id": 0.0283,
+            "sodium": 0.0179,
+            "hemoglobin": 0.0604,
+            "lab_coverage": 0.0161,
+            "diagnosis_code": 0.0143,
+            "medication": 0.0166
+          }
+        }
+      ]
+    },
+    "revision": "b0a5056527f7e27770603b3d371ecc254180af1b83be138dd80763409e1cc6c5"
+  }
+}

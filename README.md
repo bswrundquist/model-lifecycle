@@ -1,10 +1,31 @@
 # Model Lifecycle
 
-Model Lifecycle manages one champion for each prediction target and horizon. Live model projects, policy versions, decisions and environment handoffs are shared across browsers connected to the same app server. The local server stores revisioned history in SQLite. Demo uses separate browser storage and simulated scores.
+## Corporate workbench
 
-**New here?** The [quick start](docs/quickstart.md) covers the demo, monitoring, adding your own model and releasing to Prod on one page.
+One dashboard manages multiple logical models, approval policies and independently configured execution environments. A promotion runs the pinned pipeline again on the destination's approved publication. The destination selects a new fitted model. The workflow ends with a verifiable handoff.
 
-## Get started
+**Using the desktop ZIP?** Follow the [first sign-in guide](docs/workbench/desktop.md). Each user needs their own Google account, assigned application role and desktop registration. The installed Dev, QA and Production routes all use synthetic data. The [administrator guide](infra/workbench/CENTRAL.md#register-another-operator) covers access and packaging.
+
+From a source checkout, complete [desktop setup](infra/workbench/CENTRAL.md#local-dashboard), run `npm ci` once and run `npm start` on your Mac. It builds and opens the local dashboard at <http://127.0.0.1:4380/> with a private session for the central GCP installation. Your Google Cloud CLI account and a keyless desktop client authenticate to Cloud Run. The local process serves the UI and forwards authenticated requests. The `dev`, `preview`, `workbench` and `wb:local` aliases do the same. Use `npm run wb:cloud` for the separately hosted UI.
+
+The API and worker run separately on Cloud Run. Vertex AI trains, Cloud Storage holds artifacts, Firestore coordinates operations and BigQuery records history. A development sandbox requires the [explicit local test command](docs/workbench/operations.md#optional-local-test-harness).
+
+- [Use the dashboard and see screenshots](docs/screens.md)
+- [Threshold choices, verified scores and managed Dev → QA → Production retraining](docs/workbench/readiness.md)
+- [Earlier quality review with Vertex, Firestore, BigQuery and Chrome evidence](docs/workbench/quality.md)
+- [Synthetic monthly encounters in GCP](infra/workbench/monthly/README.md)
+- [Configure identities, start API and worker, import history and recover operations](docs/workbench/operations.md)
+- [Resource resolution and architecture](docs/workbench/architecture.md) · [catalog and authority](docs/catalog.md)
+- [External pipeline and split contracts](docs/runtime.md) · [published JSON schemas](public/contracts/workbench)
+- [Connect existing resources or provision an isolated environment](infra/workbench/README.md)
+- [Monitor worker health, catalog delays and Firestore errors](infra/workbench/MONITORING.md)
+- [Implementation report, acceptance commands and evidence](docs/workbench/acceptance.md)
+
+## Classic app and historical workflows
+
+The following sections cover the earlier Vite application. Its browser demo, historical SQLite reader, fixed Dev/QA/Prod bindings, source-data catalog and release rehearsal remain available separately. The corporate process exposes only the workbench and its authenticated API. The [classic quick start](docs/quickstart.md) covers the earlier workspace.
+
+### Classic demo
 
 Install Node.js 22.13 or later with npm. From the app directory, install the locked dependencies and open the 30-day project in demo mode.
 
@@ -19,7 +40,7 @@ npm run demo
 2. Open **Promotion → Prepare QA handoff**. Leave **QA outcome** set to **Passes the champion rule** and select **Simulate QA run**.
 3. Select **Prepare Prod handoff**, then **Simulate Prod run** and **Download handoff**. The JSON identifies the exact champion revision that passed QA and Prod. **Simulate release** records the deployment, and the handoff then shows what is serving. You can repeat the rehearsal with **Fails** to see where promotion stops.
 
-Demo saves its simulated scores, decisions and handoffs in this browser. To open a live workspace, run `npm run dev` and use the local URL printed in the terminal. Both commands serve the same app. To run the built app with its API, use `npm run build` followed by `npm run preview`. The workspace mode in the top bar switches between demo and live. [Open the demo project](http://127.0.0.1:5173/?workspace=demo#/hospitalization-30d/overview) · [Open the live workspace](http://127.0.0.1:5173/)
+Demo saves its simulated scores, decisions and handoffs in this browser. To open a live workspace, run `npm run classic:dev` and use the local URL printed in the terminal. Both commands serve the same app. To run the built app with its API, use `npm run build` followed by `npm run classic:preview`. The workspace mode in the top bar switches between demo and live. [Open the demo project](http://127.0.0.1:5173/?workspace=demo#/hospitalization-30d/overview) · [Open the live workspace](http://127.0.0.1:5173/)
 
 ## Train in Dev and promote a champion
 
@@ -29,16 +50,8 @@ Registering the bundled receipt and reviewing its split work locally. For a live
 2. Under **Data → Register Dataset**, select **Use dataset and review holdout** for the bundled Dev receipt. Keep **Patient ID + time**. Check the three role counts and shared patients, then choose **Use this holdout**. If the split is already active, use **Review training**. The 30-day split contains 11,428 training rows, 1,222 validation rows and 1,340 held-out rows. Each patient stays in one group.
 3. In **Training & runs**, choose the enabled pipeline and open **Training details → Check evaluator access**. **Train … challenger** submits one billable Vertex fit. To compare several recipes, **Review all Dev pipelines** shows the number of fits before submission. **Recover submission** reuses the original request and job ID.
 4. Compare results on validation data. Open the candidate and select **Evaluate on held-out data**. For an incumbent comparison, measure both models on the approved basis. **Models → Decision history** shows the threshold and which model won. **Copy link** reopens that record for another browser connected to the same workspace.
-5. In **Promotion**, select **Prepare QA handoff**. This copies the champion's frozen snapshot, split policy, membership files and training inputs into QA, verifies the contents and records the manifest generations. QA then does the Dev work again in `ml-lifecycle-qa`:
-   - **Train in QA** submits the champion's recorded Dev recipe to QA's own pipeline template and runner. It trains on QA's copy of the data. This is one billable Vertex run.
-   - **Evaluate in QA** scores the new model on QA's held-out patients as `ml-model-evaluator@ml-lifecycle-qa`, then applies the project's champion rule.
-
-   The first QA champion passes. After that, each new model must beat QA's current champion by the policy threshold. The result table shows the QA model, QA's current champion and the Dev champion's score for comparison. A failure stays in history. **Prepare QA handoff** starts a retry.
-6. A QA pass enables **Prepare Prod handoff** for the revision that passed QA. This copies the same snapshot, split and training inputs to `ml-lifecycle-prod`, where **Train in Prod** and **Evaluate in Prod** repeat both steps under Prod's champion rule. After Prod passes, **Download handoff** gives the release workflow the Prod-trained model, both evaluations and every pin. **Verify release handoff** checks that the JSON is the one this app exported. After deploying, the release workflow posts the handoff with its serving endpoint to `/api/release/record`. The app records the release once, shows it on the Prod stage as serving, and links the release it replaced. Only the project's latest Prod handoff can be released, once it has passed; a newer Prod handoff, even a failed one, blocks an older one. The release time cannot predate its Prod evaluation or the release now serving. Recording a rollback to an earlier handoff is not supported yet. [Release-consumer instructions](infra/migration/README.md)
-
-   Evaluating in QA or Prod requires permission to impersonate that environment's evaluator. If it is missing, the app shows the `gcloud` and Terraform grants to copy.
-
-   Models trained before recipes were recorded rerun with the stage's built-in baseline, and the panel says so.
+5. In **Promotion**, select **Prepare QA handoff**. The reader looks up QA's own approved manifest and assignment, checks the destination pins and fails if the publication is missing. **Train in QA** submits the recorded recipe to QA's pipeline and runner. **Evaluate in QA** measures QA's own cohort.
+6. After QA acceptance, repeat with **Prepare Prod handoff**, **Train in Prod** and **Evaluate in Prod** using Prod's own inputs. Evaluating in QA or Prod requires permission to impersonate that environment's evaluator. A historical candidate missing its original recipe needs a new qualified training run before promotion. For historical release records see the [classic operator notes](infra/migration/README.md).
 
 On the family overview, select **Development**, **Quality assurance** or **Production** to inspect each horizon’s current champion or latest handoff. **Reference runs** opens a saved measurement and its replay controls. In **Models**, select a candidate to compare it with the champion, or select up to four models. The comparison shows the scoring basis and which training parameters differ.
 

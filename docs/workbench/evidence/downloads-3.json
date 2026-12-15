@@ -1,0 +1,17 @@
+{
+  "run": "run-cd0bda52-b0e2-40e5-acb2-4929a463b963",
+  "validated": [
+    "requested",
+    "resolved",
+    "execution",
+    "comparison",
+    "runtime",
+    "evaluation",
+    "run",
+    "receipt",
+    "approvals",
+    "artifacts",
+    "lineage",
+    "handoff"
+  ]
+}

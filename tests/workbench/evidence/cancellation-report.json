@@ -1,0 +1,33 @@
+{
+  "run": "run-e03dcca6-77ac-444f-a50b-f04296d16e53",
+  "operation": "op-895de035-3a90-4d96-a250-e5de635fe34f",
+  "job": "local://synthetic-dev/us-central1/run-e03dcca6-77ac-444f-a50b-f04296d16e53",
+  "states": [
+    "running",
+    "cancel requested",
+    "cancelled"
+  ],
+  "timeline": [
+    {
+      "at": "2026-12-13T16:24:21.221Z",
+      "message": "Training requested and queued."
+    },
+    {
+      "at": "2026-12-13T16:24:21.421Z",
+      "message": "Capacity reserved. Reconciling the external job."
+    },
+    {
+      "at": "2026-12-13T16:24:23.204Z",
+      "message": "Cancellation requested. Waiting for confirmation."
+    },
+    {
+      "at": "2026-12-13T16:24:24.945Z",
+      "message": "Execution cancelled."
+    }
+  ],
+  "catalog": {
+    "pending": 0,
+    "quarantined": 0
+  },
+  "errors": []
+}

@@ -1,0 +1,901 @@
+{
+  "schemaVersion": 1,
+  "browser": "Chrome 158.0.8127.108",
+  "source": "Mac dashboard, authenticated Cloud Run API and synthetic Dev records",
+  "project": "foundation-main-42jk",
+  "environment": "dev",
+  "checks": {
+    "quality": {
+      "results": [
+        {
+          "name": "portfolio",
+          "width": 1366,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "overview",
+          "width": 1366,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "models",
+          "width": 1366,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "data",
+          "width": 1366,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "source",
+          "width": 1366,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "splits",
+          "width": 1366,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "evaluation",
+          "width": 1366,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "dataset",
+          "width": 1366,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "train",
+          "width": 1366,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "runs",
+          "width": 1366,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "promotions",
+          "width": 1366,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "pipelines",
+          "width": 1366,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "resources",
+          "width": 1366,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "family",
+          "width": 1366,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "unavailable",
+          "width": 1366,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "registration",
+          "width": 1366,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "run",
+          "width": 1366,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "failed",
+          "width": 1366,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "issued",
+          "width": 1366,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "eligible",
+          "width": 1366,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "portfolio",
+          "width": 1024,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "overview",
+          "width": 1024,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "models",
+          "width": 1024,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "data",
+          "width": 1024,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "source",
+          "width": 1024,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "splits",
+          "width": 1024,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "evaluation",
+          "width": 1024,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "dataset",
+          "width": 1024,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "train",
+          "width": 1024,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "runs",
+          "width": 1024,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "promotions",
+          "width": 1024,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "pipelines",
+          "width": 1024,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "resources",
+          "width": 1024,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "family",
+          "width": 1024,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "unavailable",
+          "width": 1024,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "registration",
+          "width": 1024,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "run",
+          "width": 1024,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "failed",
+          "width": 1024,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "issued",
+          "width": 1024,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "eligible",
+          "width": 1024,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "portfolio",
+          "width": 390,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "overview",
+          "width": 390,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "models",
+          "width": 390,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "data",
+          "width": 390,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "source",
+          "width": 390,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "splits",
+          "width": 390,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "evaluation",
+          "width": 390,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "dataset",
+          "width": 390,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "train",
+          "width": 390,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "runs",
+          "width": 390,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "promotions",
+          "width": 390,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "pipelines",
+          "width": 390,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "resources",
+          "width": 390,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "family",
+          "width": 390,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "unavailable",
+          "width": 390,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "registration",
+          "width": 390,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "run",
+          "width": 390,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "failed",
+          "width": 390,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "issued",
+          "width": 390,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "eligible",
+          "width": 390,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": true
+        },
+        {
+          "name": "portfolio",
+          "width": 1440,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "overview",
+          "width": 1440,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "models",
+          "width": 1440,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "data",
+          "width": 1440,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "source",
+          "width": 1440,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "splits",
+          "width": 1440,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "evaluation",
+          "width": 1440,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "dataset",
+          "width": 1440,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "train",
+          "width": 1440,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "runs",
+          "width": 1440,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "promotions",
+          "width": 1440,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "pipelines",
+          "width": 1440,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "resources",
+          "width": 1440,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "family",
+          "width": 1440,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "unavailable",
+          "width": 1440,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "registration",
+          "width": 1440,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "run",
+          "width": 1440,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "failed",
+          "width": 1440,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "issued",
+          "width": 1440,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        },
+        {
+          "name": "eligible",
+          "width": 1440,
+          "overflow": false,
+          "tables": 0,
+          "heading": true,
+          "violations": [],
+          "scanned": false
+        }
+      ],
+      "errors": [],
+      "writtenAt": "2026-12-13T22:47:35.494Z",
+      "scans": 40
+    },
+    "interactions": {
+      "checks": [
+        "Keyboard search, no results, operation deep link, Vertex link and clipboard fallback",
+        "Real BigQuery scoped run history, event details, revision and two-way pagination",
+        "Failed run, back navigation, saved status, empty search and clear",
+        "Mobile menu, model switch preserving section and environment, nested permissions and Escape",
+        "Simulated disconnection and access revocation, sensitive UI cleared, authenticated recovery"
+      ],
+      "violations": [],
+      "errors": [],
+      "catalog": {
+        "id": "run-9f8f66fb-1054-496f-9a74-ef0d0b44058d",
+        "count": 20,
+        "latestRevision": 25,
+        "action": "handoff"
+      },
+      "writtenAt": "2026-12-13T22:36:18.171Z",
+      "scanned": [
+        "access-lost",
+        "copy-fallback",
+        "failure",
+        "find",
+        "find-empty",
+        "menu-mobile",
+        "offline",
+        "permissions-mobile"
+      ],
+      "scans": 8
+    },
+    "bindings": {
+      "views": [
+        {
+          "step": "binding",
+          "width": 1366,
+          "overflow": false,
+          "tables": 0,
+          "violations": []
+        },
+        {
+          "step": "policy",
+          "width": 1366,
+          "overflow": false,
+          "tables": 0,
+          "violations": []
+        },
+        {
+          "step": "review",
+          "width": 1366,
+          "overflow": false,
+          "tables": 0,
+          "violations": []
+        },
+        {
+          "step": "binding",
+          "width": 390,
+          "overflow": false,
+          "tables": 0,
+          "violations": []
+        },
+        {
+          "step": "policy",
+          "width": 390,
+          "overflow": false,
+          "tables": 0,
+          "violations": []
+        },
+        {
+          "step": "review",
+          "width": 390,
+          "overflow": false,
+          "tables": 0,
+          "violations": []
+        }
+      ],
+      "errors": [],
+      "previews": 2,
+      "writtenAt": "2026-12-13T22:36:17.347Z",
+      "scans": 6
+    },
+    "monthly": {
+      "views": [
+        {
+          "name": "monthly",
+          "width": 1366,
+          "overflow": false,
+          "violations": []
+        },
+        {
+          "name": "monthly",
+          "width": 1024,
+          "overflow": false,
+          "violations": []
+        },
+        {
+          "name": "monthly",
+          "width": 768,
+          "overflow": false,
+          "violations": []
+        },
+        {
+          "name": "monthly",
+          "width": 390,
+          "overflow": false,
+          "violations": []
+        },
+        {
+          "name": "file",
+          "width": 390,
+          "overflow": false,
+          "violations": []
+        },
+        {
+          "name": "file",
+          "width": 1366,
+          "overflow": false,
+          "violations": []
+        }
+      ],
+      "reads": 6,
+      "actions": [
+        "download",
+        "copy"
+      ],
+      "errors": [],
+      "server": {
+        "unknownUri": 400,
+        "changedDigest": 409,
+        "otherEnvironment": 404
+      },
+      "recovered": true,
+      "writtenAt": "2026-12-13T22:35:26.783Z",
+      "scans": 6
+    },
+    "timing": {
+      "previews": 2,
+      "exports": 1,
+      "interrupted": true,
+      "views": [
+        {
+          "width": 1366,
+          "violations": [],
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "violations": [],
+          "overflow": false
+        }
+      ],
+      "errors": [],
+      "medianMs": 541008,
+      "samples": [
+        {
+          "runId": "run-9f8f66fb-1054-496f-9a74-ef0d0b44058d",
+          "finishedAt": "2026-12-13T21:10:01.625Z",
+          "durationMs": 541008
+        }
+      ],
+      "reviewedDeadline": 812,
+      "newReview": true,
+      "submitted": false,
+      "writtenAt": "2026-12-13T22:48:02.872Z",
+      "scans": 2
+    }
+  },
+  "scans": 62
+}

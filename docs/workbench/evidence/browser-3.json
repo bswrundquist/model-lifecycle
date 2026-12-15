@@ -1,0 +1,102 @@
+{
+  "mode": "local",
+  "createdAt": "2026-12-13T16:06:20.365Z",
+  "browser": "158.0.8127.108",
+  "runs": [
+    {
+      "id": "run-70f19183-926b-4633-9b1a-54c9aebd980f",
+      "environment": "dev",
+      "execution": "succeeded",
+      "card": "verified",
+      "outcomes": [
+        "worse",
+        "worse",
+        "tied",
+        "improved"
+      ],
+      "approvals": [],
+      "comparison": "ineligible",
+      "handoff": false,
+      "artifactCount": 93,
+      "cardSha256": "5a7d5b88c962c60af55e6d6b8652aa517067db408287895c2cd0f2aa35f46adc"
+    },
+    {
+      "id": "run-cd0bda52-b0e2-40e5-acb2-4929a463b963",
+      "environment": "prod",
+      "execution": "succeeded",
+      "card": "verified",
+      "outcomes": [
+        "no baseline",
+        "no baseline",
+        "improved but below margin",
+        "improved"
+      ],
+      "approvals": [
+        "training",
+        "acceptance",
+        "handoff"
+      ],
+      "comparison": "eligible",
+      "handoff": true,
+      "revision": 1,
+      "source": "run-f2c2b740-8395-4328-b408-03f63215c853",
+      "artifactCount": 93,
+      "cardSha256": "b6d474d25728cd1e91288ce2b5a0ec499dee097d59c973c4dc8f0f722e91d8b5"
+    },
+    {
+      "id": "run-f2c2b740-8395-4328-b408-03f63215c853",
+      "environment": "qa",
+      "execution": "succeeded",
+      "card": "verified",
+      "outcomes": [
+        "no baseline",
+        "no baseline",
+        "improved but below margin",
+        "improved"
+      ],
+      "approvals": [
+        "acceptance"
+      ],
+      "comparison": "eligible",
+      "handoff": false,
+      "revision": 1,
+      "source": "run-e7a7a865-3a72-41da-8dee-f9b74d4fc2d3",
+      "retryOf": "run-b7a8d67b-a051-4ce6-89e6-34e3dd295e87",
+      "artifactCount": 93,
+      "cardSha256": "35e391b3ff6b2f36bbb15382ff8f87aa5a077e90b28844b31e5689355d189b8c"
+    },
+    {
+      "id": "run-b7a8d67b-a051-4ce6-89e6-34e3dd295e87",
+      "environment": "qa",
+      "execution": "failed",
+      "card": "waiting",
+      "approvals": [],
+      "comparison": "waiting",
+      "handoff": false,
+      "source": "run-e7a7a865-3a72-41da-8dee-f9b74d4fc2d3"
+    },
+    {
+      "id": "run-e7a7a865-3a72-41da-8dee-f9b74d4fc2d3",
+      "environment": "dev",
+      "execution": "succeeded",
+      "card": "verified",
+      "outcomes": [
+        "no baseline",
+        "no baseline",
+        "worse",
+        "improved"
+      ],
+      "approvals": [],
+      "comparison": "eligible",
+      "handoff": false,
+      "revision": 1,
+      "artifactCount": 93,
+      "cardSha256": "6866f7f62f0c35d69c5b991bbafe5036c8c3ef1281f800569aaa47a520dd1bc3"
+    }
+  ],
+  "catalog": {
+    "pending": 0,
+    "quarantined": 0
+  },
+  "errors": []
+}

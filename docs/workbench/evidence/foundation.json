@@ -1,0 +1,237 @@
+{
+  "date": "2026-12-13",
+  "location": "us-central1",
+  "project": "foundation-main-42jk",
+  "api": "lifecycle-api-00001-zcv",
+  "worker": "lifecycle-worker-00001-hln",
+  "workerInstances": 1,
+  "workbenchBuild": "7c44efad-3360-4165-95b5-1341ced034e2",
+  "workbenchImage": "us-central1-docker.pkg.dev/foundation-main-42jk/lifecycle-images/workbench@sha256:35bfb7b00fbc3b214fdc4b493f33a420be3e631e6b3c320de81c73617ac8d3d2",
+  "pipelineBuild": "14bb9d14-ab85-4c60-9d41-faccf674e459",
+  "pipelineImages": [
+    "us-central1-docker.pkg.dev/foundation-main-42jk/lifecycle-images/simple_classification@sha256:9e251dd59761183e47147afbf839b23c326e982e6ad056da9719d168d5128f43",
+    "us-central1-docker.pkg.dev/foundation-main-42jk/lifecycle-images/simple_multiclass_classification@sha256:a9737c0fe1fe5fab5807fc4e4b56893e1f34aad8fb75b12326aa701c605a5cf4",
+    "us-central1-docker.pkg.dev/foundation-main-42jk/lifecycle-images/simple_regression@sha256:113c9ad7ea3c2879ef50afdb1809bef146847773f8da6c97cbb20efdf409ccad",
+    "us-central1-docker.pkg.dev/foundation-main-42jk/lifecycle-images/nbconvert@sha256:70c4fe5d03f1ece2934c524ca82cba3967877a1bef101fff99ad08bcc8a5759b"
+  ],
+  "terraform": {
+    "created": [
+      77,
+      4,
+      8
+    ],
+    "changesAfterApply": 0,
+    "backend": "gs://foundation-main-42jk-lifecycle-tfstate/workbench/central"
+  },
+  "firestore": "lifecycle",
+  "catalog": "foundation-main-42jk.lifecycle",
+  "current": [
+    {
+      "conflicts": "0",
+      "kind": "binding",
+      "records": "3",
+      "unique_events": "3"
+    },
+    {
+      "conflicts": "0",
+      "kind": "dataset",
+      "records": "3",
+      "unique_events": "3"
+    },
+    {
+      "conflicts": "0",
+      "kind": "model",
+      "records": "3",
+      "unique_events": "3"
+    },
+    {
+      "conflicts": "0",
+      "kind": "pipeline",
+      "records": "3",
+      "unique_events": "3"
+    },
+    {
+      "conflicts": "0",
+      "kind": "profile",
+      "records": "1",
+      "unique_events": "1"
+    }
+  ],
+  "iam": [
+    {
+      "checks": [
+        {
+          "check": "api Firestore",
+          "status": "verified"
+        },
+        {
+          "check": "api BigQuery",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-dev / submitter impersonation",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-dev / runner delegation",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-dev / Vertex job access",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-dev / metadata store",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-dev / evaluator impersonation",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-dev / publication bucket",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-dev / artifact bucket",
+          "status": "verified"
+        }
+      ],
+      "failed": 0
+    },
+    {
+      "checks": [
+        {
+          "check": "worker Firestore",
+          "status": "verified"
+        },
+        {
+          "check": "worker BigQuery",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-dev / submitter impersonation",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-dev / runner delegation",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-dev / Vertex job access",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-dev / metadata store",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-dev / evaluator impersonation",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-dev / publication bucket",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-dev / artifact bucket",
+          "status": "verified"
+        }
+      ],
+      "failed": 0
+    }
+  ],
+  "preflight": [
+    {
+      "checks": [
+        {
+          "detail": "ml-lifecycle-dev / us-central1 · lifecycle-dev-runner@ml-lifecycle-dev.iam.gserviceaccount.com",
+          "name": "Routing",
+          "status": "verified"
+        },
+        {
+          "detail": "Verified submitter permissions, evaluator, regional bucket owners and private IAM configuration.",
+          "name": "Identity and storage",
+          "status": "verified"
+        },
+        {
+          "detail": "Vertex validates the runtime identity and image access during submission.",
+          "name": "Runtime permissions",
+          "status": "not checked"
+        },
+        {
+          "detail": "simple_regression · 3598 ordered rows · group",
+          "name": "Pipeline and destination inputs",
+          "status": "verified"
+        }
+      ],
+      "model": "utilization",
+      "ready": true
+    },
+    {
+      "checks": [
+        {
+          "detail": "ml-lifecycle-dev / us-central1 · lifecycle-dev-runner@ml-lifecycle-dev.iam.gserviceaccount.com",
+          "name": "Routing",
+          "status": "verified"
+        },
+        {
+          "detail": "Verified submitter permissions, evaluator, regional bucket owners and private IAM configuration.",
+          "name": "Identity and storage",
+          "status": "verified"
+        },
+        {
+          "detail": "Vertex validates the runtime identity and image access during submission.",
+          "name": "Runtime permissions",
+          "status": "not checked"
+        },
+        {
+          "detail": "simple_multiclass_classification · 3598 ordered rows · group",
+          "name": "Pipeline and destination inputs",
+          "status": "verified"
+        }
+      ],
+      "model": "state",
+      "ready": true
+    },
+    {
+      "checks": [
+        {
+          "detail": "ml-lifecycle-dev / us-central1 · lifecycle-dev-runner@ml-lifecycle-dev.iam.gserviceaccount.com",
+          "name": "Routing",
+          "status": "verified"
+        },
+        {
+          "detail": "Verified submitter permissions, evaluator, regional bucket owners and private IAM configuration.",
+          "name": "Identity and storage",
+          "status": "verified"
+        },
+        {
+          "detail": "Vertex validates the runtime identity and image access during submission.",
+          "name": "Runtime permissions",
+          "status": "not checked"
+        },
+        {
+          "detail": "simple_classification · 3598 ordered rows · group",
+          "name": "Pipeline and destination inputs",
+          "status": "verified"
+        }
+      ],
+      "model": "admission",
+      "ready": true
+    }
+  ],
+  "onboarding": {
+    "source": "gs://ml-lifecycle-dev-wb-synthetic/approved/synthetic/dev/publication.json#1797184529115741",
+    "job": "lifecycle-onboard-9729350be9",
+    "temporaryPolicy": "disabled",
+    "trainingJobsStarted": 0
+  },
+  "access": {
+    "iap": true,
+    "apiStartup": "passed",
+    "workerStartup": "passed",
+    "browser": "HTTP 502 - IAP missing OAuth client",
+    "authenticatedWorkflow": "blocked"
+  }
+}

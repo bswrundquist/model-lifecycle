@@ -1,0 +1,452 @@
+{
+  "schemaVersion": 1,
+  "scope": "Cloud Build, network-isolated synthetic fits with SQLite and simulated Vertex and GCS",
+  "project": "foundation-main-42jk",
+  "region": "us-central1",
+  "build": "da6e8050-6aed-4ae0-b719-a5324f3724a4",
+  "status": "SUCCESS",
+  "startTime": "2026-12-13T22:50:56.682835649Z",
+  "finishTime": "2026-12-13T23:01:17.917685Z",
+  "healthpipe": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+  "legacy": "72ff0d83cc28a480eebc699def2506b2ff9e3be1",
+  "graph": "9fcc3549ed419fbc3137798f5ec6b3584b7475340c97498036a099471c5d2178",
+  "browser": {
+    "passed": 2,
+    "mode": "local",
+    "createdAt": "2026-12-13T22:56:33.641Z",
+    "browser": "159.0.8154.6",
+    "runs": [
+      {
+        "id": "run-99b48482-2367-41b2-bee7-27364af79d2c",
+        "environment": "dev",
+        "execution": "succeeded",
+        "card": "verified",
+        "handoff": false,
+        "artifactCount": 93,
+        "cardSha256": "675f96c93504df665e62dfe2e270bf7290a203c98c75265446b5f4ab1c22cedf",
+        "outcomes": [
+          "worse",
+          "worse",
+          "tied",
+          "improved"
+        ],
+        "comparison": "ineligible",
+        "approvals": []
+      },
+      {
+        "id": "run-51064134-57fa-46b2-8b5e-245531c88cad",
+        "environment": "prod",
+        "source": "run-6720da93-1a97-444c-8cb6-9c97e6292524",
+        "execution": "succeeded",
+        "card": "verified",
+        "handoff": true,
+        "revision": 1,
+        "artifactCount": 93,
+        "cardSha256": "653e08136d30c540e3819f2077084955efdb23892dd365cbb28f55404317f715",
+        "outcomes": [
+          "no baseline",
+          "no baseline",
+          "improved but below margin",
+          "improved"
+        ],
+        "comparison": "eligible",
+        "approvals": [
+          "training",
+          "acceptance",
+          "handoff"
+        ]
+      },
+      {
+        "id": "run-6720da93-1a97-444c-8cb6-9c97e6292524",
+        "environment": "qa",
+        "source": "run-49d97ba4-4350-4b2d-af53-6962bc3222fd",
+        "execution": "succeeded",
+        "card": "verified",
+        "handoff": false,
+        "revision": 1,
+        "retryOf": "run-e3209b68-0f4b-469f-b425-98812859dc53",
+        "artifactCount": 93,
+        "cardSha256": "9558717aa4441954a8e881ea6c06921938fdd0a065f5cf727415fba47e0e6f83",
+        "outcomes": [
+          "no baseline",
+          "no baseline",
+          "improved but below margin",
+          "improved"
+        ],
+        "comparison": "eligible",
+        "approvals": [
+          "acceptance"
+        ]
+      },
+      {
+        "id": "run-e3209b68-0f4b-469f-b425-98812859dc53",
+        "environment": "qa",
+        "source": "run-49d97ba4-4350-4b2d-af53-6962bc3222fd",
+        "execution": "failed",
+        "card": "waiting",
+        "handoff": false,
+        "comparison": "waiting",
+        "approvals": []
+      },
+      {
+        "id": "run-49d97ba4-4350-4b2d-af53-6962bc3222fd",
+        "environment": "dev",
+        "execution": "succeeded",
+        "card": "verified",
+        "handoff": false,
+        "revision": 1,
+        "artifactCount": 93,
+        "cardSha256": "c97287a47b88ddf5958e9e0cdbf1710ad8b8d0fc2b33a83400a0deb92360e04d",
+        "outcomes": [
+          "no baseline",
+          "no baseline",
+          "worse",
+          "improved"
+        ],
+        "comparison": "eligible",
+        "approvals": []
+      }
+    ],
+    "catalog": {
+      "pending": 0,
+      "quarantined": 0
+    },
+    "errors": [],
+    "downloads": {
+      "run": "run-51064134-57fa-46b2-8b5e-245531c88cad",
+      "validated": [
+        "requested",
+        "resolved",
+        "execution",
+        "comparison",
+        "runtime",
+        "evaluation",
+        "run",
+        "receipt",
+        "approvals",
+        "artifacts",
+        "lineage",
+        "handoff"
+      ]
+    },
+    "cancellation": {
+      "run": "run-3da12492-a5d9-42ad-a0be-6a26b0420bd2",
+      "states": [
+        "running",
+        "cancel requested",
+        "cancelled"
+      ],
+      "catalog": {
+        "pending": 0,
+        "quarantined": 0
+      },
+      "errors": []
+    }
+  },
+  "api": {
+    "passId": "ba278c35-2bc3-499b-83e4-f7e8f05880b9",
+    "restart": "run-968bf4f9-632b-44d5-9575-a4ba51c4cd38",
+    "catalog": {
+      "pending": 0,
+      "quarantined": 0
+    },
+    "runs": [
+      {
+        "id": "run-045936e1-f0a1-480f-aec2-7df704279bfc",
+        "operation": "op-32d8c28f-004c-4022-99cc-c78c89104425",
+        "model": "admission",
+        "environment": "prod",
+        "source": "run-231f0bf3-85de-4c46-8e88-7c159826ad5e",
+        "execution": "succeeded",
+        "ingestion": "verified",
+        "evaluation": "eligible",
+        "score": 0.8170752124112336,
+        "metric": "roc_auc",
+        "comparisons": [
+          "no baseline",
+          "no baseline",
+          "improved but below margin",
+          "improved"
+        ],
+        "parity": true,
+        "card": "verified",
+        "config": "435646e9aa94f42e779ecbfbb257d4dc053fa7157f4af77057454a7bec74fd85",
+        "template": "6ee93b991cd2b8159b3aea63393b0312a31c661c164f67b12ed401f77f01aa47",
+        "rows": 542,
+        "version": "a9f59711a7d70fdcd43c6f3f2dd94d4d0257fd8d242b569d1cf3afafadbad2aa",
+        "cardSha": "e957256d6569f72e8c8319c32913a37bd9cd53aa1afb28372d4823eddb0d5a9b",
+        "handoff": "f685f5f1d1ccc0bbbe77383013fe501e03d4c7351ad4df8f7271095fe73dd36b"
+      },
+      {
+        "id": "run-053d1e90-55c1-4806-8154-15515ed97927",
+        "operation": "op-b37600bb-9dad-4f0b-9a3e-d232923f326c",
+        "model": "admission",
+        "environment": "dev",
+        "execution": "cancelled",
+        "ingestion": "waiting",
+        "evaluation": "waiting",
+        "card": "waiting",
+        "config": "2bc3a10e9eee2fccebf0a41a0640769e6285acd1387823614c1aa294296a21c0",
+        "template": "6ee93b991cd2b8159b3aea63393b0312a31c661c164f67b12ed401f77f01aa47",
+        "timingSamples": [
+          "run-57100d71-8c21-42fe-a60a-4a4f3f3162d6",
+          "run-968bf4f9-632b-44d5-9575-a4ba51c4cd38"
+        ]
+      },
+      {
+        "id": "run-06303abe-5657-41f8-9258-e8e6d11f877a",
+        "operation": "op-17dbca34-81d6-407c-8926-328c2e56ff42",
+        "model": "admission",
+        "environment": "dev",
+        "execution": "succeeded",
+        "ingestion": "verified",
+        "evaluation": "ineligible",
+        "score": 0.7966529080675422,
+        "metric": "roc_auc",
+        "comparisons": [
+          "worse",
+          "not comparable",
+          "tied",
+          "improved"
+        ],
+        "parity": true,
+        "card": "verified",
+        "config": "5f3ff9d6668e6658c8355dffd89c2f198905ac703c6851984dcab9b79b87a523",
+        "template": "6ee93b991cd2b8159b3aea63393b0312a31c661c164f67b12ed401f77f01aa47",
+        "rows": 530,
+        "version": "24e3b6670a391e1fe2e18609173d3e0d90b32315cee723d405adfe4ff242a1e6",
+        "cardSha": "3ddfef2bb3f0af4f9c70f217fca554705f95dca91d96834c185e78901f9f97f0"
+      },
+      {
+        "id": "run-19d0aea5-70f7-4721-b975-6acbf6c596c9",
+        "operation": "op-da27b515-d266-47fd-9fd4-074d8793135d",
+        "model": "utilization",
+        "environment": "dev",
+        "execution": "succeeded",
+        "ingestion": "verified",
+        "evaluation": "eligible",
+        "score": 2.0711638275024358,
+        "metric": "rmse",
+        "comparisons": [
+          "no baseline",
+          "no baseline",
+          "tied",
+          "improved"
+        ],
+        "parity": true,
+        "card": "verified",
+        "config": "f2da4be32a57ac1df2bf928230f8c05ac47d6ae32da8ebf2e6e8d121daeb816a",
+        "template": "3be1dad3686511dfb1b3e522fda16a7efacacc90d85510a26d2b5ea5d6d19855",
+        "rows": 546,
+        "version": "b26d85ad0d7b1da1f8addc6469093105a59473101c502851a1225cf94666a4c8",
+        "cardSha": "ba63376130f62c8b782a660134ba683a2089a19e0e3f52239b226ab12fc05ba2"
+      },
+      {
+        "id": "run-231f0bf3-85de-4c46-8e88-7c159826ad5e",
+        "operation": "op-c2b1e808-b7c9-4f8d-8a5b-c9a04c81d20b",
+        "model": "admission",
+        "environment": "qa",
+        "source": "run-968bf4f9-632b-44d5-9575-a4ba51c4cd38",
+        "execution": "succeeded",
+        "ingestion": "verified",
+        "evaluation": "eligible",
+        "score": 0.7843480103852065,
+        "metric": "roc_auc",
+        "comparisons": [
+          "no baseline",
+          "no baseline",
+          "improved but below margin",
+          "improved"
+        ],
+        "parity": true,
+        "card": "verified",
+        "config": "2282d6479dea4b8f273b7cf5a357efd636e30e8c45dd5281192dfee368582ef1",
+        "template": "6ee93b991cd2b8159b3aea63393b0312a31c661c164f67b12ed401f77f01aa47",
+        "rows": 557,
+        "version": "c8da1f768b8c1054f62cc70b653e11e44e6c762abeb91c66a94239402fdd6121",
+        "cardSha": "45885b7eeb66ff69a40a39873065fcf08641a00c43f982c5a42bf042adb7a765"
+      },
+      {
+        "id": "run-57100d71-8c21-42fe-a60a-4a4f3f3162d6",
+        "operation": "op-93e26302-0818-43ef-9a9e-867bd3c33d9f",
+        "model": "admission",
+        "environment": "dev",
+        "execution": "succeeded",
+        "ingestion": "verified",
+        "evaluation": "ineligible",
+        "score": 0.7907611755432947,
+        "metric": "roc_auc",
+        "comparisons": [
+          "tied",
+          "improved",
+          "worse",
+          "improved"
+        ],
+        "parity": true,
+        "card": "verified",
+        "config": "2bc3a10e9eee2fccebf0a41a0640769e6285acd1387823614c1aa294296a21c0",
+        "template": "6ee93b991cd2b8159b3aea63393b0312a31c661c164f67b12ed401f77f01aa47",
+        "rows": 546,
+        "version": "1094ae3fac297c5256d7ce1a74176db140ffe3402fa935eac4549239b6deb276",
+        "timingSamples": [
+          "run-968bf4f9-632b-44d5-9575-a4ba51c4cd38"
+        ],
+        "cardSha": "b00153efee479d5928ebabe2477fa3e111aab6f997a3d0464fb1e0bd61bdfe4b"
+      },
+      {
+        "id": "run-6493f74c-3ac3-48e5-971f-82c4a6c692a4",
+        "operation": "op-8ffaff8e-6695-48ac-b29d-322679f7c479",
+        "model": "state",
+        "environment": "dev",
+        "execution": "succeeded",
+        "ingestion": "verified",
+        "evaluation": "eligible",
+        "score": 0.4281684125985907,
+        "metric": "f1_macro",
+        "comparisons": [
+          "no baseline",
+          "no baseline",
+          "improved but below margin",
+          "improved"
+        ],
+        "parity": true,
+        "card": "verified",
+        "config": "10d9d1719b5a937893042745de6ccd2e967b9f8b2bb52e5a986c9a834e9a8b2f",
+        "template": "6ba681090fe15f95f466e589e85acc3003c32acaa2d75aa8cbd65aa6a55dad10",
+        "rows": 546,
+        "version": "2602e4a823e720069e285ac735695ba5bf49f587bba968eea97ca7e3e2d94dc1",
+        "cardSha": "1051bf777047cf25318f568bd09b38c136d0e424ab4fe9e8a629ff8a83526783"
+      },
+      {
+        "id": "run-6f5cffe3-3475-4761-9fdf-f2e21b7fcde0",
+        "operation": "op-2a2fee00-e40a-43b6-a5ba-cc8f92ae376b",
+        "model": "temporal",
+        "environment": "dev",
+        "execution": "succeeded",
+        "ingestion": "verified",
+        "evaluation": "eligible",
+        "score": 0.7857845406155982,
+        "metric": "roc_auc",
+        "comparisons": [
+          "no baseline",
+          "no baseline",
+          "tied",
+          "improved"
+        ],
+        "parity": true,
+        "card": "verified",
+        "config": "0379a735919252591b5fc3ddd6c15431af4d438ca9a361c1c747a2dcb47aeab7",
+        "template": "4183e6cd1a5df4752d503299038ca5bc4b4a21379d645573b022fc25c28584bc",
+        "rows": 762,
+        "version": "2120402103560d8f697df9864fad0769b331fb58514fd8db48f36b9c2450680b",
+        "cardSha": "27a49bc1a7ac05be08629d65e2a78e77ef383f38076a63d5ef9f10fbfab6deb4"
+      },
+      {
+        "id": "run-720624b4-69f8-40d6-abd1-cd97e98934de",
+        "operation": "op-8252e12e-a272-4c19-bc47-d91f2f549433",
+        "model": "legacy",
+        "environment": "dev",
+        "execution": "succeeded",
+        "ingestion": "verified",
+        "evaluation": "eligible",
+        "score": 0.9867523083099157,
+        "metric": "roc_auc",
+        "comparisons": [
+          "no baseline",
+          "no baseline",
+          "no baseline"
+        ],
+        "parity": true,
+        "card": "missing",
+        "config": "4c4d3eff68016bd6a8e14684852b00d852415f30da55d4f9d128966174d506a7",
+        "template": "9fcc3549ed419fbc3137798f5ec6b3584b7475340c97498036a099471c5d2178",
+        "rows": 100,
+        "version": "centroid-f000bdd7b08d62ff959e34c0fdd7aa3a6d95bbe6750cdceefa5e9737349fcfa3"
+      },
+      {
+        "id": "run-863e0106-8e21-478a-b89b-0df0d0b78c5a",
+        "operation": "op-0d5c4815-d494-4d91-bb2d-4ce6a666bade",
+        "model": "admission",
+        "environment": "dev",
+        "execution": "succeeded",
+        "ingestion": "verified",
+        "evaluation": "ineligible",
+        "score": 0.6652967008219794,
+        "metric": "roc_auc",
+        "comparisons": [
+          "worse",
+          "improved",
+          "tied",
+          "improved"
+        ],
+        "parity": true,
+        "card": "verified",
+        "config": "949f399048a89e541f76dbbaa7503114c5b0922e8b8c121bc63c4f4b26838ab3",
+        "template": "6ee93b991cd2b8159b3aea63393b0312a31c661c164f67b12ed401f77f01aa47",
+        "rows": 546,
+        "version": "490b6b9b618e6481bfeefaa6d30c3d3634074680e6a36759242fcf3bf313364d",
+        "cardSha": "25830cb1ef42cf5428f973cd2843f9cf8d99ba5b56bb8d404456673015003b0c"
+      },
+      {
+        "id": "run-968bf4f9-632b-44d5-9575-a4ba51c4cd38",
+        "operation": "op-a9133f97-0392-4df0-b223-ca384880c463",
+        "model": "admission",
+        "environment": "dev",
+        "execution": "succeeded",
+        "ingestion": "verified",
+        "evaluation": "eligible",
+        "score": 0.7907611755432947,
+        "metric": "roc_auc",
+        "comparisons": [
+          "no baseline",
+          "no baseline",
+          "worse",
+          "improved"
+        ],
+        "parity": true,
+        "card": "verified",
+        "config": "2bc3a10e9eee2fccebf0a41a0640769e6285acd1387823614c1aa294296a21c0",
+        "template": "6ee93b991cd2b8159b3aea63393b0312a31c661c164f67b12ed401f77f01aa47",
+        "rows": 546,
+        "version": "f651398ce8f377432819c6691e6a1fba67c2eaf1e3e2eca43a96c1a6c4490ef5",
+        "cardSha": "31aa79b6871cfb99e06511177d3018f6000aa93edbb93d4bf60be0137e796c82"
+      },
+      {
+        "id": "run-a10b90e9-7f56-496b-b60f-fc870bdc61b5",
+        "operation": "op-8ab94e1c-fcdb-49f4-8f7b-ce1b537fab29",
+        "model": "admission",
+        "environment": "dev",
+        "execution": "succeeded",
+        "ingestion": "verified",
+        "evaluation": "ineligible",
+        "score": 0.512421180047292,
+        "metric": "roc_auc",
+        "comparisons": [
+          "worse",
+          "worse",
+          "tied",
+          "improved"
+        ],
+        "parity": true,
+        "card": "verified",
+        "config": "0066a2772f1b3d7177d04c3641bdd59c8920398015634e6988f415faadabebaf",
+        "template": "6ee93b991cd2b8159b3aea63393b0312a31c661c164f67b12ed401f77f01aa47",
+        "rows": 546,
+        "version": "cc61f97bcf5a94a818f0cb2b456d4e8f011d0a3fd66624aa4b48b3c5cd87fc38",
+        "cardSha": "c854438eacb3fb86d365e6b6a84d96bf4c5b880538bd839d396fec3b7f1ea59d"
+      },
+      {
+        "id": "run-cc3a218c-4980-40de-a61d-fcada53e3b15",
+        "operation": "op-6b8a73a7-5659-4112-893d-106d927b2b47",
+        "model": "admission",
+        "environment": "dev",
+        "execution": "cancelled",
+        "ingestion": "waiting",
+        "evaluation": "waiting",
+        "card": "waiting",
+        "config": "2bc3a10e9eee2fccebf0a41a0640769e6285acd1387823614c1aa294296a21c0",
+        "template": "6ee93b991cd2b8159b3aea63393b0312a31c661c164f67b12ed401f77f01aa47"
+      }
+    ]
+  }
+}

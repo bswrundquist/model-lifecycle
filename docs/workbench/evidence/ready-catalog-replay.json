@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-14T07:22:47.062Z",
+  "catalog": "foundation-main-42jk.lifecycle",
+  "location": "us-central1",
+  "views": {
+    "promotions": {
+      "job": "791fdcb5-6dde-48b4-a876-9958ea7971c8",
+      "rows": 2,
+      "dryRunBytes": 4709032
+    },
+    "runs": {
+      "job": "8dbf88cd-b466-4ce3-b20f-fd10b5ac37c9",
+      "rows": 7,
+      "dryRunBytes": 4709032
+    },
+    "attempts": {
+      "job": "27589cc0-7727-4b16-9904-23a9b95380d1",
+      "rows": 7,
+      "dryRunBytes": 4709032
+    },
+    "bases": {
+      "job": "033da078-e69c-4464-a648-fb1108a0663f",
+      "rows": 7,
+      "dryRunBytes": 4709032
+    },
+    "splits": {
+      "job": "97e87836-f031-4b9c-a163-c38994a8b2c3",
+      "rows": 35,
+      "dryRunBytes": 4709032
+    },
+    "versions": {
+      "job": "de8f5016-f818-449e-9ffd-c5525d16f39d",
+      "rows": 7,
+      "dryRunBytes": 4709032
+    },
+    "metrics": {
+      "job": "d92e3f27-932f-481a-bd74-a57894020965",
+      "rows": 534,
+      "dryRunBytes": 4709032
+    },
+    "baselines": {
+      "job": "1df8fd23-6421-4ced-9311-b5d078cfa804",
+      "rows": 28,
+      "dryRunBytes": 4709032
+    },
+    "comparisons": {
+      "job": "b344b143-f019-4a91-a775-01ca28c999c9",
+      "rows": 7,
+      "dryRunBytes": 4709032
+    },
+    "handoffs": {
+      "job": "1409893f-1b42-46b6-b5c2-46d11d1f5f20",
+      "rows": 3,
+      "dryRunBytes": 4709032
+    },
+    "champions": {
+      "job": "240824ee-2048-43ac-9fd8-9a480f1790dc",
+      "rows": 3,
+      "dryRunBytes": 4709032
+    },
+    "approvals": {
+      "job": "47c01a31-6166-484e-9fce-db1b58dddc28",
+      "rows": 0,
+      "dryRunBytes": 4709032
+    },
+    "artifacts": {
+      "job": "4743826d-1b5f-49c5-8e70-70d78ae3ab4a",
+      "rows": 626,
+      "dryRunBytes": 4709032
+    }
+  },
+  "runs": [
+    {
+      "id": "run-c8489845-5655-4e10-9964-0f439a56a70b",
+      "environment": "prod",
+      "model": "admission",
+      "observations": 87,
+      "nulls": 2,
+      "artifacts": 93,
+      "decision": "6e7e1594d605ee809a4c150762c0f1ed069a069d9796361cb32eb07c9e013bfc",
+      "runRevision": 19
+    },
+    {
+      "id": "run-6a08042a-c7a7-40df-8d3c-4da753ba7814",
+      "environment": "dev",
+      "model": "admission",
+      "observations": 87,
+      "nulls": 2,
+      "artifacts": 93,
+      "decision": "4693d83622e5378c156b33d5b7621498e14fb3853a01a1340929a4603e436766",
+      "runRevision": 23
+    },
+    {
+      "id": "run-1f0d1bb3-59a4-40fb-9b99-6b8a49fe336d",
+      "environment": "qa",
+      "model": "admission",
+      "observations": 87,
+      "nulls": 2,
+      "artifacts": 93,
+      "decision": "b02aa66f808e8e918d49dfdb79bfb5884ab554e613b77b327187fc477de72aeb",
+      "runRevision": 54
+    },
+    {
+      "id": "run-60ceb263-a91c-4eb7-a663-887ee7032951",
+      "environment": "dev",
+      "model": "admission",
+      "observations": 87,
+      "nulls": 2,
+      "artifacts": 93,
+      "decision": "d7fb0fd0d546e14eb2edb75b55b48a713479aa762e35637b045eed253936cd17",
+      "runRevision": 12
+    },
+    {
+      "id": "run-cdf5c931-79f9-4df3-bdad-c0cb4ca75345",
+      "environment": "dev",
+      "model": "utilization",
+      "observations": 36,
+      "nulls": 3,
+      "artifacts": 72,
+      "decision": "f2c8649906274276225051daa9ef394ceb5c3c597f4917a92542118f16ca491e",
+      "runRevision": 20
+    },
+    {
+      "id": "run-9f8f66fb-1054-496f-9a74-ef0d0b44058d",
+      "environment": "dev",
+      "model": "admission",
+      "observations": 87,
+      "nulls": 2,
+      "artifacts": 93,
+      "decision": "06d000465e70c176b8e789bd8eb3ff3bc68df8863cd4ac33e5ef41b0c7c9406a",
+      "runRevision": 25
+    },
+    {
+      "id": "run-37600f0f-fd06-4c78-bfd0-bf2ce0058ed8",
+      "environment": "dev",
+      "model": "state",
+      "observations": 63,
+      "nulls": 0,
+      "artifacts": 89,
+      "decision": "fa7a3e0a64d41b0a13329a6da503843781dd27e4bcae3b1c33d851091b559622",
+      "runRevision": 51
+    }
+  ]
+}

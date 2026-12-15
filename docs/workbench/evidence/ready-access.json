@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "scope": "Synthetic service identity checks on real routes",
+  "services": {
+    "api": {
+      "checks": [
+        {
+          "check": "api Firestore",
+          "status": "verified"
+        },
+        {
+          "check": "api BigQuery",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-dev / submitter impersonation",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-dev / runner delegation",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-dev / Vertex job access",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-dev / metadata store",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-dev / evaluator impersonation",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-dev / publication bucket",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-dev / artifact bucket",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-dev / deny test-prod artifactRoot",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-dev / deny test-prod dataRoot",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-dev / deny test-qa artifactRoot",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-dev / deny test-qa dataRoot",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-dev / manifest admission--dev",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-dev / manifest state--dev",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-dev / manifest utilization--dev",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-prod / submitter impersonation",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-prod / runner delegation",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-prod / Vertex job access",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-prod / metadata store",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-prod / evaluator impersonation",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-prod / publication bucket",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-prod / artifact bucket",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-prod / deny test-dev artifactRoot",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-prod / deny test-dev dataRoot",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-prod / deny test-qa artifactRoot",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-prod / deny test-qa dataRoot",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-prod / manifest admission--prod",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-prod / manifest state--prod",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-prod / manifest utilization--prod",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-qa / submitter impersonation",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-qa / runner delegation",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-qa / Vertex job access",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-qa / metadata store",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-qa / evaluator impersonation",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-qa / publication bucket",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-qa / artifact bucket",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-qa / deny test-dev artifactRoot",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-qa / deny test-dev dataRoot",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-qa / deny test-prod artifactRoot",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-qa / deny test-prod dataRoot",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-qa / manifest admission--qa",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-qa / manifest state--qa",
+          "status": "verified"
+        },
+        {
+          "check": "api / test-qa / manifest utilization--qa",
+          "status": "verified"
+        }
+      ],
+      "failed": 0,
+      "notChecked": [
+        "Monitoring time-series visibility, incident creation and notification delivery",
+        "Runtime training and image pull permissions, including conditional IAM on specific objects",
+        "Actual Firestore writes, BigQuery streaming ingestion, Vertex execution, quotas and CMEK key use"
+      ]
+    },
+    "worker": {
+      "checks": [
+        {
+          "check": "worker Firestore",
+          "status": "verified"
+        },
+        {
+          "check": "worker BigQuery",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-dev / submitter impersonation",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-dev / runner delegation",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-dev / Vertex job access",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-dev / metadata store",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-dev / evaluator impersonation",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-dev / publication bucket",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-dev / artifact bucket",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-dev / deny test-prod artifactRoot",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-dev / deny test-prod dataRoot",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-dev / deny test-qa artifactRoot",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-dev / deny test-qa dataRoot",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-dev / manifest admission--dev",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-dev / manifest state--dev",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-dev / manifest utilization--dev",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-prod / submitter impersonation",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-prod / runner delegation",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-prod / Vertex job access",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-prod / metadata store",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-prod / evaluator impersonation",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-prod / publication bucket",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-prod / artifact bucket",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-prod / deny test-dev artifactRoot",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-prod / deny test-dev dataRoot",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-prod / deny test-qa artifactRoot",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-prod / deny test-qa dataRoot",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-prod / manifest admission--prod",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-prod / manifest state--prod",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-prod / manifest utilization--prod",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-qa / submitter impersonation",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-qa / runner delegation",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-qa / Vertex job access",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-qa / metadata store",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-qa / evaluator impersonation",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-qa / publication bucket",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-qa / artifact bucket",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-qa / deny test-dev artifactRoot",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-qa / deny test-dev dataRoot",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-qa / deny test-prod artifactRoot",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-qa / deny test-prod dataRoot",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-qa / manifest admission--qa",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-qa / manifest state--qa",
+          "status": "verified"
+        },
+        {
+          "check": "worker / test-qa / manifest utilization--qa",
+          "status": "verified"
+        }
+      ],
+      "failed": 0,
+      "notChecked": [
+        "Monitoring time-series visibility, incident creation and notification delivery",
+        "Runtime training and image pull permissions, including conditional IAM on specific objects",
+        "Actual Firestore writes, BigQuery streaming ingestion, Vertex execution, quotas and CMEK key use"
+      ]
+    }
+  },
+  "runners": [
+    {
+      "displayName": "check-runner-dev-7825c0c0f202",
+      "name": "projects/833860354853/locations/us-central1/customJobs/997052751978430464",
+      "state": "JOB_STATE_SUCCEEDED",
+      "startTime": "2026-12-14T06:05:23Z",
+      "endTime": "2026-12-14T06:05:23Z",
+      "route": "dev",
+      "account": "lifecycle-dev-runner@ml-lifecycle-dev.iam.gserviceaccount.com",
+      "image": "us-central1-docker.pkg.dev/foundation-main-42jk/lifecycle-images/workbench@sha256:afe987c0508279a0ff15c2bf856c7d150f0d810b326f177210364b28c4c3c15a",
+      "allowedBuckets": 2,
+      "deniedBuckets": 4,
+      "allowedPins": 4,
+      "deniedPins": 6
+    },
+    {
+      "displayName": "check-runner-qa-ceaf7220e0eb",
+      "name": "projects/833860354853/locations/us-central1/customJobs/8000994597469683712",
+      "state": "JOB_STATE_SUCCEEDED",
+      "startTime": "2026-12-14T06:09:35Z",
+      "endTime": "2026-12-14T06:09:35Z",
+      "route": "qa",
+      "account": "lifecycle-test-qa-runner@ml-lifecycle-dev.iam.gserviceaccount.com",
+      "image": "us-central1-docker.pkg.dev/foundation-main-42jk/lifecycle-images/workbench@sha256:afe987c0508279a0ff15c2bf856c7d150f0d810b326f177210364b28c4c3c15a",
+      "allowedBuckets": 2,
+      "deniedBuckets": 4,
+      "allowedPins": 3,
+      "deniedPins": 7
+    },
+    {
+      "displayName": "check-runner-prod-fe5bd17357a4",
+      "name": "projects/833860354853/locations/us-central1/customJobs/8778991433097936896",
+      "state": "JOB_STATE_SUCCEEDED",
+      "startTime": "2026-12-14T06:11:59Z",
+      "endTime": "2026-12-14T06:12:00Z",
+      "route": "prod",
+      "account": "lifecycle-test-prod-runner@ml-lifecycle-dev.iam.gserviceaccount.com",
+      "image": "us-central1-docker.pkg.dev/foundation-main-42jk/lifecycle-images/workbench@sha256:afe987c0508279a0ff15c2bf856c7d150f0d810b326f177210364b28c4c3c15a",
+      "allowedBuckets": 2,
+      "deniedBuckets": 4,
+      "allowedPins": 3,
+      "deniedPins": 7
+    }
+  ]
+}
