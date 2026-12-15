@@ -1,0 +1,2385 @@
+{
+  "schemaVersion": 1,
+  "exportType": "handoff",
+  "id": "handoff-run-b065edb5-3f68-4811-b69a-5364f269874a",
+  "createdAt": "2026-12-13T16:03:18.615Z",
+  "issuer": "local",
+  "model": "admission",
+  "environment": "prod",
+  "runId": "run-b065edb5-3f68-4811-b69a-5364f269874a",
+  "operationId": "op-c7eb837e-1212-45d1-bd3a-9037c89182ae",
+  "lineage": {
+    "environment": "prod",
+    "model": "admission",
+    "sourceRunId": "run-cfe14d7c-d263-4c97-b587-299d8812d397"
+  },
+  "configuration": {
+    "archiveUri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a",
+    "basis": {
+      "classOrder": [
+        "stable",
+        "admitted"
+      ],
+      "cohortSha256": "929c9df5a00bd58d6b2a1d66e6b890ff56aed35b7b1d290c32298b124ac33de3",
+      "contractVersion": "lifecycle-publication/v1",
+      "definition": "Generated binary indicator for admission in the 30-day prediction window",
+      "exclusions": {},
+      "horizonDays": 30,
+      "id": "b04953fdd034c188f8c4ad22786279aacd7692d8267f8765594d8e725e4f2e51",
+      "metricImplementation": {
+        "beta": 2,
+        "fnCost": 4,
+        "fpCost": 1,
+        "mapeMinAbsTarget": null,
+        "metricsSha256": "677d07a968c0beae527659367b02ec18d7685bbbdac1a3e12cd780a2739fa288",
+        "scikitLearn": "1.7.2",
+        "source": "healthpipe.metrics",
+        "thresholdsSha256": "7235489a920371c68b6f74fdc6ddff2eac413de04d07c65469b054d3d6740471"
+      },
+      "observationKey": "encounter_id",
+      "operatingRule": "own frozen inclusive threshold",
+      "patients": 180,
+      "population": "Synthetic repeated encounters from the demonstration cohort",
+      "positiveClass": "admitted",
+      "positives": 229,
+      "rows": 542,
+      "target": "admission_30d",
+      "task": "binary",
+      "weights": "uniform per observation",
+      "window": [
+        "2020-01-27T00:00:00+00:00",
+        "2024-10-01T00:00:00+00:00"
+      ]
+    },
+    "binding": {
+      "allowOverrides": [
+        "budget",
+        "featureSet",
+        "timeoutSeconds"
+      ],
+      "dataset": "admission--prod",
+      "environment": "prod",
+      "id": "admission--prod",
+      "model": "admission",
+      "pipeline": "simple-classification",
+      "policy": {
+        "approvals": [
+          "training",
+          "acceptance",
+          "handoff"
+        ],
+        "approverRole": "approver",
+        "direction": "maximize",
+        "guardrails": [],
+        "margin": 0.005,
+        "metric": "roc_auc",
+        "minRows": 30,
+        "quality": 0.2,
+        "relative": false,
+        "requireCard": true,
+        "separateDuties": false
+      },
+      "profile": "prod",
+      "revision": 1,
+      "settings": {}
+    },
+    "catalog": {
+      "dataset": "catalog",
+      "location": "SQLite",
+      "project": "local",
+      "queryProject": "local"
+    },
+    "config": {
+      "artifact_uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives",
+      "calibration": {
+        "method": "none"
+      },
+      "card": {
+        "intended_use": "Retrospective evaluation of admission_30d",
+        "limitations": "Synthetic exercise only. No clinical validity is established.",
+        "outcome_definition": "Generated binary indicator for admission in the 30-day prediction window",
+        "population": "Synthetic repeated encounters from the demonstration cohort",
+        "shap_background_rows": 16,
+        "shap_explain_rows": 32,
+        "shap_permutations": 3
+      },
+      "categorical_features": [
+        "modality"
+      ],
+      "ci": {
+        "confidence": 0.95,
+        "min_group_size": 10,
+        "resamples": 100
+      },
+      "class_order": [
+        "stable",
+        "admitted"
+      ],
+      "excluded_columns": [
+        "future_state",
+        "future_utilization"
+      ],
+      "feature_time": "feature_time",
+      "horizon_days": 30,
+      "index_time": "index_time",
+      "input_uri": "/private/tmp/wb-pass-DDYTD5/synthetic/prod/table.json",
+      "interval_alpha": null,
+      "label_time": "label_time",
+      "mape_min_abs_target": null,
+      "max_categories": 100,
+      "name": "prod",
+      "numeric_features": [
+        "age",
+        "marker",
+        "prior_contacts"
+      ],
+      "patient_id": "patient_id",
+      "positive_class": "admitted",
+      "project": "admission",
+      "resources": {
+        "cpu": 2,
+        "memory_gb": 8
+      },
+      "row_id": "encounter_id",
+      "schema_version": 1,
+      "search": {
+        "budget": 5,
+        "direction": "maximize",
+        "metric": "average_precision",
+        "space": {
+          "linear": {
+            "C": [
+              0.1,
+              1,
+              10
+            ],
+            "class_weight": [
+              null,
+              "balanced"
+            ]
+          }
+        }
+      },
+      "seed": 42,
+      "split": {
+        "as_of": null,
+        "assignment_uri": "/private/tmp/wb-pass-DDYTD5/synthetic/prod/binary-roles.parquet",
+        "cutoffs": [],
+        "embargo_days": 0,
+        "fractions": [
+          0.5,
+          0.15,
+          0.1,
+          0.1,
+          0.15
+        ],
+        "min_patients": 10,
+        "min_per_class": 5,
+        "min_rows": 30,
+        "strategy": "group"
+      },
+      "subgroup_columns": [
+        "facility",
+        "age_band"
+      ],
+      "target": "admission_30d",
+      "task": "binary",
+      "thresholds": {
+        "beta": 2,
+        "deployment": "best_f2",
+        "exact": true,
+        "fixed": 0.35,
+        "fn_cost": 4,
+        "fp_cost": 1,
+        "max_alert_rate": 0.25,
+        "min_confidence": 0,
+        "min_precision": 0.5,
+        "min_recall": 0.8,
+        "quantiles": [
+          0.1,
+          0.25,
+          0.5,
+          0.75,
+          0.9,
+          0.95,
+          0.99
+        ],
+        "step": 0.005
+      },
+      "variant": "baseline"
+    },
+    "configSha256": "01d289c07633d7fede8db69c44620de2267f02cf0c36f54111d09d56441867d9",
+    "configUri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/config/admission/prod/run-b065edb5-3f68-4811-b69a-5364f269874a.json",
+    "dataset": {
+      "contractVersion": "lifecycle-publication/v1",
+      "dataProject": "synthetic-local",
+      "environment": "prod",
+      "features": [
+        "age",
+        "marker",
+        "prior_contacts",
+        "modality"
+      ],
+      "fingerprint": "dbb06f8171295deb55aefde567ce7351a1dd7e7165058ecdcd051536d49361e8",
+      "id": "admission--prod",
+      "inputManifest": "/private/tmp/wb-pass-DDYTD5/synthetic/prod/binary.json",
+      "manifestSha256": "c5f07ab79e939461df352ff3f5211660ab03b39d5662c5a0e011e061a72ed2f0",
+      "model": "admission",
+      "owner": "Synthetic test publisher",
+      "revision": 1,
+      "rows": 3634,
+      "sensitivity": "synthetic",
+      "split": "group",
+      "target": "admission_30d",
+      "task": "binary"
+    },
+    "hash": "af2cbf9dae4f2e36d21abcb793d060816847630bfb64ee9821a59d299d0c67e2",
+    "job": "local://synthetic-prod/us-central1/run-b065edb5-3f68-4811-b69a-5364f269874a",
+    "labels": {
+      "cost": "research",
+      "environment": "prod",
+      "model": "admission",
+      "operation": "op-c7eb837e-1212-45d1-bd3a-9037c89182ae",
+      "owner": "acute-care",
+      "run": "run-b065edb5-3f68-4811-b69a-5364f269874a"
+    },
+    "model": {
+      "family": "Synthetic care",
+      "horizon": 30,
+      "id": "admission",
+      "name": "Admission risk",
+      "owner": "Acute care",
+      "population": "Synthetic repeated encounters",
+      "purpose": "Estimate admission risk within 30 days.",
+      "revision": 1,
+      "target": "admission_30d",
+      "task": "binary"
+    },
+    "origins": {
+      "artifactProject": "profile",
+      "artifactRoot": "profile",
+      "budget": "profile",
+      "concurrency": "platform",
+      "configRoot": "profile",
+      "costCenter": "profile",
+      "cpu": "platform",
+      "evaluationRoot": "profile",
+      "evaluator": "profile",
+      "featureSet": "source recipe",
+      "memory": "platform",
+      "metadataStore": "profile",
+      "pipelineRoot": "profile",
+      "project": "profile",
+      "region": "profile",
+      "retries": "platform",
+      "runner": "profile",
+      "submitter": "profile",
+      "timeoutSeconds": "platform"
+    },
+    "pipeline": {
+      "adapter": "healthpipe-v1",
+      "commit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+      "entryPoint": "simple_classification",
+      "id": "simple-classification",
+      "name": "simple classification",
+      "repository": "https://github.com/bswrundquist/vertex-ai-pipelines",
+      "revision": 1,
+      "split": "group",
+      "task": "binary"
+    },
+    "profile": {
+      "destinations": [],
+      "id": "prod",
+      "name": "Production",
+      "revision": 1,
+      "settings": {
+        "artifactProject": "synthetic-prod",
+        "artifactRoot": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives",
+        "budget": 5,
+        "configRoot": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/config",
+        "costCenter": "research",
+        "evaluationRoot": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/evaluation",
+        "evaluator": "evaluator@synthetic-prod.iam.gserviceaccount.com",
+        "metadataStore": "projects/synthetic-prod/locations/us-central1/metadataStores/default",
+        "pipelineRoot": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/jobs",
+        "project": "synthetic-prod",
+        "region": "us-central1",
+        "runner": "trainer@synthetic-prod.iam.gserviceaccount.com",
+        "submitter": "submitter@synthetic-prod.iam.gserviceaccount.com"
+      }
+    },
+    "settings": {
+      "artifactProject": "synthetic-prod",
+      "artifactRoot": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives",
+      "budget": 5,
+      "concurrency": 2,
+      "configRoot": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/config",
+      "costCenter": "research",
+      "cpu": 2,
+      "evaluationRoot": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/evaluation",
+      "evaluator": "evaluator@synthetic-prod.iam.gserviceaccount.com",
+      "featureSet": "all",
+      "memory": 8,
+      "metadataStore": "projects/synthetic-prod/locations/us-central1/metadataStores/default",
+      "pipelineRoot": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/jobs",
+      "project": "synthetic-prod",
+      "region": "us-central1",
+      "retries": 3,
+      "runner": "trainer@synthetic-prod.iam.gserviceaccount.com",
+      "submitter": "submitter@synthetic-prod.iam.gserviceaccount.com",
+      "timeoutSeconds": 1800
+    },
+    "sourceLineage": [
+      {
+        "acceptedAt": "2026-12-13T16:02:47.289Z",
+        "championRevision": 1,
+        "configurationHash": "ccf2f6cee574933d4cfab2bdf41d631f92626a2273393ebd904fbb3024f09485",
+        "decisionHash": "0a1c3a032ea976390d960e5f42d8913cbc8395dce4c835f25f7506eef888575a",
+        "environment": "dev",
+        "modelVersion": "032712f401a2430330e3771c92c849c861fbf1c74bc8589d6559567821ee3ef2",
+        "operationId": "op-1d327a2d-0cfa-4dc0-8f95-2146f99bb493",
+        "recipeCommit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+        "runId": "run-40cb9d62-0656-4929-a42f-eb40628f1d87"
+      },
+      {
+        "acceptedAt": "2026-12-13T16:03:02.943Z",
+        "championRevision": 1,
+        "configurationHash": "670dafc51dd2e40044ea72a422d12302ecdb30b49e1c3d0bf75de4da2a226f4b",
+        "decisionHash": "29d633c674aa2907df29b09a70bd6623c64d0a392b0928a11464030dd6e15b0b",
+        "environment": "qa",
+        "modelVersion": "9c77675c77f32d5f0169ce948a023fe318b9425ad88fd5fe739760470bd6e41a",
+        "operationId": "op-6c3c2381-131d-4dfd-a937-2ffdb7ad2a49",
+        "recipeCommit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+        "runId": "run-cfe14d7c-d263-4c97-b587-299d8812d397"
+      }
+    ],
+    "split": {
+      "bridge": null,
+      "exclusions": {},
+      "id": "059e3b0a73a479ac4bec85eebd0254c020b586d536b03944537a15a3dd70992b",
+      "policy": {
+        "as_of": null,
+        "assignment_uri": "/private/tmp/wb-pass-DDYTD5/synthetic/prod/binary-roles.parquet",
+        "cutoffs": [],
+        "embargo_days": 0,
+        "fractions": [
+          0.5,
+          0.15,
+          0.1,
+          0.1,
+          0.15
+        ],
+        "min_patients": 10,
+        "min_per_class": 5,
+        "min_rows": 30,
+        "strategy": "group"
+      },
+      "returningPatients": "disjoint",
+      "roles": [
+        {
+          "meaning": "Fit preprocessing and candidate estimators",
+          "name": "train",
+          "patients": 600,
+          "rows": 1860,
+          "used": true
+        },
+        {
+          "meaning": "Score search trials and select the winner",
+          "name": "tune",
+          "patients": 180,
+          "rows": 530,
+          "used": true
+        },
+        {
+          "meaning": "Reserved, unused by this recipe",
+          "name": "calibration",
+          "patients": 120,
+          "rows": 359,
+          "used": false
+        },
+        {
+          "meaning": "Select binary policy or inspect multiclass one-vs-rest cutpoints",
+          "name": "threshold",
+          "patients": 120,
+          "rows": 343,
+          "used": true
+        },
+        {
+          "meaning": "Evaluate frozen model and policies",
+          "name": "test",
+          "patients": 180,
+          "rows": 542,
+          "used": true
+        }
+      ],
+      "strategy": "group",
+      "uri": "/private/tmp/wb-pass-DDYTD5/synthetic/prod/binary-roles.parquet"
+    },
+    "template": {
+      "cache": false,
+      "commit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+      "entryPoint": "simple_classification",
+      "renderImage": "healthpipe/components/nbconvert:dev",
+      "rendererResources": {
+        "cpu": 1,
+        "memory": 2
+      },
+      "resources": {
+        "cpu": 2,
+        "memory": 8
+      },
+      "sdkVersion": "kfp-2.18.3",
+      "sha256": "6ee93b991cd2b8159b3aea63393b0312a31c661c164f67b12ed401f77f01aa47",
+      "task": "binary",
+      "trainImage": "healthpipe/pipelines/simple_classification/components/train:dev",
+      "trainerTask": "simple-classification-train",
+      "uri": "/private/tmp/wb-pass-DDYTD5/templates/e9c934af21907b18206f0ee5d3d16c499343d259b5f141a29e66954c8ba66ea6.yaml"
+    }
+  },
+  "receipt": {
+    "adapter": "healthpipe-v1",
+    "archiveUri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a",
+    "artifacts": [
+      {
+        "contentType": "application/json",
+        "generation": "17c8431aee399c47a6743e347498c9c42f5feacf917316c615979b7ee7778a3e",
+        "kind": "state",
+        "path": "state.json",
+        "sha256": "17c8431aee399c47a6743e347498c9c42f5feacf917316c615979b7ee7778a3e",
+        "size": 392,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/state.json"
+      },
+      {
+        "contentType": "application/json",
+        "generation": "b33ce16584312eca94ae56e9a53aa594a65d39b82e273c73ca337ab9a10d102c",
+        "kind": "inventory",
+        "path": "inventory.json",
+        "sha256": "b33ce16584312eca94ae56e9a53aa594a65d39b82e273c73ca337ab9a10d102c",
+        "size": 14525,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/inventory.json"
+      },
+      {
+        "contentType": "application/octet-stream",
+        "generation": "fb69ea5681b3d9a13d75152b495c51fd747050670304b5e3b56c62937df0e14a",
+        "kind": "bundle",
+        "path": "bundle/LICENSE",
+        "sha256": "fb69ea5681b3d9a13d75152b495c51fd747050670304b5e3b56c62937df0e14a",
+        "size": 1086,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/bundle/LICENSE"
+      },
+      {
+        "contentType": "application/octet-stream",
+        "generation": "448a6c32ee11a2e3df740e65143d01304a723a6ca348860465b4e9ca154978d0",
+        "kind": "estimator",
+        "path": "bundle/estimator.joblib",
+        "sha256": "448a6c32ee11a2e3df740e65143d01304a723a6ca348860465b4e9ca154978d0",
+        "size": 1831,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/bundle/estimator.joblib"
+      },
+      {
+        "contentType": "application/json",
+        "generation": "4877871b786eddc3e6db4dd73716cb0cca81ba38d2bc3e9f057b5755048fb9c4",
+        "kind": "manifest",
+        "path": "bundle/manifest.json",
+        "sha256": "4877871b786eddc3e6db4dd73716cb0cca81ba38d2bc3e9f057b5755048fb9c4",
+        "size": 2330,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/bundle/manifest.json"
+      },
+      {
+        "contentType": "text/x-python",
+        "generation": "307f64a1d68ab9b12bb59b1514216d5253c8ce108a8d273bdc420d16f1fcba8d",
+        "kind": "bundle",
+        "path": "bundle/predictor.py",
+        "sha256": "307f64a1d68ab9b12bb59b1514216d5253c8ce108a8d273bdc420d16f1fcba8d",
+        "size": 5974,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/bundle/predictor.py"
+      },
+      {
+        "contentType": "text/plain",
+        "generation": "6f815024c13bdc252b40c9f0020f0ba6b51b1e38eeefe5126c743c8dbbafdb9f",
+        "kind": "bundle",
+        "path": "bundle/requirements.txt",
+        "sha256": "6f815024c13bdc252b40c9f0020f0ba6b51b1e38eeefe5126c743c8dbbafdb9f",
+        "size": 141,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/bundle/requirements.txt"
+      },
+      {
+        "contentType": "application/vnd.apache.parquet",
+        "generation": "bec8dc97d13b26c2d3c64a9ba5d0ea57e8179c95fb981b1fab6f01fd7ae985d9",
+        "kind": "fixture-output",
+        "path": "bundle/smoke-expected.parquet",
+        "sha256": "bec8dc97d13b26c2d3c64a9ba5d0ea57e8179c95fb981b1fab6f01fd7ae985d9",
+        "size": 2730,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/bundle/smoke-expected.parquet"
+      },
+      {
+        "contentType": "application/vnd.apache.parquet",
+        "generation": "2c633b9da3a88db136fffa85f70fe77928e539e7d1f62b218d185b1307f4ea17",
+        "kind": "fixture-input",
+        "path": "bundle/smoke-input.parquet",
+        "sha256": "2c633b9da3a88db136fffa85f70fe77928e539e7d1f62b218d185b1307f4ea17",
+        "size": 2925,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/bundle/smoke-input.parquet"
+      },
+      {
+        "contentType": "application/json",
+        "generation": "22003add45a1771b88b0eb2c70aa819df3401fdb3acfd372255475758a04651a",
+        "kind": "bundle",
+        "path": "bundle/verification.json",
+        "sha256": "22003add45a1771b88b0eb2c70aa819df3401fdb3acfd372255475758a04651a",
+        "size": 144,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/bundle/verification.json"
+      },
+      {
+        "contentType": "application/json",
+        "generation": "f728c410533bb365f2247790d316d3b1fd5dca475ac3c69fe50cd334bcc04bcd",
+        "kind": "payload",
+        "path": "calibration.json",
+        "sha256": "f728c410533bb365f2247790d316d3b1fd5dca475ac3c69fe50cd334bcc04bcd",
+        "size": 86,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/calibration.json"
+      },
+      {
+        "contentType": "application/json",
+        "generation": "ce0a34632e1028ed35d36ed94e1cc0a795e20fd6647a9caec27cad46a7d59133",
+        "kind": "payload",
+        "path": "calibration_test.json",
+        "sha256": "ce0a34632e1028ed35d36ed94e1cc0a795e20fd6647a9caec27cad46a7d59133",
+        "size": 384,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/calibration_test.json"
+      },
+      {
+        "contentType": "application/json",
+        "generation": "b2a55dbeb17bc33ad58f1edc89b92c95c921b5c751d57da415486a8091965a3f",
+        "kind": "payload",
+        "path": "card_panels.json",
+        "sha256": "b2a55dbeb17bc33ad58f1edc89b92c95c921b5c751d57da415486a8091965a3f",
+        "size": 6986,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/card_panels.json"
+      },
+      {
+        "contentType": "application/json",
+        "generation": "3d1e037540d4655da91bb3da323c2b8c626a2c7075e8c8d7768ecf4b817b0d38",
+        "kind": "payload",
+        "path": "card_summary.json",
+        "sha256": "3d1e037540d4655da91bb3da323c2b8c626a2c7075e8c8d7768ecf4b817b0d38",
+        "size": 1124,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/card_summary.json"
+      },
+      {
+        "contentType": "application/json",
+        "generation": "b671f148fb93641192e99ccc32d6a4544b1154ee49e08b69690de0a9249d7d91",
+        "kind": "payload",
+        "path": "comparator_policies.json",
+        "sha256": "b671f148fb93641192e99ccc32d6a4544b1154ee49e08b69690de0a9249d7d91",
+        "size": 51381,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/comparator_policies.json"
+      },
+      {
+        "contentType": "application/octet-stream",
+        "generation": "01d289c07633d7fede8db69c44620de2267f02cf0c36f54111d09d56441867d9",
+        "kind": "payload",
+        "path": "config.original.yaml",
+        "sha256": "01d289c07633d7fede8db69c44620de2267f02cf0c36f54111d09d56441867d9",
+        "size": 1890,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/config.original.yaml"
+      },
+      {
+        "contentType": "application/json",
+        "generation": "ae08fec02471cc4237d44a47884b6f0245775f63ff18922db8ee63c39af88742",
+        "kind": "configuration",
+        "path": "config.resolved.json",
+        "sha256": "ae08fec02471cc4237d44a47884b6f0245775f63ff18922db8ee63c39af88742",
+        "size": 2536,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/config.resolved.json"
+      },
+      {
+        "contentType": "application/json",
+        "generation": "b9e4c8a981cac98ef6a6bf1a7bbe7cd29026a4db25c096229ed8ee288e12a2a2",
+        "kind": "payload",
+        "path": "config.source.json",
+        "sha256": "b9e4c8a981cac98ef6a6bf1a7bbe7cd29026a4db25c096229ed8ee288e12a2a2",
+        "size": 233,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/config.source.json"
+      },
+      {
+        "contentType": "application/json",
+        "generation": "428c0d7a419671b18d446fc19bee6ffa1f8636135e52fd9cfe2b72cf16842066",
+        "kind": "payload",
+        "path": "dataset.json",
+        "sha256": "428c0d7a419671b18d446fc19bee6ffa1f8636135e52fd9cfe2b72cf16842066",
+        "size": 250,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/dataset.json"
+      },
+      {
+        "contentType": "application/json",
+        "generation": "f2a1a8792541489162de52d5f453cbbe998c188699479674fbc04f3ccc36024a",
+        "kind": "payload",
+        "path": "environment.json",
+        "sha256": "f2a1a8792541489162de52d5f453cbbe998c188699479674fbc04f3ccc36024a",
+        "size": 4302,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/environment.json"
+      },
+      {
+        "contentType": "application/octet-stream",
+        "generation": "b9df2d43cd635f4b09c03b9303175f48a9230db0b8501c25ce73ccffa49190ad",
+        "kind": "payload",
+        "path": "events.jsonl",
+        "sha256": "b9df2d43cd635f4b09c03b9303175f48a9230db0b8501c25ce73ccffa49190ad",
+        "size": 6420,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/events.jsonl"
+      },
+      {
+        "contentType": "application/x-ipynb+json",
+        "generation": "34c583820f5fcdd9f18303e06a2d1941fbfc9982008b7646609bc7150320c350",
+        "kind": "notebook",
+        "path": "executed.ipynb",
+        "sha256": "34c583820f5fcdd9f18303e06a2d1941fbfc9982008b7646609bc7150320c350",
+        "size": 3232794,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/executed.ipynb"
+      },
+      {
+        "contentType": "application/json",
+        "generation": "5da08f369df569827b1ee5e0b9b5817c533834661debb88afc288b6d32f5351b",
+        "kind": "payload",
+        "path": "feature_importance.json",
+        "sha256": "5da08f369df569827b1ee5e0b9b5817c533834661debb88afc288b6d32f5351b",
+        "size": 609,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/feature_importance.json"
+      },
+      {
+        "contentType": "application/json",
+        "generation": "91512be541850487298fe1b1dad0edc4fb499ff16337ebb88d80e3aa6d545d20",
+        "kind": "schema",
+        "path": "feature_schema.json",
+        "sha256": "91512be541850487298fe1b1dad0edc4fb499ff16337ebb88d80e3aa6d545d20",
+        "size": 483,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/feature_schema.json"
+      },
+      {
+        "contentType": "image/png",
+        "generation": "65c628fbbfaff5bc1a074a638289dc3ce297818b25c9428cf55b68a58f852fb6",
+        "kind": "payload",
+        "path": "figures/archive_footprint.png",
+        "sha256": "65c628fbbfaff5bc1a074a638289dc3ce297818b25c9428cf55b68a58f852fb6",
+        "size": 31215,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/figures/archive_footprint.png"
+      },
+      {
+        "contentType": "image/png",
+        "generation": "b4734fa486156e768442cbeb2dea34794a310485eb3f72b1bba50fdb7dcd1ba5",
+        "kind": "payload",
+        "path": "figures/binary_utility.png",
+        "sha256": "b4734fa486156e768442cbeb2dea34794a310485eb3f72b1bba50fdb7dcd1ba5",
+        "size": 160580,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/figures/binary_utility.png"
+      },
+      {
+        "contentType": "image/png",
+        "generation": "73940d60c4720aefe2182a76e054a2e79245434dca633e74b21e3a79af4a240c",
+        "kind": "payload",
+        "path": "figures/calibration_test.png",
+        "sha256": "73940d60c4720aefe2182a76e054a2e79245434dca633e74b21e3a79af4a240c",
+        "size": 79668,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/figures/calibration_test.png"
+      },
+      {
+        "contentType": "image/png",
+        "generation": "80ebeb5d2b0b9ce3a77a6fb099739431d4762208399797523c459fe2e631807e",
+        "kind": "payload",
+        "path": "figures/calibration_threshold.png",
+        "sha256": "80ebeb5d2b0b9ce3a77a6fb099739431d4762208399797523c459fe2e631807e",
+        "size": 81218,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/figures/calibration_threshold.png"
+      },
+      {
+        "contentType": "image/png",
+        "generation": "590c907125a84046638bbcf141cbb80f97118a426a8d55a5e343fe9ad35f0170",
+        "kind": "payload",
+        "path": "figures/class_errors.png",
+        "sha256": "590c907125a84046638bbcf141cbb80f97118a426a8d55a5e343fe9ad35f0170",
+        "size": 61375,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/figures/class_errors.png"
+      },
+      {
+        "contentType": "image/png",
+        "generation": "7b0bc42bb44a1d46010b6f1d59dd123f6c78c1edc4c09f608c4a4b37b4d0daf6",
+        "kind": "payload",
+        "path": "figures/classification_curves.png",
+        "sha256": "7b0bc42bb44a1d46010b6f1d59dd123f6c78c1edc4c09f608c4a4b37b4d0daf6",
+        "size": 170477,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/figures/classification_curves.png"
+      },
+      {
+        "contentType": "image/png",
+        "generation": "b542123367143e3b9c077a8aeb9294a2ea34c6763500efb050bc3e57c9079c6d",
+        "kind": "payload",
+        "path": "figures/cohort_stability.png",
+        "sha256": "b542123367143e3b9c077a8aeb9294a2ea34c6763500efb050bc3e57c9079c6d",
+        "size": 80023,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/figures/cohort_stability.png"
+      },
+      {
+        "contentType": "image/png",
+        "generation": "9210f54b4d02bc0400a9d483945baa73966ea71694e54efc7f63be6ea4f60d12",
+        "kind": "payload",
+        "path": "figures/confusion_comparison.png",
+        "sha256": "9210f54b4d02bc0400a9d483945baa73966ea71694e54efc7f63be6ea4f60d12",
+        "size": 55149,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/figures/confusion_comparison.png"
+      },
+      {
+        "contentType": "image/png",
+        "generation": "4a2546bdbf6e5fd7eca8d78cf72b929f9e2aa86df5528439a2f09cea448b6a5c",
+        "kind": "payload",
+        "path": "figures/confusion_matrix.png",
+        "sha256": "4a2546bdbf6e5fd7eca8d78cf72b929f9e2aa86df5528439a2f09cea448b6a5c",
+        "size": 85563,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/figures/confusion_matrix.png"
+      },
+      {
+        "contentType": "image/png",
+        "generation": "43a9309340b32589b7edd9661f33c7b7561666de84b154a798d0fbda851b84e1",
+        "kind": "payload",
+        "path": "figures/feature_distributions.png",
+        "sha256": "43a9309340b32589b7edd9661f33c7b7561666de84b154a798d0fbda851b84e1",
+        "size": 76619,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/figures/feature_distributions.png"
+      },
+      {
+        "contentType": "image/png",
+        "generation": "f3eddb1f63106e3570f36303946fab323dda9b33e365487f210c3a00eb72e354",
+        "kind": "payload",
+        "path": "figures/frozen_policy_comparison.png",
+        "sha256": "f3eddb1f63106e3570f36303946fab323dda9b33e365487f210c3a00eb72e354",
+        "size": 55996,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/figures/frozen_policy_comparison.png"
+      },
+      {
+        "contentType": "image/png",
+        "generation": "36d041e10d514544ea62e7e0f5618e0759c3cb95e582077298694bd811a8ac01",
+        "kind": "payload",
+        "path": "figures/inference_check.png",
+        "sha256": "36d041e10d514544ea62e7e0f5618e0759c3cb95e582077298694bd811a8ac01",
+        "size": 68512,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/figures/inference_check.png"
+      },
+      {
+        "contentType": "image/png",
+        "generation": "62caa4a06292dee89c151aacbecb519d1c4db1473fb303d1a0fd4e31d70d8967",
+        "kind": "payload",
+        "path": "figures/model_discrimination.png",
+        "sha256": "62caa4a06292dee89c151aacbecb519d1c4db1473fb303d1a0fd4e31d70d8967",
+        "size": 84405,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/figures/model_discrimination.png"
+      },
+      {
+        "contentType": "image/png",
+        "generation": "f5039e46338ac6c5cea812f3feaec3692bfffb1b1a9870995e0780b420b97de6",
+        "kind": "payload",
+        "path": "figures/observation_time.png",
+        "sha256": "f5039e46338ac6c5cea812f3feaec3692bfffb1b1a9870995e0780b420b97de6",
+        "size": 53396,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/figures/observation_time.png"
+      },
+      {
+        "contentType": "image/png",
+        "generation": "4606dcdc14f2c76efa73cc3836ac9f6460edb88a990d7a2c3dee9384f0e5c111",
+        "kind": "payload",
+        "path": "figures/paired_baseline.png",
+        "sha256": "4606dcdc14f2c76efa73cc3836ac9f6460edb88a990d7a2c3dee9384f0e5c111",
+        "size": 48300,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/figures/paired_baseline.png"
+      },
+      {
+        "contentType": "image/png",
+        "generation": "6d1f5db5ee5cbcc972ac4fb928db1f2b897820d5ab3eb8a391b5eecc45d6189e",
+        "kind": "payload",
+        "path": "figures/permutation_importance.png",
+        "sha256": "6d1f5db5ee5cbcc972ac4fb928db1f2b897820d5ab3eb8a391b5eecc45d6189e",
+        "size": 28427,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/figures/permutation_importance.png"
+      },
+      {
+        "contentType": "image/png",
+        "generation": "498afafc76d5460a9b6302cb740c7eed5d849d5e65af74371f8577de466ab288",
+        "kind": "payload",
+        "path": "figures/policy_curves.png",
+        "sha256": "498afafc76d5460a9b6302cb740c7eed5d849d5e65af74371f8577de466ab288",
+        "size": 123341,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/figures/policy_curves.png"
+      },
+      {
+        "contentType": "image/png",
+        "generation": "dccf2145ecd2bfe4f8c4d6f67c305001d8ce68c11867e9afa8e08624c0e7202a",
+        "kind": "payload",
+        "path": "figures/prediction_export.png",
+        "sha256": "dccf2145ecd2bfe4f8c4d6f67c305001d8ce68c11867e9afa8e08624c0e7202a",
+        "size": 58049,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/figures/prediction_export.png"
+      },
+      {
+        "contentType": "image/png",
+        "generation": "dde40032866959fa991e47d7b25af1754d3a0c2b9211d82ce3763d4f2f9fb17a",
+        "kind": "payload",
+        "path": "figures/search_depth.png",
+        "sha256": "dde40032866959fa991e47d7b25af1754d3a0c2b9211d82ce3763d4f2f9fb17a",
+        "size": 54841,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/figures/search_depth.png"
+      },
+      {
+        "contentType": "image/png",
+        "generation": "ccfbd41529db88925deed91f2b4be33dd2c21d938d42a6b010b94d28020c4277",
+        "kind": "payload",
+        "path": "figures/shap_global.png",
+        "sha256": "ccfbd41529db88925deed91f2b4be33dd2c21d938d42a6b010b94d28020c4277",
+        "size": 46538,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/figures/shap_global.png"
+      },
+      {
+        "contentType": "image/png",
+        "generation": "390c03a447bca079ece070fa35fabcf10f520c82717e709d65ed636632293445",
+        "kind": "payload",
+        "path": "figures/shap_local.png",
+        "sha256": "390c03a447bca079ece070fa35fabcf10f520c82717e709d65ed636632293445",
+        "size": 39131,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/figures/shap_local.png"
+      },
+      {
+        "contentType": "image/png",
+        "generation": "a9997dc32907a6e1e520d4d5438ad74e0b9213c2a44a720a5a85baa25528fd84",
+        "kind": "payload",
+        "path": "figures/split_profile.png",
+        "sha256": "a9997dc32907a6e1e520d4d5438ad74e0b9213c2a44a720a5a85baa25528fd84",
+        "size": 60667,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/figures/split_profile.png"
+      },
+      {
+        "contentType": "image/png",
+        "generation": "b6fa236d8ea34705a237c0bda9009ab79b2c78c87946035606ab00b0754ac91b",
+        "kind": "payload",
+        "path": "figures/study_population.png",
+        "sha256": "b6fa236d8ea34705a237c0bda9009ab79b2c78c87946035606ab00b0754ac91b",
+        "size": 49679,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/figures/study_population.png"
+      },
+      {
+        "contentType": "image/png",
+        "generation": "83db0c408863289cc54e8d39ae52d7cda5f644852f242ab8b9cee05a3a538ec8",
+        "kind": "payload",
+        "path": "figures/test_comparison.png",
+        "sha256": "83db0c408863289cc54e8d39ae52d7cda5f644852f242ab8b9cee05a3a538ec8",
+        "size": 84491,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/figures/test_comparison.png"
+      },
+      {
+        "contentType": "image/png",
+        "generation": "83964506fe7ec07b852028d1fb72f53be82749343acb277b31b732fdba9dfb03",
+        "kind": "payload",
+        "path": "figures/threshold_tradeoffs.png",
+        "sha256": "83964506fe7ec07b852028d1fb72f53be82749343acb277b31b732fdba9dfb03",
+        "size": 300125,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/figures/threshold_tradeoffs.png"
+      },
+      {
+        "contentType": "image/png",
+        "generation": "c05d8b9571fc95d3f1feba62ecaa875c6af7ab7a615a2080cd1ac249cb0d8510",
+        "kind": "payload",
+        "path": "figures/training_associations.png",
+        "sha256": "c05d8b9571fc95d3f1feba62ecaa875c6af7ab7a615a2080cd1ac249cb0d8510",
+        "size": 69968,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/figures/training_associations.png"
+      },
+      {
+        "contentType": "image/png",
+        "generation": "4302de35b4b2a30646d396eac09d06da9e455db497cf7d9ce6f09220224c5c9c",
+        "kind": "payload",
+        "path": "figures/training_overview.png",
+        "sha256": "4302de35b4b2a30646d396eac09d06da9e455db497cf7d9ce6f09220224c5c9c",
+        "size": 92383,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/figures/training_overview.png"
+      },
+      {
+        "contentType": "image/png",
+        "generation": "9cf303a24cd3314a183c25ac2590dc069af2488bb1942ea2a8a3c7113f7c390f",
+        "kind": "payload",
+        "path": "figures/tuning_scores.png",
+        "sha256": "9cf303a24cd3314a183c25ac2590dc069af2488bb1942ea2a8a3c7113f7c390f",
+        "size": 86037,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/figures/tuning_scores.png"
+      },
+      {
+        "contentType": "image/png",
+        "generation": "51fb968332c550181f06d40b7b1e67723c935c21b83f278d7bf298d87f7da341",
+        "kind": "payload",
+        "path": "figures/untuned_baseline.png",
+        "sha256": "51fb968332c550181f06d40b7b1e67723c935c21b83f278d7bf298d87f7da341",
+        "size": 74756,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/figures/untuned_baseline.png"
+      },
+      {
+        "contentType": "application/json",
+        "generation": "afc4c355284dadc9c5ecb3d31a48a38a7cfe523d051e5f44c32a58c8a407ef73",
+        "kind": "metrics",
+        "path": "metrics.json",
+        "sha256": "afc4c355284dadc9c5ecb3d31a48a38a7cfe523d051e5f44c32a58c8a407ef73",
+        "size": 3825,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/metrics.json"
+      },
+      {
+        "contentType": "text/html",
+        "generation": "af4ee9da6402e00201a3a4d4a1badb400a964913ef95d169b01eeef77c3fd8f5",
+        "kind": "card",
+        "path": "model_card.html",
+        "sha256": "af4ee9da6402e00201a3a4d4a1badb400a964913ef95d169b01eeef77c3fd8f5",
+        "size": 3401496,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/model_card.html"
+      },
+      {
+        "contentType": "text/html",
+        "generation": "1f44d4626fb165b2d63d5f3d848d69cb133eed1cdbe7e3631010f947bfdbe77b",
+        "kind": "payload",
+        "path": "notebook.html",
+        "sha256": "1f44d4626fb165b2d63d5f3d848d69cb133eed1cdbe7e3631010f947bfdbe77b",
+        "size": 3498168,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/notebook.html"
+      },
+      {
+        "contentType": "text/plain",
+        "generation": "04aabb9f605216d94eba85bfe30c6a4aa644c2fc275c1cab5348a2d0989655bc",
+        "kind": "payload",
+        "path": "notebook.log",
+        "sha256": "04aabb9f605216d94eba85bfe30c6a4aa644c2fc275c1cab5348a2d0989655bc",
+        "size": 2741,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/notebook.log"
+      },
+      {
+        "contentType": "application/json",
+        "generation": "9f2951fbba7492fec51f8e87b0d69af08efcdacc79668bc3973de9bf1fef07b1",
+        "kind": "payload",
+        "path": "notebook.status.json",
+        "sha256": "9f2951fbba7492fec51f8e87b0d69af08efcdacc79668bc3973de9bf1fef07b1",
+        "size": 49,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/notebook.status.json"
+      },
+      {
+        "contentType": "application/json",
+        "generation": "b50b9d3d8e4180b8e71112b2c56482d4565c6fea9bca649f43c9593086985f01",
+        "kind": "payload",
+        "path": "optuna_study.json",
+        "sha256": "b50b9d3d8e4180b8e71112b2c56482d4565c6fea9bca649f43c9593086985f01",
+        "size": 1419,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/optuna_study.json"
+      },
+      {
+        "contentType": "application/json",
+        "generation": "3c0fa1f5efef39f2b5541de95a77b08c1b63d467a0b63c77f17f7c432dd31c6c",
+        "kind": "payload",
+        "path": "parameters.json",
+        "sha256": "3c0fa1f5efef39f2b5541de95a77b08c1b63d467a0b63c77f17f7c432dd31c6c",
+        "size": 546,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/parameters.json"
+      },
+      {
+        "contentType": "application/json",
+        "generation": "7587835363bb2b69dba18e39479f24010743966ca2dda391fbe608651a24e685",
+        "kind": "payload",
+        "path": "policies.json",
+        "sha256": "7587835363bb2b69dba18e39479f24010743966ca2dda391fbe608651a24e685",
+        "size": 28681,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/policies.json"
+      },
+      {
+        "contentType": "application/vnd.apache.parquet",
+        "generation": "08d0e9259bded18f9498777fc861f2e937b61c54547543b6702bd12bd225b625",
+        "kind": "predictions",
+        "path": "predictions.parquet",
+        "sha256": "08d0e9259bded18f9498777fc861f2e937b61c54547543b6702bd12bd225b625",
+        "size": 295224,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/predictions.parquet"
+      },
+      {
+        "contentType": "text/html",
+        "generation": "0f97ed8979acfd769677534c897b7d5f8a1a887a1a92c9c322dbc3a9ea62c2b5",
+        "kind": "payload",
+        "path": "report.html",
+        "sha256": "0f97ed8979acfd769677534c897b7d5f8a1a887a1a92c9c322dbc3a9ea62c2b5",
+        "size": 2832863,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/report.html"
+      },
+      {
+        "contentType": "application/vnd.apache.parquet",
+        "generation": "4cc4028ee52f96595bb3f1dcae7cec8e41e7d58aef960ccdced1cca2fc2582cd",
+        "kind": "payload",
+        "path": "search_coverage.parquet",
+        "sha256": "4cc4028ee52f96595bb3f1dcae7cec8e41e7d58aef960ccdced1cca2fc2582cd",
+        "size": 3206,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/search_coverage.parquet"
+      },
+      {
+        "contentType": "application/json",
+        "generation": "bf7d3ebe5a32d8b76cc47fac584aa78e998f733230cefc9b045124c3ce8ccc6d",
+        "kind": "selection",
+        "path": "selected.json",
+        "sha256": "bf7d3ebe5a32d8b76cc47fac584aa78e998f733230cefc9b045124c3ce8ccc6d",
+        "size": 827,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/selected.json"
+      },
+      {
+        "contentType": "application/json",
+        "generation": "248b40f0518ad16a00e9a2eac4df339ee96613dc9a851df47197df8893e62480",
+        "kind": "payload",
+        "path": "shap.json",
+        "sha256": "248b40f0518ad16a00e9a2eac4df339ee96613dc9a851df47197df8893e62480",
+        "size": 569,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/shap.json"
+      },
+      {
+        "contentType": "application/x-ipynb+json",
+        "generation": "0666cbf89d1b9db0e5aefd9967ed76949ed6068feda21aa0d9d2e67c10dbdc1c",
+        "kind": "payload",
+        "path": "source.ipynb",
+        "sha256": "0666cbf89d1b9db0e5aefd9967ed76949ed6068feda21aa0d9d2e67c10dbdc1c",
+        "size": 26712,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/source.ipynb"
+      },
+      {
+        "contentType": "application/json",
+        "generation": "ee05464e40b5fc7449893bd09b085346b3ce66851c4624b4442de1ca33a7a814",
+        "kind": "data",
+        "path": "source.json",
+        "sha256": "ee05464e40b5fc7449893bd09b085346b3ce66851c4624b4442de1ca33a7a814",
+        "size": 947,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/source.json"
+      },
+      {
+        "contentType": "application/vnd.apache.parquet",
+        "generation": "830e29fd3b44998e2dc0dff7e4752f51afbc415eb9ae38b63e34cdeb34a2b4ef",
+        "kind": "payload",
+        "path": "split_summary.parquet",
+        "sha256": "830e29fd3b44998e2dc0dff7e4752f51afbc415eb9ae38b63e34cdeb34a2b4ef",
+        "size": 3766,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/split_summary.parquet"
+      },
+      {
+        "contentType": "application/vnd.apache.parquet",
+        "generation": "059e3b0a73a479ac4bec85eebd0254c020b586d536b03944537a15a3dd70992b",
+        "kind": "split",
+        "path": "splits.parquet",
+        "sha256": "059e3b0a73a479ac4bec85eebd0254c020b586d536b03944537a15a3dd70992b",
+        "size": 60545,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/splits.parquet"
+      },
+      {
+        "contentType": "application/vnd.apache.parquet",
+        "generation": "1a253b5a3bc1eee2c7d3bf763cd5bf3e0277a7573088b2c316395751bfa30540",
+        "kind": "payload",
+        "path": "tables/calibration_test_bins.parquet",
+        "sha256": "1a253b5a3bc1eee2c7d3bf763cd5bf3e0277a7573088b2c316395751bfa30540",
+        "size": 5056,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/tables/calibration_test_bins.parquet"
+      },
+      {
+        "contentType": "application/vnd.apache.parquet",
+        "generation": "ec3cc390006e073249c0a456a2e0ee2340f758961d982b954dd0c1f2d5b8c61f",
+        "kind": "payload",
+        "path": "tables/calibration_threshold_bins.parquet",
+        "sha256": "ec3cc390006e073249c0a456a2e0ee2340f758961d982b954dd0c1f2d5b8c61f",
+        "size": 5051,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/tables/calibration_threshold_bins.parquet"
+      },
+      {
+        "contentType": "application/vnd.apache.parquet",
+        "generation": "f87b09622cdc59c05bb7dd252fca34f138eac42d09daf9294d7c04870800ca34",
+        "kind": "payload",
+        "path": "tables/comparator_threshold_selection.parquet",
+        "sha256": "f87b09622cdc59c05bb7dd252fca34f138eac42d09daf9294d7c04870800ca34",
+        "size": 88643,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/tables/comparator_threshold_selection.parquet"
+      },
+      {
+        "contentType": "application/vnd.apache.parquet",
+        "generation": "398af324eded99cbad2392b0123a14d6b191bc6dc8ecf10435e64540bf8dd735",
+        "kind": "payload",
+        "path": "tables/frozen_model_policies.parquet",
+        "sha256": "398af324eded99cbad2392b0123a14d6b191bc6dc8ecf10435e64540bf8dd735",
+        "size": 10202,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/tables/frozen_model_policies.parquet"
+      },
+      {
+        "contentType": "application/vnd.apache.parquet",
+        "generation": "5b9be83e533f689ddf01ba0c0661b842df7265f92a3f647f10a8e99d8c0421a7",
+        "kind": "payload",
+        "path": "tables/gains.parquet",
+        "sha256": "5b9be83e533f689ddf01ba0c0661b842df7265f92a3f647f10a8e99d8c0421a7",
+        "size": 5032,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/tables/gains.parquet"
+      },
+      {
+        "contentType": "application/vnd.apache.parquet",
+        "generation": "689c47f5c4011afd7846e3fa4f43d4f545ce503521e5a9c06bc4fcc09f5f2358",
+        "kind": "payload",
+        "path": "tables/model_class_errors.parquet",
+        "sha256": "689c47f5c4011afd7846e3fa4f43d4f545ce503521e5a9c06bc4fcc09f5f2358",
+        "size": 4739,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/tables/model_class_errors.parquet"
+      },
+      {
+        "contentType": "application/vnd.apache.parquet",
+        "generation": "fd925235eccc3f07c6463635c36a4f732949868d8717dd53f26f098c93189ab3",
+        "kind": "payload",
+        "path": "tables/model_discrimination.parquet",
+        "sha256": "fd925235eccc3f07c6463635c36a4f732949868d8717dd53f26f098c93189ab3",
+        "size": 3552,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/tables/model_discrimination.parquet"
+      },
+      {
+        "contentType": "application/vnd.apache.parquet",
+        "generation": "cd4c6d88241511b97194261efb8958e782535aa1bf93e04b2d2b4a5e2fb473e9",
+        "kind": "payload",
+        "path": "tables/paired_baseline.parquet",
+        "sha256": "cd4c6d88241511b97194261efb8958e782535aa1bf93e04b2d2b4a5e2fb473e9",
+        "size": 5069,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/tables/paired_baseline.parquet"
+      },
+      {
+        "contentType": "application/vnd.apache.parquet",
+        "generation": "f73ccd3fdb10eb8d7ad959ea264f9c7322e0496837c1271deecfc481bbfb54f0",
+        "kind": "payload",
+        "path": "tables/per_class.parquet",
+        "sha256": "f73ccd3fdb10eb8d7ad959ea264f9c7322e0496837c1271deecfc481bbfb54f0",
+        "size": 4709,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/tables/per_class.parquet"
+      },
+      {
+        "contentType": "application/vnd.apache.parquet",
+        "generation": "f7a116af38c4cd2446cf900415afdd5d78487bcb3ba70c21e4cc96472ee83afc",
+        "kind": "payload",
+        "path": "tables/pr.parquet",
+        "sha256": "f7a116af38c4cd2446cf900415afdd5d78487bcb3ba70c21e4cc96472ee83afc",
+        "size": 14553,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/tables/pr.parquet"
+      },
+      {
+        "contentType": "application/vnd.apache.parquet",
+        "generation": "9da202310e942d74fb0af5a737652fc9cdaf34ea2719208e7877fd512ec580e6",
+        "kind": "payload",
+        "path": "tables/reliability.parquet",
+        "sha256": "9da202310e942d74fb0af5a737652fc9cdaf34ea2719208e7877fd512ec580e6",
+        "size": 5528,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/tables/reliability.parquet"
+      },
+      {
+        "contentType": "application/vnd.apache.parquet",
+        "generation": "d9665cd0dc57c7dde6d5e63d89655fb0931bad3e73305f9e13297e195443ba3e",
+        "kind": "payload",
+        "path": "tables/roc.parquet",
+        "sha256": "d9665cd0dc57c7dde6d5e63d89655fb0931bad3e73305f9e13297e195443ba3e",
+        "size": 6287,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/tables/roc.parquet"
+      },
+      {
+        "contentType": "application/vnd.apache.parquet",
+        "generation": "cea1573a9378bb0a1b44ee5d3765a010038d8e8ac566727a361999558319f2f3",
+        "kind": "payload",
+        "path": "tables/shap_global.parquet",
+        "sha256": "cea1573a9378bb0a1b44ee5d3765a010038d8e8ac566727a361999558319f2f3",
+        "size": 2410,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/tables/shap_global.parquet"
+      },
+      {
+        "contentType": "application/vnd.apache.parquet",
+        "generation": "c9ae5757e4a6f3dae551b056aeee0fd4a9a6a6a5b79626a03c290e5c14c1571c",
+        "kind": "payload",
+        "path": "tables/shap_values.parquet",
+        "sha256": "c9ae5757e4a6f3dae551b056aeee0fd4a9a6a6a5b79626a03c290e5c14c1571c",
+        "size": 6479,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/tables/shap_values.parquet"
+      },
+      {
+        "contentType": "application/vnd.apache.parquet",
+        "generation": "22a45137be138f87c8a8111f48dd966ab9b4a9bf6c73616cfd5f6ec2d026403f",
+        "kind": "payload",
+        "path": "tables/subgroup_intervals.parquet",
+        "sha256": "22a45137be138f87c8a8111f48dd966ab9b4a9bf6c73616cfd5f6ec2d026403f",
+        "size": 5286,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/tables/subgroup_intervals.parquet"
+      },
+      {
+        "contentType": "application/vnd.apache.parquet",
+        "generation": "5c611fbf23c7dbcce2d56f05605e9f198870c340fcef03433bf4d5042a0d604a",
+        "kind": "payload",
+        "path": "tables/subgroups.parquet",
+        "sha256": "5c611fbf23c7dbcce2d56f05605e9f198870c340fcef03433bf4d5042a0d604a",
+        "size": 13222,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/tables/subgroups.parquet"
+      },
+      {
+        "contentType": "application/vnd.apache.parquet",
+        "generation": "a182f67cf4093099796c1a22d12eec710024472380e3877a44e6e5e12a1a3c10",
+        "kind": "payload",
+        "path": "tables/threshold_selection.parquet",
+        "sha256": "a182f67cf4093099796c1a22d12eec710024472380e3877a44e6e5e12a1a3c10",
+        "size": 67253,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/tables/threshold_selection.parquet"
+      },
+      {
+        "contentType": "application/vnd.apache.parquet",
+        "generation": "73f811f9fa4969e4ad6ff91087666d59b80a5cf6154166353f951696c75650ee",
+        "kind": "payload",
+        "path": "tables/threshold_test_exploratory.parquet",
+        "sha256": "73f811f9fa4969e4ad6ff91087666d59b80a5cf6154166353f951696c75650ee",
+        "size": 94186,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/tables/threshold_test_exploratory.parquet"
+      },
+      {
+        "contentType": "application/vnd.apache.parquet",
+        "generation": "71cbcfb07dff6315e50edc4117575e74a403a73d736e3c91e9b4db30df13e48d",
+        "kind": "payload",
+        "path": "tables/time.parquet",
+        "sha256": "71cbcfb07dff6315e50edc4117575e74a403a73d736e3c91e9b4db30df13e48d",
+        "size": 12857,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/tables/time.parquet"
+      },
+      {
+        "contentType": "application/vnd.apache.parquet",
+        "generation": "d447f12ef74de332559f93c7e713d9176093a4b249ca0f03a4cc836fcd964c8a",
+        "kind": "payload",
+        "path": "tables/training_associations.parquet",
+        "sha256": "d447f12ef74de332559f93c7e713d9176093a4b249ca0f03a4cc836fcd964c8a",
+        "size": 4331,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/tables/training_associations.parquet"
+      },
+      {
+        "contentType": "application/vnd.apache.parquet",
+        "generation": "c1bac4ac4350941a52a2549132bfc491e2a8d590d78b32bdb23f97094f9350cf",
+        "kind": "payload",
+        "path": "training_features.parquet",
+        "sha256": "c1bac4ac4350941a52a2549132bfc491e2a8d590d78b32bdb23f97094f9350cf",
+        "size": 5827,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/training_features.parquet"
+      },
+      {
+        "contentType": "application/json",
+        "generation": "3cb008aaf22bfd0a24873bc41eeee7c7ddce4496d6adbc29ac266640fe12e294",
+        "kind": "trials",
+        "path": "trials.json",
+        "sha256": "3cb008aaf22bfd0a24873bc41eeee7c7ddce4496d6adbc29ac266640fe12e294",
+        "size": 6298,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/trials.json"
+      },
+      {
+        "contentType": "application/json",
+        "generation": "331c96cabc6b1c8b156fe2a1f17bd442a87ff1294c610cca6c0efca0b009e4e4",
+        "kind": "uncertainty",
+        "path": "uncertainty.json",
+        "sha256": "331c96cabc6b1c8b156fe2a1f17bd442a87ff1294c610cca6c0efca0b009e4e4",
+        "size": 2839,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/uncertainty.json"
+      }
+    ],
+    "attempt": 1,
+    "basis": {
+      "classOrder": [
+        "stable",
+        "admitted"
+      ],
+      "cohortSha256": "929c9df5a00bd58d6b2a1d66e6b890ff56aed35b7b1d290c32298b124ac33de3",
+      "contractVersion": "lifecycle-publication/v1",
+      "definition": "Generated binary indicator for admission in the 30-day prediction window",
+      "exclusions": {},
+      "horizonDays": 30,
+      "id": "b04953fdd034c188f8c4ad22786279aacd7692d8267f8765594d8e725e4f2e51",
+      "metricImplementation": {
+        "beta": 2,
+        "fnCost": 4,
+        "fpCost": 1,
+        "mapeMinAbsTarget": null,
+        "metricsSha256": "677d07a968c0beae527659367b02ec18d7685bbbdac1a3e12cd780a2739fa288",
+        "scikitLearn": "1.7.2",
+        "source": "healthpipe.metrics",
+        "thresholdsSha256": "7235489a920371c68b6f74fdc6ddff2eac413de04d07c65469b054d3d6740471"
+      },
+      "observationKey": "encounter_id",
+      "operatingRule": "own frozen inclusive threshold",
+      "patients": 180,
+      "population": "Synthetic repeated encounters from the demonstration cohort",
+      "positiveClass": "admitted",
+      "positives": 229,
+      "rows": 542,
+      "target": "admission_30d",
+      "task": "binary",
+      "weights": "uniform per observation",
+      "window": [
+        "2020-01-27T00:00:00+00:00",
+        "2024-10-01T00:00:00+00:00"
+      ]
+    },
+    "card": {
+      "contentType": "text/html",
+      "generation": "af4ee9da6402e00201a3a4d4a1badb400a964913ef95d169b01eeef77c3fd8f5",
+      "kind": "card",
+      "path": "model_card.html",
+      "sha256": "af4ee9da6402e00201a3a4d4a1badb400a964913ef95d169b01eeef77c3fd8f5",
+      "size": 3401496,
+      "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/model_card.html"
+    },
+    "completion": {
+      "archive": "verified",
+      "canonicalCard": "verified",
+      "evaluation": "verified",
+      "notebook": "succeeded",
+      "renderer": "local",
+      "trainer": "succeeded",
+      "trainerTask": null
+    },
+    "config": {
+      "artifact_uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives",
+      "calibration": {
+        "method": "none"
+      },
+      "card": {
+        "intended_use": "Retrospective evaluation of admission_30d",
+        "limitations": "Synthetic exercise only. No clinical validity is established.",
+        "outcome_definition": "Generated binary indicator for admission in the 30-day prediction window",
+        "population": "Synthetic repeated encounters from the demonstration cohort",
+        "shap_background_rows": 16,
+        "shap_explain_rows": 32,
+        "shap_permutations": 3
+      },
+      "categorical_features": [
+        "modality"
+      ],
+      "ci": {
+        "confidence": 0.95,
+        "min_group_size": 10,
+        "resamples": 100
+      },
+      "class_order": [
+        "stable",
+        "admitted"
+      ],
+      "excluded_columns": [
+        "future_state",
+        "future_utilization"
+      ],
+      "feature_time": "feature_time",
+      "horizon_days": 30,
+      "index_time": "index_time",
+      "input_uri": "/private/tmp/wb-pass-DDYTD5/synthetic/prod/table.json",
+      "interval_alpha": null,
+      "label_time": "label_time",
+      "mape_min_abs_target": null,
+      "max_categories": 100,
+      "name": "prod",
+      "numeric_features": [
+        "age",
+        "marker",
+        "prior_contacts"
+      ],
+      "patient_id": "patient_id",
+      "positive_class": "admitted",
+      "project": "admission",
+      "resources": {
+        "cpu": 2,
+        "memory_gb": 8
+      },
+      "row_id": "encounter_id",
+      "schema_version": 1,
+      "search": {
+        "budget": 5,
+        "direction": "maximize",
+        "metric": "average_precision",
+        "space": {
+          "linear": {
+            "C": [
+              0.1,
+              1,
+              10
+            ],
+            "class_weight": [
+              null,
+              "balanced"
+            ]
+          }
+        }
+      },
+      "seed": 42,
+      "split": {
+        "as_of": null,
+        "assignment_uri": "/private/tmp/wb-pass-DDYTD5/synthetic/prod/binary-roles.parquet",
+        "cutoffs": [],
+        "embargo_days": 0,
+        "fractions": [
+          0.5,
+          0.15,
+          0.1,
+          0.1,
+          0.15
+        ],
+        "min_patients": 10,
+        "min_per_class": 5,
+        "min_rows": 30,
+        "strategy": "group"
+      },
+      "subgroup_columns": [
+        "facility",
+        "age_band"
+      ],
+      "target": "admission_30d",
+      "task": "binary",
+      "thresholds": {
+        "beta": 2,
+        "deployment": "best_f2",
+        "exact": true,
+        "fixed": 0.35,
+        "fn_cost": 4,
+        "fp_cost": 1,
+        "max_alert_rate": 0.25,
+        "min_confidence": 0,
+        "min_precision": 0.5,
+        "min_recall": 0.8,
+        "quantiles": [
+          0.1,
+          0.25,
+          0.5,
+          0.75,
+          0.9,
+          0.95,
+          0.99
+        ],
+        "step": 0.005
+      },
+      "variant": "baseline"
+    },
+    "configSha256": "01d289c07633d7fede8db69c44620de2267f02cf0c36f54111d09d56441867d9",
+    "configUri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/config/admission/prod/run-b065edb5-3f68-4811-b69a-5364f269874a.json",
+    "dataset": {
+      "contractVersion": "lifecycle-publication/v1",
+      "coverage": [
+        "2020-01-20T00:00:00Z",
+        "2024-10-23T00:00:00Z"
+      ],
+      "dataProject": "synthetic-local",
+      "definition": "Generated binary indicator for admission in the 30-day prediction window",
+      "environment": "prod",
+      "features": [
+        "age",
+        "marker",
+        "prior_contacts",
+        "modality"
+      ],
+      "fingerprint": "dbb06f8171295deb55aefde567ce7351a1dd7e7165058ecdcd051536d49361e8",
+      "inputManifest": "/private/tmp/wb-pass-DDYTD5/synthetic/prod/binary.json",
+      "manifest": {
+        "generation": null,
+        "sha256": "255fa13f3f967b63b71efb5090f739ee09cbfbf70d47ab431439fdaf621f233f",
+        "size": 320,
+        "uri": "/private/tmp/wb-pass-DDYTD5/synthetic/prod/table.json"
+      },
+      "manifestSha256": "c5f07ab79e939461df352ff3f5211660ab03b39d5662c5a0e011e061a72ed2f0",
+      "owner": "Synthetic test publisher",
+      "rowKey": "encounter_id",
+      "rows": 3634,
+      "schema": {
+        "admission_30d": "object",
+        "age": "int64",
+        "age_band": "object",
+        "encounter_id": "object",
+        "facility": "object",
+        "feature_time": "datetime64[ns, UTC]",
+        "future_state": "object",
+        "future_utilization": "float64",
+        "index_time": "datetime64[ns, UTC]",
+        "label_time": "datetime64[ns, UTC]",
+        "marker": "float64",
+        "modality": "object",
+        "patient_id": "object",
+        "prior_contacts": "int64"
+      },
+      "sensitivity": "synthetic",
+      "shards": [
+        {
+          "generation": null,
+          "sha256": "3e362032e5f690f34cf059a56bc1d3fe1e44f44b27d9289cc57a2752fd9703c8",
+          "size": 98179,
+          "uri": "/private/tmp/wb-pass-DDYTD5/synthetic/prod/part-0.parquet"
+        },
+        {
+          "generation": null,
+          "sha256": "6c6857f65a168473d34cf6e142f6864e091dc19ccf2ecd34aa84d83669dc6cad",
+          "size": 98743,
+          "uri": "/private/tmp/wb-pass-DDYTD5/synthetic/prod/part-1.parquet"
+        }
+      ],
+      "split": "group",
+      "target": "admission_30d",
+      "task": "binary"
+    },
+    "dummy": {
+      "accuracy": 0.577490774907749,
+      "alert_count": 0,
+      "alert_rate": 0,
+      "average_precision": 0.4225092250922509,
+      "balanced_accuracy": 0.5,
+      "beta": 2,
+      "brier_score": 0.2443074269192224,
+      "expected_calibration_error": 0.017670515414831556,
+      "expected_cost": 1.6900369003690037,
+      "f1": 0,
+      "f2": 0,
+      "f_beta": 0,
+      "fn": 229,
+      "fp": 0,
+      "log_loss": 0.6817341041537801,
+      "mcc": null,
+      "net_benefit": 0,
+      "net_benefit_all": -0.1549815498154981,
+      "net_benefit_none": 0,
+      "npv": 0.577490774907749,
+      "precision": null,
+      "prevalence": 0.4225092250922509,
+      "recall": 0,
+      "roc_auc": 0.5,
+      "sample_count": 542,
+      "specificity": 1,
+      "threshold": 0.5,
+      "tn": 313,
+      "tp": 0
+    },
+    "environment": "prod",
+    "execution": [
+      {
+        "at": "2026-12-13T16:03:06.893808+00:00",
+        "step": "load_validate"
+      },
+      {
+        "at": "2026-12-13T16:03:07.022394+00:00",
+        "step": "split"
+      },
+      {
+        "at": "2026-12-13T16:03:07.604751+00:00",
+        "step": "baseline"
+      },
+      {
+        "at": "2026-12-13T16:03:07.789405+00:00",
+        "step": "optuna_search"
+      },
+      {
+        "at": "2026-12-13T16:03:08.055093+00:00",
+        "step": "calibration"
+      },
+      {
+        "at": "2026-12-13T16:03:08.321817+00:00",
+        "step": "choose_policy"
+      },
+      {
+        "at": "2026-12-13T16:03:08.776501+00:00",
+        "step": "evaluate_test"
+      },
+      {
+        "at": "2026-12-13T16:03:12.742702+00:00",
+        "step": "save_predictions"
+      },
+      {
+        "at": "2026-12-13T16:03:12.975383+00:00",
+        "step": "verify_bundle"
+      },
+      {
+        "at": "2026-12-13T16:03:13.545147+00:00",
+        "step": "notebook_execution"
+      },
+      {
+        "at": "2026-12-13T16:03:14.038269+00:00",
+        "step": "nbconvert"
+      }
+    ],
+    "finishedAt": "2026-12-13T16:03:14.052466+00:00",
+    "internal": {
+      "accuracy": 0.7564575645756457,
+      "alert_count": 177,
+      "alert_rate": 0.32656826568265684,
+      "average_precision": 0.7864931102466161,
+      "balanced_accuracy": 0.7352288739763104,
+      "beta": 2,
+      "brier_score": 0.1698012925456497,
+      "expected_calibration_error": 0.03299024552878596,
+      "expected_cost": 0.7527675276752768,
+      "f1": 0.6748768472906403,
+      "f2": 0.6267154620311071,
+      "f_beta": 0.6267154620311071,
+      "fn": 92,
+      "fp": 40,
+      "log_loss": 0.5123365350374534,
+      "mcc": 0.4955385775409291,
+      "net_benefit": 0.1789667896678967,
+      "net_benefit_all": -0.1549815498154981,
+      "net_benefit_none": 0,
+      "npv": 0.7479452054794521,
+      "precision": 0.7740112994350282,
+      "prevalence": 0.4225092250922509,
+      "recall": 0.5982532751091703,
+      "roc_auc": 0.8170333579809421,
+      "sample_count": 542,
+      "specificity": 0.8722044728434505,
+      "threshold": 0.5,
+      "tn": 273,
+      "tp": 137
+    },
+    "internalName": "Pipeline untuned linear baseline",
+    "internalPolicy": "inclusive 0.5",
+    "job": "local://synthetic-prod/us-central1/run-b065edb5-3f68-4811-b69a-5364f269874a",
+    "metrics": {
+      "accuracy": 0.6568265682656826,
+      "alert_count": 363,
+      "alert_rate": 0.6697416974169742,
+      "average_precision": 0.786522308346742,
+      "balanced_accuracy": 0.6876403867349359,
+      "beta": 2,
+      "brier_score": 0.1700554485983653,
+      "expected_calibration_error": 0.03602787087479975,
+      "expected_cost": 0.4870848708487085,
+      "f1": 0.6858108108108109,
+      "f2": 0.7935887412040656,
+      "f_beta": 0.7935887412040656,
+      "fn": 26,
+      "fp": 160,
+      "log_loss": 0.5129562338072967,
+      "mcc": 0.3941544162996863,
+      "net_benefit": 0.28382568842335465,
+      "net_benefit_all": 0.24505180740623192,
+      "net_benefit_none": 0,
+      "npv": 0.8547486033519553,
+      "precision": 0.559228650137741,
+      "prevalence": 0.4225092250922509,
+      "recall": 0.8864628820960698,
+      "roc_auc": 0.8170752124112336,
+      "sample_count": 542,
+      "specificity": 0.48881789137380194,
+      "threshold": 0.23505906686964878,
+      "tn": 153,
+      "tp": 203
+    },
+    "model": "admission",
+    "ok": true,
+    "operationId": "op-c7eb837e-1212-45d1-bd3a-9037c89182ae",
+    "parameters": {
+      "config_uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/config/admission/prod/run-b065edb5-3f68-4811-b69a-5364f269874a.json",
+      "run_id": "run-b065edb5-3f68-4811-b69a-5364f269874a"
+    },
+    "parity": true,
+    "producer": "healthpipe",
+    "requested": {
+      "budget": 5,
+      "featureSet": "all",
+      "resources": {
+        "cpu": 2,
+        "memory": 8
+      }
+    },
+    "runId": "run-b065edb5-3f68-4811-b69a-5364f269874a",
+    "runtime": {
+      "calibration": {
+        "method": "none",
+        "rows": 359,
+        "split": "calibration"
+      },
+      "classOrder": [
+        "stable",
+        "admitted"
+      ],
+      "commit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+      "dependencies": {
+        "google-cloud-storage": "3.18.0",
+        "joblib": "1.6.0",
+        "numpy": "2.3.5",
+        "pandas": "2.3.3",
+        "pyarrow": "23.0.1",
+        "scikit-learn": "1.7.2",
+        "scipy": "1.18.1",
+        "threadpoolctl": "3.8.0"
+      },
+      "estimator": {
+        "contentType": "application/octet-stream",
+        "generation": "448a6c32ee11a2e3df740e65143d01304a723a6ca348860465b4e9ca154978d0",
+        "kind": "estimator",
+        "path": "bundle/estimator.joblib",
+        "sha256": "448a6c32ee11a2e3df740e65143d01304a723a6ca348860465b4e9ca154978d0",
+        "size": 1831,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/bundle/estimator.joblib"
+      },
+      "expectedOutput": {
+        "contentType": "application/vnd.apache.parquet",
+        "generation": "bec8dc97d13b26c2d3c64a9ba5d0ea57e8179c95fb981b1fab6f01fd7ae985d9",
+        "kind": "fixture-output",
+        "path": "bundle/smoke-expected.parquet",
+        "sha256": "bec8dc97d13b26c2d3c64a9ba5d0ea57e8179c95fb981b1fab6f01fd7ae985d9",
+        "size": 2730,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/bundle/smoke-expected.parquet"
+      },
+      "features": {
+        "categorical": [
+          "modality"
+        ],
+        "extra_columns": "ignored",
+        "missing_categorical": "distinct missing token",
+        "missing_numeric": "train median; zero fallback for an entirely missing train column",
+        "numeric": [
+          "age",
+          "marker",
+          "prior_contacts"
+        ],
+        "unknown_categorical": "all zeros for that feature's one-hot block"
+      },
+      "fixture": {
+        "contentType": "application/vnd.apache.parquet",
+        "generation": "2c633b9da3a88db136fffa85f70fe77928e539e7d1f62b218d185b1307f4ea17",
+        "kind": "fixture-input",
+        "path": "bundle/smoke-input.parquet",
+        "sha256": "2c633b9da3a88db136fffa85f70fe77928e539e7d1f62b218d185b1307f4ea17",
+        "size": 2925,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/bundle/smoke-input.parquet"
+      },
+      "inputSchema": [
+        {
+          "dtype": "int64",
+          "name": "age",
+          "role": "numeric"
+        },
+        {
+          "dtype": "float64",
+          "name": "marker",
+          "role": "numeric"
+        },
+        {
+          "dtype": "int64",
+          "name": "prior_contacts",
+          "role": "numeric"
+        },
+        {
+          "dtype": "object",
+          "name": "modality",
+          "role": "categorical"
+        }
+      ],
+      "intervalRadius": null,
+      "loader": "healthpipe.predictor.Predictor.load",
+      "lockSha256": "71f28603c507b34491ca5a610f72a239fec481c93e1ff6650a621c4be8e231b3",
+      "manifest": {
+        "contentType": "application/json",
+        "generation": "4877871b786eddc3e6db4dd73716cb0cca81ba38d2bc3e9f057b5755048fb9c4",
+        "kind": "manifest",
+        "path": "bundle/manifest.json",
+        "sha256": "4877871b786eddc3e6db4dd73716cb0cca81ba38d2bc3e9f057b5755048fb9c4",
+        "size": 2330,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/bundle/manifest.json"
+      },
+      "outputSchema": [
+        {
+          "dtype": "float64",
+          "name": "proba_0"
+        },
+        {
+          "dtype": "float64",
+          "name": "proba_1"
+        },
+        {
+          "dtype": "object",
+          "name": "prediction"
+        }
+      ],
+      "policy": {
+        "constraints": {},
+        "direction": "max",
+        "feasible": true,
+        "name": "best_f2",
+        "objective": "f2",
+        "reason": null,
+        "selection_split": "threshold",
+        "threshold": 0.23505906686964878,
+        "tie_break": "largest numeric threshold"
+      },
+      "probabilityColumns": {
+        "proba_0": "stable",
+        "proba_1": "admitted"
+      },
+      "python": "3.12.7"
+    },
+    "schemaVersion": 1,
+    "selectedModel": {
+      "family": "linear",
+      "id": "7e804c78d48616f5220c67583b7ed8700b8082aa663e0ec73e50d8832ca49d8d",
+      "metric": "average_precision",
+      "parameters": {
+        "C": 0.1,
+        "class_weight": null,
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": null,
+        "max_iter": 1000,
+        "multi_class": "deprecated",
+        "n_jobs": null,
+        "penalty": "l2",
+        "random_state": 42,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "role": "Optuna",
+      "score": 0.7856245996382619,
+      "trial": 2
+    },
+    "split": {
+      "bridge": null,
+      "exclusions": {},
+      "id": "059e3b0a73a479ac4bec85eebd0254c020b586d536b03944537a15a3dd70992b",
+      "policy": {
+        "as_of": null,
+        "assignment_uri": "/private/tmp/wb-pass-DDYTD5/synthetic/prod/binary-roles.parquet",
+        "cutoffs": [],
+        "embargo_days": 0,
+        "fractions": [
+          0.5,
+          0.15,
+          0.1,
+          0.1,
+          0.15
+        ],
+        "min_patients": 10,
+        "min_per_class": 5,
+        "min_rows": 30,
+        "strategy": "group"
+      },
+      "returningPatients": "disjoint",
+      "roles": [
+        {
+          "meaning": "Fit preprocessing and candidate estimators",
+          "name": "train",
+          "patients": 600,
+          "rows": 1860,
+          "used": true
+        },
+        {
+          "meaning": "Score search trials and select the winner",
+          "name": "tune",
+          "patients": 180,
+          "rows": 530,
+          "used": true
+        },
+        {
+          "meaning": "Reserved, unused by this recipe",
+          "name": "calibration",
+          "patients": 120,
+          "rows": 359,
+          "used": false
+        },
+        {
+          "meaning": "Select binary policy or inspect multiclass one-vs-rest cutpoints",
+          "name": "threshold",
+          "patients": 120,
+          "rows": 343,
+          "used": true
+        },
+        {
+          "meaning": "Evaluate frozen model and policies",
+          "name": "test",
+          "patients": 180,
+          "rows": 542,
+          "used": true
+        }
+      ],
+      "strategy": "group",
+      "uri": "/private/tmp/wb-pass-DDYTD5/synthetic/prod/binary-roles.parquet"
+    },
+    "startedAt": "2026-12-13T16:03:05.050924+00:00",
+    "target": "admission_30d",
+    "task": "binary",
+    "template": {
+      "cache": false,
+      "commit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+      "entryPoint": "simple_classification",
+      "renderImage": "healthpipe/components/nbconvert:dev",
+      "rendererResources": {
+        "cpu": 1,
+        "memory": 2
+      },
+      "resources": {
+        "cpu": 2,
+        "memory": 8
+      },
+      "sdkVersion": "kfp-2.18.3",
+      "sha256": "6ee93b991cd2b8159b3aea63393b0312a31c661c164f67b12ed401f77f01aa47",
+      "task": "binary",
+      "trainImage": "healthpipe/pipelines/simple_classification/components/train:dev",
+      "trainerTask": "simple-classification-train",
+      "uri": "/private/tmp/wb-pass-DDYTD5/templates/e9c934af21907b18206f0ee5d3d16c499343d259b5f141a29e66954c8ba66ea6.yaml"
+    },
+    "trialSummary": {
+      "artifact": {
+        "contentType": "application/json",
+        "generation": "3cb008aaf22bfd0a24873bc41eeee7c7ddce4496d6adbc29ac266640fe12e294",
+        "kind": "trials",
+        "path": "trials.json",
+        "sha256": "3cb008aaf22bfd0a24873bc41eeee7c7ddce4496d6adbc29ac266640fe12e294",
+        "size": 6298,
+        "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/trials.json"
+      },
+      "completed": 7,
+      "failed": 0,
+      "requested": 5,
+      "total": 7,
+      "truncated": false
+    },
+    "trials": [
+      {
+        "direction": "maximize",
+        "family": "dummy",
+        "finished_at": "2026-12-13T16:03:07.598073+00:00",
+        "fit_split": "train",
+        "metric": "average_precision",
+        "optuna_trial": null,
+        "params": {},
+        "role": "comparator",
+        "score": 0.4226415094339623,
+        "selection_split": "tune",
+        "started_at": "2026-12-13T16:03:07.592734+00:00",
+        "status": "success",
+        "study": null,
+        "trial_id": 0
+      },
+      {
+        "direction": "maximize",
+        "family": "linear",
+        "finished_at": "2026-12-13T16:03:07.604482+00:00",
+        "fit_split": "train",
+        "metric": "average_precision",
+        "optuna_trial": null,
+        "params": {},
+        "role": "untuned baseline",
+        "score": 0.7855933792377874,
+        "selection_split": "tune",
+        "started_at": "2026-12-13T16:03:07.598359+00:00",
+        "status": "success",
+        "study": null,
+        "trial_id": 1
+      },
+      {
+        "direction": "maximize",
+        "family": "linear",
+        "finished_at": "2026-12-13T16:03:07.762659+00:00",
+        "fit_split": "train",
+        "metric": "average_precision",
+        "optuna_trial": 0,
+        "params": {
+          "C": 0.1,
+          "class_weight": null
+        },
+        "role": "Optuna",
+        "score": 0.7856245996382619,
+        "selection_split": "tune",
+        "started_at": "2026-12-13T16:03:07.755665+00:00",
+        "status": "success",
+        "study": "prod",
+        "trial_id": 2
+      },
+      {
+        "direction": "maximize",
+        "family": "linear",
+        "finished_at": "2026-12-13T16:03:07.769270+00:00",
+        "fit_split": "train",
+        "metric": "average_precision",
+        "optuna_trial": 1,
+        "params": {
+          "C": 1,
+          "class_weight": null
+        },
+        "role": "Optuna",
+        "score": 0.7855933792377874,
+        "selection_split": "tune",
+        "started_at": "2026-12-13T16:03:07.763556+00:00",
+        "status": "success",
+        "study": "prod",
+        "trial_id": 3
+      },
+      {
+        "direction": "maximize",
+        "family": "linear",
+        "finished_at": "2026-12-13T16:03:07.775770+00:00",
+        "fit_split": "train",
+        "metric": "average_precision",
+        "optuna_trial": 2,
+        "params": {
+          "C": 10,
+          "class_weight": "balanced"
+        },
+        "role": "Optuna",
+        "score": 0.7854624860048898,
+        "selection_split": "tune",
+        "started_at": "2026-12-13T16:03:07.769937+00:00",
+        "status": "success",
+        "study": "prod",
+        "trial_id": 4
+      },
+      {
+        "direction": "maximize",
+        "family": "linear",
+        "finished_at": "2026-12-13T16:03:07.782134+00:00",
+        "fit_split": "train",
+        "metric": "average_precision",
+        "optuna_trial": 3,
+        "params": {
+          "C": 0.1,
+          "class_weight": null
+        },
+        "role": "Optuna",
+        "score": 0.7856245996382619,
+        "selection_split": "tune",
+        "started_at": "2026-12-13T16:03:07.776775+00:00",
+        "status": "success",
+        "study": "prod",
+        "trial_id": 5
+      },
+      {
+        "direction": "maximize",
+        "family": "linear",
+        "finished_at": "2026-12-13T16:03:07.788312+00:00",
+        "fit_split": "train",
+        "metric": "average_precision",
+        "optuna_trial": 4,
+        "params": {
+          "C": 0.1,
+          "class_weight": null
+        },
+        "role": "Optuna",
+        "score": 0.7856245996382619,
+        "selection_split": "tune",
+        "started_at": "2026-12-13T16:03:07.783037+00:00",
+        "status": "success",
+        "study": "prod",
+        "trial_id": 6
+      }
+    ],
+    "uncertainty": {
+      "confidence": 0.95,
+      "method": "cluster percentile bootstrap, conditional on the fitted model and policy",
+      "metrics": {
+        "accuracy": {
+          "estimate": 0.6568265682656826,
+          "lower": 0.6091501774384344,
+          "upper": 0.702141352378995,
+          "valid_replicates": 100
+        },
+        "alert_rate": {
+          "estimate": 0.6697416974169742,
+          "lower": 0.6342129629629629,
+          "upper": 0.706735728647609,
+          "valid_replicates": 100
+        },
+        "average_precision": {
+          "estimate": 0.786522308346742,
+          "lower": 0.7322626540889179,
+          "upper": 0.8299256997315085,
+          "valid_replicates": 100
+        },
+        "balanced_accuracy": {
+          "estimate": 0.6876403867349359,
+          "lower": 0.6483182083887747,
+          "upper": 0.7242327380332836,
+          "valid_replicates": 100
+        },
+        "brier_score": {
+          "estimate": 0.1700554485983653,
+          "lower": 0.15593701066002522,
+          "upper": 0.1895020375074234,
+          "valid_replicates": 100
+        },
+        "expected_cost": {
+          "estimate": 0.4870848708487085,
+          "lower": 0.4051309683732774,
+          "upper": 0.5850091407678244,
+          "valid_replicates": 100
+        },
+        "f1": {
+          "estimate": 0.6858108108108109,
+          "lower": 0.6398110517334291,
+          "upper": 0.7385247183106456,
+          "valid_replicates": 100
+        },
+        "f2": {
+          "estimate": 0.7935887412040656,
+          "lower": 0.7477600311647838,
+          "upper": 0.8362359229725783,
+          "valid_replicates": 100
+        },
+        "f_beta": {
+          "estimate": 0.7935887412040656,
+          "lower": 0.7477600311647838,
+          "upper": 0.8362359229725783,
+          "valid_replicates": 100
+        },
+        "log_loss": {
+          "estimate": 0.5129562338072967,
+          "lower": 0.4792257787534993,
+          "upper": 0.560508543793288,
+          "valid_replicates": 100
+        },
+        "mcc": {
+          "estimate": 0.3941544162996863,
+          "lower": 0.3086196769689873,
+          "upper": 0.4706497550330806,
+          "valid_replicates": 100
+        },
+        "precision": {
+          "estimate": 0.559228650137741,
+          "lower": 0.505232566868605,
+          "upper": 0.6194813111515787,
+          "valid_replicates": 100
+        },
+        "prevalence": {
+          "estimate": 0.4225092250922509,
+          "lower": 0.3845027726432532,
+          "upper": 0.466069618740088,
+          "valid_replicates": 100
+        },
+        "recall": {
+          "estimate": 0.8864628820960698,
+          "lower": 0.839326550387597,
+          "upper": 0.920041582437848,
+          "valid_replicates": 100
+        },
+        "roc_auc": {
+          "estimate": 0.8170752124112336,
+          "lower": 0.7725100612369181,
+          "upper": 0.8476958566835867,
+          "valid_replicates": 100
+        },
+        "specificity": {
+          "estimate": 0.48881789137380194,
+          "lower": 0.4273102310231023,
+          "upper": 0.5405660289401059,
+          "valid_replicates": 100
+        }
+      },
+      "patients": 180,
+      "requested_replicates": 100,
+      "schema_version": 1,
+      "unit": "patient"
+    },
+    "undefinedReasons": {}
+  },
+  "card": {
+    "contentType": "text/html",
+    "generation": "af4ee9da6402e00201a3a4d4a1badb400a964913ef95d169b01eeef77c3fd8f5",
+    "kind": "card",
+    "path": "model_card.html",
+    "sha256": "af4ee9da6402e00201a3a4d4a1badb400a964913ef95d169b01eeef77c3fd8f5",
+    "size": 3401496,
+    "uri": "/private/tmp/wb-pass-DDYTD5/outputs/prod/shared/archives/admission/prod/runs/run-b065edb5-3f68-4811-b69a-5364f269874a/model_card.html"
+  },
+  "selectionDecision": {
+    "bindingRevision": 1,
+    "comparisons": [
+      {
+        "baseline": null,
+        "basisId": "b04953fdd034c188f8c4ad22786279aacd7692d8267f8765594d8e725e4f2e51",
+        "candidate": 0.8170752124112336,
+        "comparable": false,
+        "improvement": null,
+        "kind": "champion",
+        "outcome": "no baseline",
+        "rawDelta": null,
+        "reason": "No champion baseline on record.",
+        "relative": null
+      },
+      {
+        "baseline": null,
+        "basisId": "b04953fdd034c188f8c4ad22786279aacd7692d8267f8765594d8e725e4f2e51",
+        "candidate": 0.8170752124112336,
+        "comparable": false,
+        "improvement": null,
+        "kind": "previous",
+        "outcome": "no baseline",
+        "rawDelta": null,
+        "reason": "No previous baseline on record.",
+        "relative": null
+      },
+      {
+        "baseline": 0.8170333579809421,
+        "baselineId": "Pipeline untuned linear baseline",
+        "basisId": "b04953fdd034c188f8c4ad22786279aacd7692d8267f8765594d8e725e4f2e51",
+        "candidate": 0.8170752124112336,
+        "comparable": true,
+        "date": "2026-12-13T16:03:14.052466+00:00",
+        "improvement": 0.0000418544302915,
+        "kind": "internal",
+        "outcome": "improved but below margin",
+        "rawDelta": 0.0000418544302915,
+        "reason": "roc_auc improved but below margin against Pipeline untuned linear baseline. Required absolute improvement 0.005.",
+        "relative": 0.000051227321238059275
+      },
+      {
+        "baseline": 0.5,
+        "baselineId": "Pipeline dummy predictor",
+        "basisId": "b04953fdd034c188f8c4ad22786279aacd7692d8267f8765594d8e725e4f2e51",
+        "candidate": 0.8170752124112336,
+        "comparable": true,
+        "date": "2026-12-13T16:03:14.052466+00:00",
+        "improvement": 0.3170752124112336,
+        "kind": "dummy",
+        "outcome": "improved",
+        "rawDelta": 0.3170752124112336,
+        "reason": "roc_auc improved against Pipeline dummy predictor. Required absolute improvement 0.005.",
+        "relative": 0.6341504248224672
+      }
+    ],
+    "eligible": true,
+    "hash": "75b7c49694a74e24c3fe06e5bd00ef6500a37f451fee62b27eee7bbf9d97954a",
+    "incumbentRevision": 0,
+    "policy": {
+      "approvals": [
+        "training",
+        "acceptance",
+        "handoff"
+      ],
+      "approverRole": "approver",
+      "direction": "maximize",
+      "guardrails": [],
+      "margin": 0.005,
+      "metric": "roc_auc",
+      "minRows": 30,
+      "quality": 0.2,
+      "relative": false,
+      "requireCard": true,
+      "separateDuties": false
+    },
+    "reasons": []
+  },
+  "decision": {
+    "bindingRevision": 2,
+    "comparisons": [
+      {
+        "baseline": null,
+        "basisId": "b04953fdd034c188f8c4ad22786279aacd7692d8267f8765594d8e725e4f2e51",
+        "candidate": 0.8170752124112336,
+        "comparable": false,
+        "improvement": null,
+        "kind": "champion",
+        "outcome": "no baseline",
+        "rawDelta": null,
+        "reason": "No champion baseline on record.",
+        "relative": null
+      },
+      {
+        "baseline": null,
+        "basisId": "b04953fdd034c188f8c4ad22786279aacd7692d8267f8765594d8e725e4f2e51",
+        "candidate": 0.8170752124112336,
+        "comparable": false,
+        "improvement": null,
+        "kind": "previous",
+        "outcome": "no baseline",
+        "rawDelta": null,
+        "reason": "No previous baseline on record.",
+        "relative": null
+      },
+      {
+        "baseline": 0.8170333579809421,
+        "baselineId": "Pipeline untuned linear baseline",
+        "basisId": "b04953fdd034c188f8c4ad22786279aacd7692d8267f8765594d8e725e4f2e51",
+        "candidate": 0.8170752124112336,
+        "comparable": true,
+        "date": "2026-12-13T16:03:14.052466+00:00",
+        "improvement": 0.0000418544302915,
+        "kind": "internal",
+        "outcome": "improved but below margin",
+        "rawDelta": 0.0000418544302915,
+        "reason": "roc_auc improved but below margin against Pipeline untuned linear baseline. Required absolute improvement 0.007.",
+        "relative": 0.000051227321238059275
+      },
+      {
+        "baseline": 0.5,
+        "baselineId": "Pipeline dummy predictor",
+        "basisId": "b04953fdd034c188f8c4ad22786279aacd7692d8267f8765594d8e725e4f2e51",
+        "candidate": 0.8170752124112336,
+        "comparable": true,
+        "date": "2026-12-13T16:03:14.052466+00:00",
+        "improvement": 0.3170752124112336,
+        "kind": "dummy",
+        "outcome": "improved",
+        "rawDelta": 0.3170752124112336,
+        "reason": "roc_auc improved against Pipeline dummy predictor. Required absolute improvement 0.007.",
+        "relative": 0.6341504248224672
+      }
+    ],
+    "eligible": true,
+    "hash": "2e34903e6db9ece0ed8e572ebb2f30d7257cb4c66d495c42bd3d663a54d51fc5",
+    "incumbentRevision": 0,
+    "policy": {
+      "approvals": [
+        "training",
+        "acceptance",
+        "handoff"
+      ],
+      "approverRole": "approver",
+      "direction": "maximize",
+      "guardrails": [],
+      "margin": 0.007,
+      "metric": "roc_auc",
+      "minRows": 30,
+      "quality": 0.2,
+      "relative": false,
+      "requireCard": true,
+      "separateDuties": false
+    },
+    "reasons": []
+  },
+  "approvals": [
+    {
+      "actor": "local",
+      "approved": true,
+      "at": "2026-12-13T16:03:03.538Z",
+      "context": "af2cbf9dae4f2e36d21abcb793d060816847630bfb64ee9821a59d299d0c67e2",
+      "gate": "training",
+      "reason": "Synthetic policy review ✓",
+      "role": "administrator"
+    },
+    {
+      "actor": "local",
+      "approved": true,
+      "at": "2026-12-13T16:03:15.571Z",
+      "context": "75b7c49694a74e24c3fe06e5bd00ef6500a37f451fee62b27eee7bbf9d97954a",
+      "gate": "acceptance",
+      "reason": "Synthetic policy review ✓",
+      "role": "administrator"
+    },
+    {
+      "actor": "local",
+      "approved": true,
+      "at": "2026-12-13T16:03:15.596Z",
+      "context": "75b7c49694a74e24c3fe06e5bd00ef6500a37f451fee62b27eee7bbf9d97954a",
+      "gate": "handoff",
+      "reason": "Synthetic policy review ✓",
+      "role": "administrator"
+    },
+    {
+      "actor": "local",
+      "approved": true,
+      "at": "2026-12-13T16:03:18.600Z",
+      "context": "2e34903e6db9ece0ed8e572ebb2f30d7257cb4c66d495c42bd3d663a54d51fc5",
+      "gate": "handoff",
+      "reason": "Synthetic policy review ✓",
+      "role": "administrator"
+    }
+  ],
+  "champion": {
+    "actor": "local",
+    "at": "2026-12-13T16:03:15.586Z",
+    "environment": "prod",
+    "id": "admission--prod",
+    "model": "admission",
+    "revision": 1,
+    "runId": "run-b065edb5-3f68-4811-b69a-5364f269874a"
+  },
+  "digest": "08cf5563781e3a5a12af7ef1e64a5caf8e318b6e1a0f3c550e9ce6804cb64817"
+}

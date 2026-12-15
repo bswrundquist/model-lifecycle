@@ -1,0 +1,676 @@
+{
+  "title": "Model Lifecycle metric-check v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "exportType": {
+      "type": "string",
+      "const": "metric-check"
+    },
+    "id": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "producer": {
+          "type": "string",
+          "const": "model-lifecycle"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "producer",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "value": {
+      "type": "object",
+      "properties": {
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "checks": {
+          "type": "object",
+          "properties": {
+            "test": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "baseline": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "dummy": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "intervals": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "boundsReplayed": {
+              "type": "boolean"
+            },
+            "resamples": {
+              "$ref": "#/$defs/__schema1"
+            }
+          },
+          "required": [
+            "test",
+            "baseline",
+            "dummy",
+            "intervals",
+            "boundsReplayed",
+            "resamples"
+          ],
+          "additionalProperties": false
+        },
+        "testRows": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "selectionRows": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "selectionPatients": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "options": {
+          "maxItems": 16,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema2"
+          }
+        },
+        "runId": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "environment": {
+          "type": "string"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+        },
+        "task": {
+          "type": "string",
+          "enum": [
+            "binary",
+            "multiclass",
+            "regression"
+          ]
+        },
+        "splitId": {
+          "$ref": "#/$defs/__schema4"
+        },
+        "basisId": {
+          "$ref": "#/$defs/__schema4"
+        },
+        "modelVersion": {
+          "$ref": "#/$defs/__schema4"
+        },
+        "revision": {
+          "$ref": "#/$defs/__schema4"
+        },
+        "configuration": {
+          "$ref": "#/$defs/__schema4"
+        },
+        "selectionSplit": {
+          "type": "string",
+          "const": "threshold"
+        },
+        "evaluationSplit": {
+          "type": "string",
+          "const": "test"
+        },
+        "policy": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/__schema5"
+          }
+        },
+        "previewRule": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema6"
+            },
+            {
+              "$ref": "#/$defs/__schema7"
+            },
+            {
+              "$ref": "#/$defs/__schema10"
+            },
+            {
+              "$ref": "#/$defs/__schema12"
+            },
+            {
+              "$ref": "#/$defs/__schema13"
+            }
+          ]
+        },
+        "development": {
+          "type": "object",
+          "properties": {
+            "classOrder": {
+              "minItems": 2,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema14"
+              }
+            },
+            "positiveClass": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema14"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "rules": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "deployment": {
+                        "type": "string",
+                        "enum": [
+                          "best_f2",
+                          "best_f1",
+                          "best_balanced_accuracy",
+                          "best_mcc",
+                          "best_accuracy",
+                          "best_precision",
+                          "best_recall",
+                          "default_0_5"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "deployment"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "deployment": {
+                        "type": "string",
+                        "const": "fixed"
+                      },
+                      "fixed": {
+                        "$ref": "#/$defs/__schema11"
+                      }
+                    },
+                    "required": [
+                      "deployment",
+                      "fixed"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "$ref": "#/$defs/__schema6"
+                  },
+                  {
+                    "$ref": "#/$defs/__schema7"
+                  },
+                  {
+                    "$ref": "#/$defs/__schema10"
+                  },
+                  {
+                    "$ref": "#/$defs/__schema12"
+                  },
+                  {
+                    "$ref": "#/$defs/__schema13"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "min_confidence": {
+                        "$ref": "#/$defs/__schema11"
+                      }
+                    },
+                    "required": [
+                      "min_confidence"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "pricing": {
+              "type": "object",
+              "properties": {
+                "fp_cost": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "fn_cost": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "perRow": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "fp_cost",
+                "fn_cost",
+                "perRow"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "classOrder",
+            "positiveClass",
+            "rules"
+          ],
+          "additionalProperties": false
+        },
+        "finalMetrics": {
+          "type": "object",
+          "properties": {
+            "test": {
+              "$ref": "#/$defs/__schema3"
+            },
+            "baseline": {
+              "$ref": "#/$defs/__schema3"
+            },
+            "dummy": {
+              "$ref": "#/$defs/__schema3"
+            },
+            "definitions": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "undefinedReasons": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "test",
+            "baseline",
+            "dummy",
+            "definitions",
+            "undefinedReasons"
+          ],
+          "additionalProperties": false
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "uri": {
+                "type": "string"
+              },
+              "generation": {
+                "type": "string"
+              },
+              "sha256": {
+                "$ref": "#/$defs/__schema4"
+              }
+            },
+            "required": [
+              "path",
+              "uri",
+              "generation",
+              "sha256"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "ok",
+        "checks",
+        "testRows",
+        "selectionRows",
+        "selectionPatients",
+        "options",
+        "runId",
+        "model",
+        "environment",
+        "at",
+        "task",
+        "splitId",
+        "basisId",
+        "modelVersion",
+        "revision",
+        "configuration",
+        "selectionSplit",
+        "evaluationSplit",
+        "policy",
+        "finalMetrics",
+        "evidence"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "exportType",
+    "id",
+    "createdAt",
+    "provenance",
+    "value"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "__schema2": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "enum": [
+            "best_f2",
+            "best_f1",
+            "best_f_beta",
+            "best_accuracy",
+            "best_balanced_accuracy",
+            "best_mcc",
+            "best_precision",
+            "best_recall",
+            "min_cost",
+            "recall_at_min_precision",
+            "precision_at_min_recall",
+            "recall_at_max_alert_rate",
+            "default_0_5",
+            "fixed",
+            "preview",
+            "argmax"
+          ]
+        },
+        "cutoff": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1.0000000000000002
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "selected": {
+          "type": "boolean"
+        },
+        "metrics": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema3"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "cutoff",
+        "selected",
+        "metrics"
+      ],
+      "additionalProperties": false
+    },
+    "__schema3": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+      },
+      "additionalProperties": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "__schema4": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "__schema5": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema5"
+          }
+        },
+        {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/__schema5"
+          }
+        }
+      ]
+    },
+    "__schema6": {
+      "type": "object",
+      "properties": {
+        "deployment": {
+          "type": "string",
+          "const": "best_f_beta"
+        },
+        "beta": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "deployment",
+        "beta"
+      ],
+      "additionalProperties": false
+    },
+    "__schema7": {
+      "type": "object",
+      "properties": {
+        "deployment": {
+          "$ref": "#/$defs/__schema8"
+        },
+        "fp_cost": {
+          "$ref": "#/$defs/__schema9"
+        },
+        "fn_cost": {
+          "$ref": "#/$defs/__schema9"
+        }
+      },
+      "required": [
+        "deployment",
+        "fp_cost",
+        "fn_cost"
+      ],
+      "additionalProperties": false
+    },
+    "__schema8": {
+      "type": "string",
+      "const": "min_cost"
+    },
+    "__schema9": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "__schema10": {
+      "type": "object",
+      "properties": {
+        "deployment": {
+          "type": "string",
+          "const": "recall_at_min_precision"
+        },
+        "min_precision": {
+          "$ref": "#/$defs/__schema11"
+        }
+      },
+      "required": [
+        "deployment",
+        "min_precision"
+      ],
+      "additionalProperties": false
+    },
+    "__schema11": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "__schema12": {
+      "type": "object",
+      "properties": {
+        "deployment": {
+          "type": "string",
+          "const": "precision_at_min_recall"
+        },
+        "min_recall": {
+          "$ref": "#/$defs/__schema11"
+        }
+      },
+      "required": [
+        "deployment",
+        "min_recall"
+      ],
+      "additionalProperties": false
+    },
+    "__schema13": {
+      "type": "object",
+      "properties": {
+        "deployment": {
+          "type": "string",
+          "const": "recall_at_max_alert_rate"
+        },
+        "max_alert_rate": {
+          "$ref": "#/$defs/__schema11"
+        }
+      },
+      "required": [
+        "deployment",
+        "max_alert_rate"
+      ],
+      "additionalProperties": false
+    },
+    "__schema14": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        {
+          "type": "boolean"
+        }
+      ]
+    }
+  }
+}

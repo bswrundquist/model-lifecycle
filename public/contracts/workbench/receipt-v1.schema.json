@@ -1,0 +1,476 @@
+{
+  "title": "Model Lifecycle receipt v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "model": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "environment": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "runId": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "operationId": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "adapter": {
+      "type": "string",
+      "enum": [
+        "healthpipe-v1",
+        "legacy-v1"
+      ]
+    },
+    "producer": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "attempt": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "job": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "task": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "target": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "archiveUri": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "configUri": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "configSha256": {
+      "$ref": "#/$defs/__schema1"
+    },
+    "template": {
+      "type": "object",
+      "properties": {
+        "sha256": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "uri": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "entryPoint": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "cache": {
+          "type": "boolean",
+          "const": false
+        }
+      },
+      "required": [
+        "sha256",
+        "uri",
+        "commit",
+        "entryPoint",
+        "cache"
+      ],
+      "additionalProperties": {}
+    },
+    "config": {
+      "$ref": "#/$defs/__schema2"
+    },
+    "dataset": {
+      "$ref": "#/$defs/__schema2"
+    },
+    "split": {
+      "$ref": "#/$defs/__schema2"
+    },
+    "basis": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "rows": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "patients": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "positives": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "task": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "target": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "id",
+        "rows",
+        "patients",
+        "task",
+        "target"
+      ],
+      "additionalProperties": {}
+    },
+    "metrics": {
+      "$ref": "#/$defs/__schema4"
+    },
+    "internal": {
+      "$ref": "#/$defs/__schema4"
+    },
+    "dummy": {
+      "$ref": "#/$defs/__schema4"
+    },
+    "selectedModel": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "family": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "id",
+        "family"
+      ],
+      "additionalProperties": {}
+    },
+    "runtime": {
+      "type": "object",
+      "properties": {
+        "inputSchema": {
+          "$ref": "#/$defs/__schema5"
+        },
+        "outputSchema": {
+          "$ref": "#/$defs/__schema6"
+        },
+        "fixture": {
+          "$ref": "#/$defs/__schema7"
+        },
+        "expectedOutput": {
+          "$ref": "#/$defs/__schema8"
+        }
+      },
+      "required": [
+        "inputSchema",
+        "outputSchema",
+        "fixture",
+        "expectedOutput"
+      ],
+      "additionalProperties": {}
+    },
+    "parity": {
+      "type": "boolean",
+      "const": true
+    },
+    "startedAt": {
+      "$ref": "#/$defs/__schema9"
+    },
+    "finishedAt": {
+      "$ref": "#/$defs/__schema9"
+    },
+    "card": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/__schema10"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "artifacts": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema10"
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "model",
+    "environment",
+    "runId",
+    "operationId",
+    "adapter",
+    "producer",
+    "attempt",
+    "job",
+    "task",
+    "target",
+    "archiveUri",
+    "configUri",
+    "configSha256",
+    "template",
+    "config",
+    "dataset",
+    "split",
+    "basis",
+    "metrics",
+    "internal",
+    "selectedModel",
+    "runtime",
+    "parity",
+    "startedAt",
+    "finishedAt",
+    "card",
+    "artifacts"
+  ],
+  "additionalProperties": {},
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema1": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "__schema2": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/__schema3"
+      }
+    },
+    "__schema3": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema3"
+          }
+        },
+        {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/__schema3"
+          }
+        }
+      ]
+    },
+    "__schema4": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/__schema0"
+      },
+      "additionalProperties": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "__schema5": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema5"
+          }
+        },
+        {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/__schema5"
+          }
+        }
+      ]
+    },
+    "__schema6": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema6"
+          }
+        },
+        {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/__schema6"
+          }
+        }
+      ]
+    },
+    "__schema7": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema7"
+          }
+        },
+        {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/__schema7"
+          }
+        }
+      ]
+    },
+    "__schema8": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema8"
+          }
+        },
+        {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/__schema8"
+          }
+        }
+      ]
+    },
+    "__schema9": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+    },
+    "__schema10": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "path": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "uri": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "generation": {
+          "type": "string",
+          "pattern": "^([1-9][0-9]*|[0-9a-f]{64})$"
+        },
+        "sha256": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "contentType": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "kind",
+        "path",
+        "uri",
+        "generation",
+        "sha256",
+        "size",
+        "contentType"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

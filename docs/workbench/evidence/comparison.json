@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "exportType": "comparison",
+  "id": "run-cfe14d7c-d263-4c97-b587-299d8812d397",
+  "createdAt": "2026-12-13T16:04:53.288Z",
+  "provenance": {
+    "producer": "model-lifecycle",
+    "revision": "52dd57ac08f70104e29c96e38619f7b512093f9e49c4cd92ce4d760b90d09dd2"
+  },
+  "value": {
+    "bindingRevision": 1,
+    "comparisons": [
+      {
+        "baseline": null,
+        "basisId": "c639074f647c4a712e13d8b3eb2e7a2b4891cd87ce67965f0873305a4d09ca16",
+        "candidate": 0.7843480103852065,
+        "comparable": false,
+        "improvement": null,
+        "kind": "champion",
+        "outcome": "no baseline",
+        "rawDelta": null,
+        "reason": "No champion baseline on record.",
+        "relative": null
+      },
+      {
+        "baseline": null,
+        "basisId": "c639074f647c4a712e13d8b3eb2e7a2b4891cd87ce67965f0873305a4d09ca16",
+        "candidate": 0.7843480103852065,
+        "comparable": false,
+        "improvement": null,
+        "kind": "previous",
+        "outcome": "no baseline",
+        "rawDelta": null,
+        "reason": "No previous baseline on record.",
+        "relative": null
+      },
+      {
+        "baseline": 0.7841625602712871,
+        "baselineId": "Pipeline untuned linear baseline",
+        "basisId": "c639074f647c4a712e13d8b3eb2e7a2b4891cd87ce67965f0873305a4d09ca16",
+        "candidate": 0.7843480103852065,
+        "comparable": true,
+        "date": "2026-12-13T16:02:58.544123+00:00",
+        "improvement": 0.0001854501139194,
+        "kind": "internal",
+        "outcome": "improved but below margin",
+        "rawDelta": 0.0001854501139194,
+        "reason": "roc_auc improved but below margin against Pipeline untuned linear baseline. Required absolute improvement 0.005.",
+        "relative": 0.00023649447616479178
+      },
+      {
+        "baseline": 0.5,
+        "baselineId": "Pipeline dummy predictor",
+        "basisId": "c639074f647c4a712e13d8b3eb2e7a2b4891cd87ce67965f0873305a4d09ca16",
+        "candidate": 0.7843480103852065,
+        "comparable": true,
+        "date": "2026-12-13T16:02:58.544123+00:00",
+        "improvement": 0.2843480103852065,
+        "kind": "dummy",
+        "outcome": "improved",
+        "rawDelta": 0.2843480103852065,
+        "reason": "roc_auc improved against Pipeline dummy predictor. Required absolute improvement 0.005.",
+        "relative": 0.568696020770413
+      }
+    ],
+    "eligible": true,
+    "hash": "52dd57ac08f70104e29c96e38619f7b512093f9e49c4cd92ce4d760b90d09dd2",
+    "incumbentRevision": 0,
+    "policy": {
+      "approvals": [
+        "acceptance"
+      ],
+      "approverRole": "approver",
+      "direction": "maximize",
+      "guardrails": [],
+      "margin": 0.005,
+      "metric": "roc_auc",
+      "minRows": 30,
+      "quality": 0.2,
+      "relative": false,
+      "requireCard": true,
+      "separateDuties": false
+    },
+    "reasons": []
+  }
+}

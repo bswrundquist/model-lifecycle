@@ -1,0 +1,212 @@
+{
+  "title": "Model Lifecycle decision v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "hash": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "eligible": {
+      "type": "boolean"
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "metric": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "direction": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "quality": {
+          "$ref": "#/$defs/__schema3"
+        },
+        "margin": {
+          "type": "number",
+          "minimum": 0
+        },
+        "relative": {
+          "type": "boolean"
+        },
+        "guardrails": {
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema4"
+          }
+        },
+        "minRows": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "requireCard": {
+          "type": "boolean"
+        },
+        "approvals": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "training",
+              "acceptance",
+              "handoff"
+            ]
+          }
+        },
+        "approverRole": {
+          "type": "string",
+          "enum": [
+            "approver",
+            "administrator",
+            "contributor"
+          ]
+        },
+        "separateDuties": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "metric",
+        "direction",
+        "quality",
+        "margin",
+        "relative",
+        "guardrails",
+        "minRows",
+        "requireCard",
+        "approvals",
+        "approverRole",
+        "separateDuties"
+      ],
+      "additionalProperties": false
+    },
+    "incumbentRevision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema5"
+      }
+    },
+    "comparisons": {
+      "minItems": 3,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema6"
+      }
+    }
+  },
+  "required": [
+    "hash",
+    "eligible",
+    "policy",
+    "incumbentRevision",
+    "reasons",
+    "comparisons"
+  ],
+  "additionalProperties": {},
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "__schema1": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "__schema2": {
+      "type": "string",
+      "enum": [
+        "maximize",
+        "minimize"
+      ]
+    },
+    "__schema3": {
+      "type": "number"
+    },
+    "__schema4": {
+      "type": "object",
+      "properties": {
+        "metric": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "direction": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "quality": {
+          "$ref": "#/$defs/__schema3"
+        }
+      },
+      "required": [
+        "metric",
+        "direction",
+        "quality"
+      ],
+      "additionalProperties": false
+    },
+    "__schema5": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema6": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "champion",
+            "previous",
+            "internal",
+            "dummy"
+          ]
+        },
+        "candidate": {
+          "$ref": "#/$defs/__schema7"
+        },
+        "baseline": {
+          "$ref": "#/$defs/__schema7"
+        },
+        "improvement": {
+          "$ref": "#/$defs/__schema7"
+        },
+        "rawDelta": {
+          "$ref": "#/$defs/__schema7"
+        },
+        "relative": {
+          "$ref": "#/$defs/__schema7"
+        },
+        "comparable": {
+          "type": "boolean"
+        },
+        "outcome": {
+          "$ref": "#/$defs/__schema5"
+        },
+        "basisId": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "kind",
+        "candidate",
+        "baseline",
+        "improvement",
+        "rawDelta",
+        "relative",
+        "comparable",
+        "outcome",
+        "basisId"
+      ],
+      "additionalProperties": {}
+    },
+    "__schema7": {
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "title": "Model Lifecycle artifact v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "path": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "uri": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "generation": {
+      "type": "string",
+      "pattern": "^([1-9][0-9]*|[0-9a-f]{64})$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "size": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "contentType": {
+      "$ref": "#/$defs/__schema0"
+    }
+  },
+  "required": [
+    "kind",
+    "path",
+    "uri",
+    "generation",
+    "sha256",
+    "size",
+    "contentType"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
