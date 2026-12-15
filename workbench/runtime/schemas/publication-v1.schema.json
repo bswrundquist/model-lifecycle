@@ -1,0 +1,403 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:model-lifecycle:publication-v1",
+  "$defs": {
+    "DataFields": {
+      "additionalProperties": false,
+      "properties": {
+        "task": {
+          "enum": [
+            "binary",
+            "multiclass",
+            "regression"
+          ],
+          "title": "Task",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        },
+        "class_order": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          },
+          "title": "Class Order",
+          "type": "array"
+        },
+        "positive_class": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Positive Class"
+        },
+        "patient_id": {
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,127}$",
+          "title": "Patient Id",
+          "type": "string"
+        },
+        "row_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Row Id"
+        },
+        "index_time": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Index Time"
+        },
+        "feature_time": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Feature Time"
+        },
+        "label_time": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label Time"
+        },
+        "horizon_days": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Horizon Days"
+        },
+        "numeric_features": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Numeric Features",
+          "type": "array"
+        },
+        "categorical_features": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Categorical Features",
+          "type": "array"
+        },
+        "excluded_columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Excluded Columns",
+          "type": "array"
+        },
+        "subgroup_columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Subgroup Columns",
+          "type": "array"
+        },
+        "split": {
+          "$ref": "#/$defs/Split"
+        }
+      },
+      "required": [
+        "task",
+        "target",
+        "patient_id",
+        "numeric_features",
+        "categorical_features",
+        "split"
+      ],
+      "title": "DataFields",
+      "type": "object"
+    },
+    "Split": {
+      "additionalProperties": false,
+      "properties": {
+        "strategy": {
+          "default": "group",
+          "enum": [
+            "group",
+            "temporal",
+            "group_temporal"
+          ],
+          "title": "Strategy",
+          "type": "string"
+        },
+        "fractions": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Fractions",
+          "type": "array"
+        },
+        "cutoffs": {
+          "items": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "title": "Cutoffs",
+          "type": "array"
+        },
+        "embargo_days": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Embargo Days",
+          "type": "integer"
+        },
+        "as_of": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "As Of"
+        },
+        "assignment_uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Assignment Uri"
+        },
+        "min_rows": {
+          "default": 15,
+          "minimum": 2,
+          "title": "Min Rows",
+          "type": "integer"
+        },
+        "min_per_class": {
+          "default": 3,
+          "minimum": 1,
+          "title": "Min Per Class",
+          "type": "integer"
+        },
+        "min_patients": {
+          "default": 5,
+          "minimum": 1,
+          "title": "Min Patients",
+          "type": "integer"
+        }
+      },
+      "title": "Split",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contractVersion": {
+      "const": "lifecycle-publication/v1",
+      "title": "Contractversion",
+      "type": "string"
+    },
+    "environment": {
+      "title": "Environment",
+      "type": "string"
+    },
+    "owner": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Owner",
+      "type": "string"
+    },
+    "sensitivity": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Sensitivity",
+      "type": "string"
+    },
+    "dataProject": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Dataproject",
+      "type": "string"
+    },
+    "approved": {
+      "title": "Approved",
+      "type": "boolean"
+    },
+    "rows": {
+      "exclusiveMinimum": 0,
+      "title": "Rows",
+      "type": "integer"
+    },
+    "fingerprint": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Fingerprint",
+      "type": "string"
+    },
+    "inputUri": {
+      "title": "Inputuri",
+      "type": "string"
+    },
+    "inputSha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Inputsha256",
+      "type": "string"
+    },
+    "assignmentSha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Assignmentsha256",
+      "type": "string"
+    },
+    "roles": {
+      "enum": [
+        "healthpipe-five",
+        "legacy-three"
+      ],
+      "title": "Roles",
+      "type": "string"
+    },
+    "config": {
+      "$ref": "#/$defs/DataFields"
+    },
+    "definition": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Definition",
+      "type": "string"
+    },
+    "population": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Population",
+      "type": "string"
+    },
+    "coverage": {
+      "anyOf": [
+        {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "format": "date-time",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Coverage"
+    },
+    "schema": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Schema",
+      "type": "object"
+    },
+    "featureSets": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Featuresets",
+      "type": "object"
+    },
+    "bridge": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Bridge"
+    }
+  },
+  "required": [
+    "contractVersion",
+    "environment",
+    "owner",
+    "sensitivity",
+    "dataProject",
+    "approved",
+    "rows",
+    "fingerprint",
+    "inputUri",
+    "inputSha256",
+    "assignmentSha256",
+    "roles",
+    "config",
+    "definition",
+    "population",
+    "coverage",
+    "schema"
+  ],
+  "title": "Publication",
+  "type": "object"
+}

@@ -1,0 +1,1700 @@
+{
+  "adapter": "healthpipe-v1",
+  "archiveUri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1",
+  "artifacts": [
+    {
+      "contentType": "application/json",
+      "generation": "54037408889b0db1089f0e77aaaa7469370dea81351fe678446db3ff54cc3535",
+      "kind": "state",
+      "path": "state.json",
+      "sha256": "54037408889b0db1089f0e77aaaa7469370dea81351fe678446db3ff54cc3535",
+      "size": 334,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/state.json"
+    },
+    {
+      "contentType": "application/json",
+      "generation": "03148a2b595b336e7a374a8f4ff2146f1472382ac17ae10d749001989229d0af",
+      "kind": "inventory",
+      "path": "inventory.json",
+      "sha256": "03148a2b595b336e7a374a8f4ff2146f1472382ac17ae10d749001989229d0af",
+      "size": 14526,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/inventory.json"
+    },
+    {
+      "contentType": "application/octet-stream",
+      "generation": "fb69ea5681b3d9a13d75152b495c51fd747050670304b5e3b56c62937df0e14a",
+      "kind": "bundle",
+      "path": "bundle/LICENSE",
+      "sha256": "fb69ea5681b3d9a13d75152b495c51fd747050670304b5e3b56c62937df0e14a",
+      "size": 1086,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/bundle/LICENSE"
+    },
+    {
+      "contentType": "application/octet-stream",
+      "generation": "9824d0177824a4455fbe39c392b293898c03839bc5c717d14aaead88f641df93",
+      "kind": "estimator",
+      "path": "bundle/estimator.joblib",
+      "sha256": "9824d0177824a4455fbe39c392b293898c03839bc5c717d14aaead88f641df93",
+      "size": 1837,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/bundle/estimator.joblib"
+    },
+    {
+      "contentType": "application/json",
+      "generation": "1fa601e1827481a20cd55fcfb434e41c73680277555fb7df6752fb456fbc308f",
+      "kind": "manifest",
+      "path": "bundle/manifest.json",
+      "sha256": "1fa601e1827481a20cd55fcfb434e41c73680277555fb7df6752fb456fbc308f",
+      "size": 2304,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/bundle/manifest.json"
+    },
+    {
+      "contentType": "text/x-python",
+      "generation": "307f64a1d68ab9b12bb59b1514216d5253c8ce108a8d273bdc420d16f1fcba8d",
+      "kind": "bundle",
+      "path": "bundle/predictor.py",
+      "sha256": "307f64a1d68ab9b12bb59b1514216d5253c8ce108a8d273bdc420d16f1fcba8d",
+      "size": 5974,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/bundle/predictor.py"
+    },
+    {
+      "contentType": "text/plain",
+      "generation": "6f815024c13bdc252b40c9f0020f0ba6b51b1e38eeefe5126c743c8dbbafdb9f",
+      "kind": "bundle",
+      "path": "bundle/requirements.txt",
+      "sha256": "6f815024c13bdc252b40c9f0020f0ba6b51b1e38eeefe5126c743c8dbbafdb9f",
+      "size": 141,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/bundle/requirements.txt"
+    },
+    {
+      "contentType": "application/vnd.apache.parquet",
+      "generation": "fbc1f154954e167a28c47312b5d881154e0d0c7f331c2c808477c1925835757c",
+      "kind": "fixture-output",
+      "path": "bundle/smoke-expected.parquet",
+      "sha256": "fbc1f154954e167a28c47312b5d881154e0d0c7f331c2c808477c1925835757c",
+      "size": 2730,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/bundle/smoke-expected.parquet"
+    },
+    {
+      "contentType": "application/vnd.apache.parquet",
+      "generation": "2c633b9da3a88db136fffa85f70fe77928e539e7d1f62b218d185b1307f4ea17",
+      "kind": "fixture-input",
+      "path": "bundle/smoke-input.parquet",
+      "sha256": "2c633b9da3a88db136fffa85f70fe77928e539e7d1f62b218d185b1307f4ea17",
+      "size": 2925,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/bundle/smoke-input.parquet"
+    },
+    {
+      "contentType": "application/json",
+      "generation": "8b851ee63df222d4424f55c75c60f1e99651f7d30f004363d1ed22fdf73edb09",
+      "kind": "bundle",
+      "path": "bundle/verification.json",
+      "sha256": "8b851ee63df222d4424f55c75c60f1e99651f7d30f004363d1ed22fdf73edb09",
+      "size": 144,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/bundle/verification.json"
+    },
+    {
+      "contentType": "application/json",
+      "generation": "0ce64dfa257217ac38aa87416d2e33cdc51312b65a094c4fd084a74c9539e3bd",
+      "kind": "payload",
+      "path": "calibration.json",
+      "sha256": "0ce64dfa257217ac38aa87416d2e33cdc51312b65a094c4fd084a74c9539e3bd",
+      "size": 86,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/calibration.json"
+    },
+    {
+      "contentType": "application/json",
+      "generation": "39e7ee8e46804b7412ef400da34329e79d79c989b7bf6cfb6f77537e5ec1f736",
+      "kind": "payload",
+      "path": "calibration_test.json",
+      "sha256": "39e7ee8e46804b7412ef400da34329e79d79c989b7bf6cfb6f77537e5ec1f736",
+      "size": 386,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/calibration_test.json"
+    },
+    {
+      "contentType": "application/json",
+      "generation": "1731fe65540f6dd661037bf668f30f35ab262cec3010719e4a8002ad5a4073dd",
+      "kind": "payload",
+      "path": "card_panels.json",
+      "sha256": "1731fe65540f6dd661037bf668f30f35ab262cec3010719e4a8002ad5a4073dd",
+      "size": 6986,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/card_panels.json"
+    },
+    {
+      "contentType": "application/json",
+      "generation": "7332f928fd89afb3ff6257a6832b93bb9d9c5aecfde351fcfbcb6795dd7d9b8d",
+      "kind": "payload",
+      "path": "card_summary.json",
+      "sha256": "7332f928fd89afb3ff6257a6832b93bb9d9c5aecfde351fcfbcb6795dd7d9b8d",
+      "size": 1123,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/card_summary.json"
+    },
+    {
+      "contentType": "application/json",
+      "generation": "d2446d1d141103fee03911e4fea2cd013398003371d4975d619044254e4c5c9c",
+      "kind": "payload",
+      "path": "comparator_policies.json",
+      "sha256": "d2446d1d141103fee03911e4fea2cd013398003371d4975d619044254e4c5c9c",
+      "size": 51424,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/comparator_policies.json"
+    },
+    {
+      "contentType": "application/octet-stream",
+      "generation": "748bf999a4008fae25fb1337e70803832742b19e4d0dbed51147494a309e5bed",
+      "kind": "payload",
+      "path": "config.original.yaml",
+      "sha256": "748bf999a4008fae25fb1337e70803832742b19e4d0dbed51147494a309e5bed",
+      "size": 1916,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/config.original.yaml"
+    },
+    {
+      "contentType": "application/json",
+      "generation": "15b136669357ddf53da47e8e4a8c3dc775c1ecaa69b2ef2b4836cbc7c7ce8305",
+      "kind": "configuration",
+      "path": "config.resolved.json",
+      "sha256": "15b136669357ddf53da47e8e4a8c3dc775c1ecaa69b2ef2b4836cbc7c7ce8305",
+      "size": 2562,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/config.resolved.json"
+    },
+    {
+      "contentType": "application/json",
+      "generation": "f9e9fd9bffb2dcf3455142f8c50571fc9b2197201be19185b5df526d4182d765",
+      "kind": "payload",
+      "path": "config.source.json",
+      "sha256": "f9e9fd9bffb2dcf3455142f8c50571fc9b2197201be19185b5df526d4182d765",
+      "size": 202,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/config.source.json"
+    },
+    {
+      "contentType": "application/json",
+      "generation": "c75fa5abd78c277793d67a0a715802ef86c914c0041b54b4163d8017487bbe3c",
+      "kind": "payload",
+      "path": "dataset.json",
+      "sha256": "c75fa5abd78c277793d67a0a715802ef86c914c0041b54b4163d8017487bbe3c",
+      "size": 250,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/dataset.json"
+    },
+    {
+      "contentType": "application/json",
+      "generation": "f2a1a8792541489162de52d5f453cbbe998c188699479674fbc04f3ccc36024a",
+      "kind": "payload",
+      "path": "environment.json",
+      "sha256": "f2a1a8792541489162de52d5f453cbbe998c188699479674fbc04f3ccc36024a",
+      "size": 4302,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/environment.json"
+    },
+    {
+      "contentType": "application/octet-stream",
+      "generation": "33674fddf42287359d370bae15d7146a39aa152c369edc1dae7ef01111638d20",
+      "kind": "payload",
+      "path": "events.jsonl",
+      "sha256": "33674fddf42287359d370bae15d7146a39aa152c369edc1dae7ef01111638d20",
+      "size": 5872,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/events.jsonl"
+    },
+    {
+      "contentType": "application/x-ipynb+json",
+      "generation": "e974021811b053e901533869086840f1c30c93db72972ce539dc26351a80182d",
+      "kind": "notebook",
+      "path": "executed.ipynb",
+      "sha256": "e974021811b053e901533869086840f1c30c93db72972ce539dc26351a80182d",
+      "size": 3264313,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/executed.ipynb"
+    },
+    {
+      "contentType": "application/json",
+      "generation": "247f24d2d5a5d4c0cb81f6dedece49808ff093dce4c02686fb6c995b620d9cd7",
+      "kind": "payload",
+      "path": "feature_importance.json",
+      "sha256": "247f24d2d5a5d4c0cb81f6dedece49808ff093dce4c02686fb6c995b620d9cd7",
+      "size": 607,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/feature_importance.json"
+    },
+    {
+      "contentType": "application/json",
+      "generation": "91512be541850487298fe1b1dad0edc4fb499ff16337ebb88d80e3aa6d545d20",
+      "kind": "schema",
+      "path": "feature_schema.json",
+      "sha256": "91512be541850487298fe1b1dad0edc4fb499ff16337ebb88d80e3aa6d545d20",
+      "size": 483,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/feature_schema.json"
+    },
+    {
+      "contentType": "image/png",
+      "generation": "3cf567555307cc5298b02e2ca765f3f2a08c1744a2aaac99c31472868ba0ebdf",
+      "kind": "payload",
+      "path": "figures/archive_footprint.png",
+      "sha256": "3cf567555307cc5298b02e2ca765f3f2a08c1744a2aaac99c31472868ba0ebdf",
+      "size": 31201,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/figures/archive_footprint.png"
+    },
+    {
+      "contentType": "image/png",
+      "generation": "b70100fc4f59e23e448139ab66576bb33c95cf8a5a4ff636293360928ea782c0",
+      "kind": "payload",
+      "path": "figures/binary_utility.png",
+      "sha256": "b70100fc4f59e23e448139ab66576bb33c95cf8a5a4ff636293360928ea782c0",
+      "size": 159279,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/figures/binary_utility.png"
+    },
+    {
+      "contentType": "image/png",
+      "generation": "fc0f5e186dd47ca3d06d9b6c1555591a88c732724becbdb5845500fff93516d3",
+      "kind": "payload",
+      "path": "figures/calibration_test.png",
+      "sha256": "fc0f5e186dd47ca3d06d9b6c1555591a88c732724becbdb5845500fff93516d3",
+      "size": 78346,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/figures/calibration_test.png"
+    },
+    {
+      "contentType": "image/png",
+      "generation": "cda3e530847aef2da57b1613d0bc8daf9e061ccc96df3a3eac87758b596b5fb8",
+      "kind": "payload",
+      "path": "figures/calibration_threshold.png",
+      "sha256": "cda3e530847aef2da57b1613d0bc8daf9e061ccc96df3a3eac87758b596b5fb8",
+      "size": 79842,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/figures/calibration_threshold.png"
+    },
+    {
+      "contentType": "image/png",
+      "generation": "94e63bb0929836c5685168307d5b83d3729fbf1d357a970ce19245cbc5c86db0",
+      "kind": "payload",
+      "path": "figures/class_errors.png",
+      "sha256": "94e63bb0929836c5685168307d5b83d3729fbf1d357a970ce19245cbc5c86db0",
+      "size": 61658,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/figures/class_errors.png"
+    },
+    {
+      "contentType": "image/png",
+      "generation": "a0ef08ebfd2f2f3e31f007157620a34be09b4992aaa05a19ae63fe8087ffd242",
+      "kind": "payload",
+      "path": "figures/classification_curves.png",
+      "sha256": "a0ef08ebfd2f2f3e31f007157620a34be09b4992aaa05a19ae63fe8087ffd242",
+      "size": 171088,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/figures/classification_curves.png"
+    },
+    {
+      "contentType": "image/png",
+      "generation": "dcbe90a7a57890c032baa8172b4eb6479a917d51565a960dfffeb2e092f1d813",
+      "kind": "payload",
+      "path": "figures/cohort_stability.png",
+      "sha256": "dcbe90a7a57890c032baa8172b4eb6479a917d51565a960dfffeb2e092f1d813",
+      "size": 85876,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/figures/cohort_stability.png"
+    },
+    {
+      "contentType": "image/png",
+      "generation": "6fc0e1f88bb6781036e600687b203c3a06f6aeaf58fb5a362b40161813b69e40",
+      "kind": "payload",
+      "path": "figures/confusion_comparison.png",
+      "sha256": "6fc0e1f88bb6781036e600687b203c3a06f6aeaf58fb5a362b40161813b69e40",
+      "size": 54615,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/figures/confusion_comparison.png"
+    },
+    {
+      "contentType": "image/png",
+      "generation": "d5345d0f887e55958f6f7b5fa7b2b3c60a1725eecb3f960f9f95e3cc86b44291",
+      "kind": "payload",
+      "path": "figures/confusion_matrix.png",
+      "sha256": "d5345d0f887e55958f6f7b5fa7b2b3c60a1725eecb3f960f9f95e3cc86b44291",
+      "size": 78026,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/figures/confusion_matrix.png"
+    },
+    {
+      "contentType": "image/png",
+      "generation": "e092fac114fd1ab32c53415e19d305ddfb1a6a86e2495bffc2f3deb7c54b44e3",
+      "kind": "payload",
+      "path": "figures/feature_distributions.png",
+      "sha256": "e092fac114fd1ab32c53415e19d305ddfb1a6a86e2495bffc2f3deb7c54b44e3",
+      "size": 76329,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/figures/feature_distributions.png"
+    },
+    {
+      "contentType": "image/png",
+      "generation": "2f285a4ebcef348aa1aa4423299f5341f3551897db42187bd1dcd5ada557d279",
+      "kind": "payload",
+      "path": "figures/frozen_policy_comparison.png",
+      "sha256": "2f285a4ebcef348aa1aa4423299f5341f3551897db42187bd1dcd5ada557d279",
+      "size": 53834,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/figures/frozen_policy_comparison.png"
+    },
+    {
+      "contentType": "image/png",
+      "generation": "5c1c27ba23c5b7ba710f5f94627410c8d59de76f230e16d1b8d2d11af0f9d1cc",
+      "kind": "payload",
+      "path": "figures/inference_check.png",
+      "sha256": "5c1c27ba23c5b7ba710f5f94627410c8d59de76f230e16d1b8d2d11af0f9d1cc",
+      "size": 69047,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/figures/inference_check.png"
+    },
+    {
+      "contentType": "image/png",
+      "generation": "60b255e102c1df4af92a4c8d2b3d5c83d9eea062fe874a24c86d3e3b76619c8f",
+      "kind": "payload",
+      "path": "figures/model_discrimination.png",
+      "sha256": "60b255e102c1df4af92a4c8d2b3d5c83d9eea062fe874a24c86d3e3b76619c8f",
+      "size": 83222,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/figures/model_discrimination.png"
+    },
+    {
+      "contentType": "image/png",
+      "generation": "c33335c52bff0f169ed2eee694c6bb911fdc5eea2c449ab57ce6675c592bae32",
+      "kind": "payload",
+      "path": "figures/observation_time.png",
+      "sha256": "c33335c52bff0f169ed2eee694c6bb911fdc5eea2c449ab57ce6675c592bae32",
+      "size": 54054,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/figures/observation_time.png"
+    },
+    {
+      "contentType": "image/png",
+      "generation": "95bca6ce911f765d7ef0616b348f3a167dfd07a53adc2d2bbef6998ff20ba243",
+      "kind": "payload",
+      "path": "figures/paired_baseline.png",
+      "sha256": "95bca6ce911f765d7ef0616b348f3a167dfd07a53adc2d2bbef6998ff20ba243",
+      "size": 49674,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/figures/paired_baseline.png"
+    },
+    {
+      "contentType": "image/png",
+      "generation": "91f0506b9363aa6c519a893c7666c42a53a7ff813aea77840acb0fe857d4f6dd",
+      "kind": "payload",
+      "path": "figures/permutation_importance.png",
+      "sha256": "91f0506b9363aa6c519a893c7666c42a53a7ff813aea77840acb0fe857d4f6dd",
+      "size": 29116,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/figures/permutation_importance.png"
+    },
+    {
+      "contentType": "image/png",
+      "generation": "25311d68306ccb6f89edea1754ab7ca0bd5253bc13eb273b651f74629b604847",
+      "kind": "payload",
+      "path": "figures/policy_curves.png",
+      "sha256": "25311d68306ccb6f89edea1754ab7ca0bd5253bc13eb273b651f74629b604847",
+      "size": 127198,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/figures/policy_curves.png"
+    },
+    {
+      "contentType": "image/png",
+      "generation": "98475d8fc634635b9fbe47b4d2bdf6f05fbcd904512ab6077630d9cfde6936d4",
+      "kind": "payload",
+      "path": "figures/prediction_export.png",
+      "sha256": "98475d8fc634635b9fbe47b4d2bdf6f05fbcd904512ab6077630d9cfde6936d4",
+      "size": 58287,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/figures/prediction_export.png"
+    },
+    {
+      "contentType": "image/png",
+      "generation": "117227fcc28cdc5b5c6d39a41c95891029e8b45f65ae0e5a357126f2c806dfe2",
+      "kind": "payload",
+      "path": "figures/search_depth.png",
+      "sha256": "117227fcc28cdc5b5c6d39a41c95891029e8b45f65ae0e5a357126f2c806dfe2",
+      "size": 60448,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/figures/search_depth.png"
+    },
+    {
+      "contentType": "image/png",
+      "generation": "3948c03d372c56408362caeb15dd12684bd9443edd62abd968b2901a304c8027",
+      "kind": "payload",
+      "path": "figures/shap_global.png",
+      "sha256": "3948c03d372c56408362caeb15dd12684bd9443edd62abd968b2901a304c8027",
+      "size": 47522,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/figures/shap_global.png"
+    },
+    {
+      "contentType": "image/png",
+      "generation": "053e32161adf65266621b53f198269f0e4fbceef16139778bbdd74fb8a09c24b",
+      "kind": "payload",
+      "path": "figures/shap_local.png",
+      "sha256": "053e32161adf65266621b53f198269f0e4fbceef16139778bbdd74fb8a09c24b",
+      "size": 38692,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/figures/shap_local.png"
+    },
+    {
+      "contentType": "image/png",
+      "generation": "8bc512fae5abe39f911f23105d1531753a97ce100982c155b736db92f2630ba5",
+      "kind": "payload",
+      "path": "figures/split_profile.png",
+      "sha256": "8bc512fae5abe39f911f23105d1531753a97ce100982c155b736db92f2630ba5",
+      "size": 60398,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/figures/split_profile.png"
+    },
+    {
+      "contentType": "image/png",
+      "generation": "f6e9ec729f0c56a82ac7313ec0119ff0e2ae51d43deb007c51741ee5aac0e94d",
+      "kind": "payload",
+      "path": "figures/study_population.png",
+      "sha256": "f6e9ec729f0c56a82ac7313ec0119ff0e2ae51d43deb007c51741ee5aac0e94d",
+      "size": 49409,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/figures/study_population.png"
+    },
+    {
+      "contentType": "image/png",
+      "generation": "f9ab490e70a46ded51883a105401db3b70cc318e4224faf13c3c5df76d7a56d3",
+      "kind": "payload",
+      "path": "figures/test_comparison.png",
+      "sha256": "f9ab490e70a46ded51883a105401db3b70cc318e4224faf13c3c5df76d7a56d3",
+      "size": 85775,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/figures/test_comparison.png"
+    },
+    {
+      "contentType": "image/png",
+      "generation": "a395b78684e24d5ead065cc54578f79a27ea2f57c39bd54d096b8f13815cba9a",
+      "kind": "payload",
+      "path": "figures/threshold_tradeoffs.png",
+      "sha256": "a395b78684e24d5ead065cc54578f79a27ea2f57c39bd54d096b8f13815cba9a",
+      "size": 303057,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/figures/threshold_tradeoffs.png"
+    },
+    {
+      "contentType": "image/png",
+      "generation": "cda77b9ab7dee5b7429eaccecc5dab0a0e2d4b0adccf7117f7374e5375c72336",
+      "kind": "payload",
+      "path": "figures/training_associations.png",
+      "sha256": "cda77b9ab7dee5b7429eaccecc5dab0a0e2d4b0adccf7117f7374e5375c72336",
+      "size": 70473,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/figures/training_associations.png"
+    },
+    {
+      "contentType": "image/png",
+      "generation": "3f61219bf5a15096f5aac299e84359b0d855e60bed81501f88e3556ee5e9ca85",
+      "kind": "payload",
+      "path": "figures/training_overview.png",
+      "sha256": "3f61219bf5a15096f5aac299e84359b0d855e60bed81501f88e3556ee5e9ca85",
+      "size": 92349,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/figures/training_overview.png"
+    },
+    {
+      "contentType": "image/png",
+      "generation": "41c592c1f71a3042f7a2546d2a81ea70ebc0db4a6b913328d1108a0baf6aede3",
+      "kind": "payload",
+      "path": "figures/tuning_scores.png",
+      "sha256": "41c592c1f71a3042f7a2546d2a81ea70ebc0db4a6b913328d1108a0baf6aede3",
+      "size": 93848,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/figures/tuning_scores.png"
+    },
+    {
+      "contentType": "image/png",
+      "generation": "695a6853a602fae81676e47c22d14dfc756d487d7128fc0cbba01d99aee35cba",
+      "kind": "payload",
+      "path": "figures/untuned_baseline.png",
+      "sha256": "695a6853a602fae81676e47c22d14dfc756d487d7128fc0cbba01d99aee35cba",
+      "size": 76285,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/figures/untuned_baseline.png"
+    },
+    {
+      "contentType": "application/json",
+      "generation": "1104e78570b2566edf4a10250a89457c78f104663b3ba13e4fedeacdb60b9c3d",
+      "kind": "metrics",
+      "path": "metrics.json",
+      "sha256": "1104e78570b2566edf4a10250a89457c78f104663b3ba13e4fedeacdb60b9c3d",
+      "size": 3812,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/metrics.json"
+    },
+    {
+      "contentType": "text/html",
+      "generation": "1ac9ff3cf242a8564b260796b334e0e7a92b60858b52dc60479b8f50fa77c549",
+      "kind": "card",
+      "path": "model_card.html",
+      "sha256": "1ac9ff3cf242a8564b260796b334e0e7a92b60858b52dc60479b8f50fa77c549",
+      "size": 3432408,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/model_card.html"
+    },
+    {
+      "contentType": "text/html",
+      "generation": "b11c7087d532c8d57bf3d87201c6d016f0c1cfaf6988c9cd71066033304e183b",
+      "kind": "payload",
+      "path": "notebook.html",
+      "sha256": "b11c7087d532c8d57bf3d87201c6d016f0c1cfaf6988c9cd71066033304e183b",
+      "size": 3528798,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/notebook.html"
+    },
+    {
+      "contentType": "text/plain",
+      "generation": "18068fba196be5870fdb911bc27de454f4293ac5d7bb898e555d6699f94c1005",
+      "kind": "payload",
+      "path": "notebook.log",
+      "sha256": "18068fba196be5870fdb911bc27de454f4293ac5d7bb898e555d6699f94c1005",
+      "size": 2234,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/notebook.log"
+    },
+    {
+      "contentType": "application/json",
+      "generation": "9f2951fbba7492fec51f8e87b0d69af08efcdacc79668bc3973de9bf1fef07b1",
+      "kind": "payload",
+      "path": "notebook.status.json",
+      "sha256": "9f2951fbba7492fec51f8e87b0d69af08efcdacc79668bc3973de9bf1fef07b1",
+      "size": 49,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/notebook.status.json"
+    },
+    {
+      "contentType": "application/json",
+      "generation": "089f02a2d45cb8df38acfaeac1007d9b18e78f7475fdb24c0687e1e93c56267d",
+      "kind": "payload",
+      "path": "optuna_study.json",
+      "sha256": "089f02a2d45cb8df38acfaeac1007d9b18e78f7475fdb24c0687e1e93c56267d",
+      "size": 1000,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/optuna_study.json"
+    },
+    {
+      "contentType": "application/json",
+      "generation": "55615cead4f7809c31e2e0e551cfcc046fbea0dbcbda1e498bebb9d70ca32b32",
+      "kind": "payload",
+      "path": "parameters.json",
+      "sha256": "55615cead4f7809c31e2e0e551cfcc046fbea0dbcbda1e498bebb9d70ca32b32",
+      "size": 426,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/parameters.json"
+    },
+    {
+      "contentType": "application/json",
+      "generation": "82e40cadf88547924d28432ef311d4fd143a652c56c58ef89ef9d591bc92b1fa",
+      "kind": "payload",
+      "path": "policies.json",
+      "sha256": "82e40cadf88547924d28432ef311d4fd143a652c56c58ef89ef9d591bc92b1fa",
+      "size": 28637,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/policies.json"
+    },
+    {
+      "contentType": "application/vnd.apache.parquet",
+      "generation": "bf5e490ef3579a95ad5f665f6ed851570d12edcb76a55553f540b89443f304f5",
+      "kind": "predictions",
+      "path": "predictions.parquet",
+      "sha256": "bf5e490ef3579a95ad5f665f6ed851570d12edcb76a55553f540b89443f304f5",
+      "size": 292031,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/predictions.parquet"
+    },
+    {
+      "contentType": "text/html",
+      "generation": "2c41d16ffb707b62869c482a0e2168d4300d74ade57c4ccf94b7aaa16d52dcf9",
+      "kind": "payload",
+      "path": "report.html",
+      "sha256": "2c41d16ffb707b62869c482a0e2168d4300d74ade57c4ccf94b7aaa16d52dcf9",
+      "size": 2845334,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/report.html"
+    },
+    {
+      "contentType": "application/vnd.apache.parquet",
+      "generation": "605a1878c4fe01f7b9aad7741ddbf23e53ffbf2edc5a8a8d2006639062dc5bee",
+      "kind": "payload",
+      "path": "search_coverage.parquet",
+      "sha256": "605a1878c4fe01f7b9aad7741ddbf23e53ffbf2edc5a8a8d2006639062dc5bee",
+      "size": 3206,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/search_coverage.parquet"
+    },
+    {
+      "contentType": "application/json",
+      "generation": "e60f6fcf0180e4468837d1eee22a861524e82f9762d4ddd8d0f0586fa89343d4",
+      "kind": "selection",
+      "path": "selected.json",
+      "sha256": "e60f6fcf0180e4468837d1eee22a861524e82f9762d4ddd8d0f0586fa89343d4",
+      "size": 826,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/selected.json"
+    },
+    {
+      "contentType": "application/json",
+      "generation": "248b40f0518ad16a00e9a2eac4df339ee96613dc9a851df47197df8893e62480",
+      "kind": "payload",
+      "path": "shap.json",
+      "sha256": "248b40f0518ad16a00e9a2eac4df339ee96613dc9a851df47197df8893e62480",
+      "size": 569,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/shap.json"
+    },
+    {
+      "contentType": "application/x-ipynb+json",
+      "generation": "0666cbf89d1b9db0e5aefd9967ed76949ed6068feda21aa0d9d2e67c10dbdc1c",
+      "kind": "payload",
+      "path": "source.ipynb",
+      "sha256": "0666cbf89d1b9db0e5aefd9967ed76949ed6068feda21aa0d9d2e67c10dbdc1c",
+      "size": 26712,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/source.ipynb"
+    },
+    {
+      "contentType": "application/json",
+      "generation": "de56b38ea94323c91f47e13e6bb538d60463a95d420ec796047f16984e9ef1c2",
+      "kind": "data",
+      "path": "source.json",
+      "sha256": "de56b38ea94323c91f47e13e6bb538d60463a95d420ec796047f16984e9ef1c2",
+      "size": 1007,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/source.json"
+    },
+    {
+      "contentType": "application/vnd.apache.parquet",
+      "generation": "6f75fd667c2e276264b444e6cb95009e34ddb3c96e0b7fa7eb980c2f75fffd3f",
+      "kind": "payload",
+      "path": "split_summary.parquet",
+      "sha256": "6f75fd667c2e276264b444e6cb95009e34ddb3c96e0b7fa7eb980c2f75fffd3f",
+      "size": 3766,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/split_summary.parquet"
+    },
+    {
+      "contentType": "application/vnd.apache.parquet",
+      "generation": "3cb5abf6a031db38fc5be3e8901adc8b04ee65dca5c4ef421c953b91b256e441",
+      "kind": "split",
+      "path": "splits.parquet",
+      "sha256": "3cb5abf6a031db38fc5be3e8901adc8b04ee65dca5c4ef421c953b91b256e441",
+      "size": 60042,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/splits.parquet"
+    },
+    {
+      "contentType": "application/vnd.apache.parquet",
+      "generation": "3cdf3844173cbbf53097aca889df527acf662ef8c672029bb335b101397303e5",
+      "kind": "payload",
+      "path": "tables/calibration_test_bins.parquet",
+      "sha256": "3cdf3844173cbbf53097aca889df527acf662ef8c672029bb335b101397303e5",
+      "size": 5058,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/tables/calibration_test_bins.parquet"
+    },
+    {
+      "contentType": "application/vnd.apache.parquet",
+      "generation": "d71a500405875f65b9cbc457dcb014a0ae85216ad3ba9724dd37f502217a4faa",
+      "kind": "payload",
+      "path": "tables/calibration_threshold_bins.parquet",
+      "sha256": "d71a500405875f65b9cbc457dcb014a0ae85216ad3ba9724dd37f502217a4faa",
+      "size": 5048,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/tables/calibration_threshold_bins.parquet"
+    },
+    {
+      "contentType": "application/vnd.apache.parquet",
+      "generation": "0bdcf31091aa677759acef05f0050bb6f590b26d293c970d88ffd262e570a2bf",
+      "kind": "payload",
+      "path": "tables/comparator_threshold_selection.parquet",
+      "sha256": "0bdcf31091aa677759acef05f0050bb6f590b26d293c970d88ffd262e570a2bf",
+      "size": 91254,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/tables/comparator_threshold_selection.parquet"
+    },
+    {
+      "contentType": "application/vnd.apache.parquet",
+      "generation": "afb603c6c8f8b55c36722cc3e8428c586c25fccdda84a5e31775a073c287244c",
+      "kind": "payload",
+      "path": "tables/frozen_model_policies.parquet",
+      "sha256": "afb603c6c8f8b55c36722cc3e8428c586c25fccdda84a5e31775a073c287244c",
+      "size": 10065,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/tables/frozen_model_policies.parquet"
+    },
+    {
+      "contentType": "application/vnd.apache.parquet",
+      "generation": "0a8a9b104b28c8117c2262af5d2fe29cfc88b8aa030291c154b61487b339d29e",
+      "kind": "payload",
+      "path": "tables/gains.parquet",
+      "sha256": "0a8a9b104b28c8117c2262af5d2fe29cfc88b8aa030291c154b61487b339d29e",
+      "size": 5025,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/tables/gains.parquet"
+    },
+    {
+      "contentType": "application/vnd.apache.parquet",
+      "generation": "a8a91f147dfb8685cf24b81c2e36f78fafaab005ce2059ee19affc1988acdc4c",
+      "kind": "payload",
+      "path": "tables/model_class_errors.parquet",
+      "sha256": "a8a91f147dfb8685cf24b81c2e36f78fafaab005ce2059ee19affc1988acdc4c",
+      "size": 4737,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/tables/model_class_errors.parquet"
+    },
+    {
+      "contentType": "application/vnd.apache.parquet",
+      "generation": "b8e2425a571861deee418b634784f61ecf8b2e9e83ec5c99ace2cf8aaa4a10ef",
+      "kind": "payload",
+      "path": "tables/model_discrimination.parquet",
+      "sha256": "b8e2425a571861deee418b634784f61ecf8b2e9e83ec5c99ace2cf8aaa4a10ef",
+      "size": 3552,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/tables/model_discrimination.parquet"
+    },
+    {
+      "contentType": "application/vnd.apache.parquet",
+      "generation": "fa5e64ea731ee96d230fd1a956e4d3084a9cfcb54d1b1343356696e1f77ec1f3",
+      "kind": "payload",
+      "path": "tables/paired_baseline.parquet",
+      "sha256": "fa5e64ea731ee96d230fd1a956e4d3084a9cfcb54d1b1343356696e1f77ec1f3",
+      "size": 5069,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/tables/paired_baseline.parquet"
+    },
+    {
+      "contentType": "application/vnd.apache.parquet",
+      "generation": "6c6cb54b7671a79fd5e865633cc189d21d52f4a5cc4ad9a5a8e5525a521a8c09",
+      "kind": "payload",
+      "path": "tables/per_class.parquet",
+      "sha256": "6c6cb54b7671a79fd5e865633cc189d21d52f4a5cc4ad9a5a8e5525a521a8c09",
+      "size": 4709,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/tables/per_class.parquet"
+    },
+    {
+      "contentType": "application/vnd.apache.parquet",
+      "generation": "19da972ddc8454c9faef361756bd7cb62c6c1c948989c068c9ac10bd30b8668d",
+      "kind": "payload",
+      "path": "tables/pr.parquet",
+      "sha256": "19da972ddc8454c9faef361756bd7cb62c6c1c948989c068c9ac10bd30b8668d",
+      "size": 14496,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/tables/pr.parquet"
+    },
+    {
+      "contentType": "application/vnd.apache.parquet",
+      "generation": "dc5aed3088d21cf0e2980b2a4503fecfa01dfa1c64279d16873f1260d3aba688",
+      "kind": "payload",
+      "path": "tables/reliability.parquet",
+      "sha256": "dc5aed3088d21cf0e2980b2a4503fecfa01dfa1c64279d16873f1260d3aba688",
+      "size": 5530,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/tables/reliability.parquet"
+    },
+    {
+      "contentType": "application/vnd.apache.parquet",
+      "generation": "843c9930bf0ef81e776894fde82e00e4fa3b2e73b5f30c40eb10d8861708cfe0",
+      "kind": "payload",
+      "path": "tables/roc.parquet",
+      "sha256": "843c9930bf0ef81e776894fde82e00e4fa3b2e73b5f30c40eb10d8861708cfe0",
+      "size": 6345,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/tables/roc.parquet"
+    },
+    {
+      "contentType": "application/vnd.apache.parquet",
+      "generation": "7fa2097c15a175e6adef5b1f371c9577632953e628226758404416eb2dad5a98",
+      "kind": "payload",
+      "path": "tables/shap_global.parquet",
+      "sha256": "7fa2097c15a175e6adef5b1f371c9577632953e628226758404416eb2dad5a98",
+      "size": 2410,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/tables/shap_global.parquet"
+    },
+    {
+      "contentType": "application/vnd.apache.parquet",
+      "generation": "c20850b9879409d6c456e3bc5d425bf5d35a725b0e48e3e3ebcd288d571cf414",
+      "kind": "payload",
+      "path": "tables/shap_values.parquet",
+      "sha256": "c20850b9879409d6c456e3bc5d425bf5d35a725b0e48e3e3ebcd288d571cf414",
+      "size": 6481,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/tables/shap_values.parquet"
+    },
+    {
+      "contentType": "application/vnd.apache.parquet",
+      "generation": "d04e4cec3a4a2fc8a256b3bcb7473cc88e3d906b114e624d671437ea541a1899",
+      "kind": "payload",
+      "path": "tables/subgroup_intervals.parquet",
+      "sha256": "d04e4cec3a4a2fc8a256b3bcb7473cc88e3d906b114e624d671437ea541a1899",
+      "size": 5283,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/tables/subgroup_intervals.parquet"
+    },
+    {
+      "contentType": "application/vnd.apache.parquet",
+      "generation": "1a7fa380808c50429267f0cc079e530b45fb87e702392c789f36460e0722f0d5",
+      "kind": "payload",
+      "path": "tables/subgroups.parquet",
+      "sha256": "1a7fa380808c50429267f0cc079e530b45fb87e702392c789f36460e0722f0d5",
+      "size": 13204,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/tables/subgroups.parquet"
+    },
+    {
+      "contentType": "application/vnd.apache.parquet",
+      "generation": "b6ca6020d5b5f2d2f7305c90289d076658b6d61089bf29a33c77c089528a8549",
+      "kind": "payload",
+      "path": "tables/threshold_selection.parquet",
+      "sha256": "b6ca6020d5b5f2d2f7305c90289d076658b6d61089bf29a33c77c089528a8549",
+      "size": 69523,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/tables/threshold_selection.parquet"
+    },
+    {
+      "contentType": "application/vnd.apache.parquet",
+      "generation": "657a318652eb63a8c9498add08f97825eb0701b1575eb10e8570ed706a6ee7d3",
+      "kind": "payload",
+      "path": "tables/threshold_test_exploratory.parquet",
+      "sha256": "657a318652eb63a8c9498add08f97825eb0701b1575eb10e8570ed706a6ee7d3",
+      "size": 94665,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/tables/threshold_test_exploratory.parquet"
+    },
+    {
+      "contentType": "application/vnd.apache.parquet",
+      "generation": "1c4db451010476c302b3f055426cbcf33416136cfedac4de2e3031b46ee67e3a",
+      "kind": "payload",
+      "path": "tables/time.parquet",
+      "sha256": "1c4db451010476c302b3f055426cbcf33416136cfedac4de2e3031b46ee67e3a",
+      "size": 13121,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/tables/time.parquet"
+    },
+    {
+      "contentType": "application/vnd.apache.parquet",
+      "generation": "ee6e3a6aa67844d7f678268ed1694b401f3404c1b1a1b938f3f5ac9bff1e14e7",
+      "kind": "payload",
+      "path": "tables/training_associations.parquet",
+      "sha256": "ee6e3a6aa67844d7f678268ed1694b401f3404c1b1a1b938f3f5ac9bff1e14e7",
+      "size": 4334,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/tables/training_associations.parquet"
+    },
+    {
+      "contentType": "application/vnd.apache.parquet",
+      "generation": "ed9029a36ebde878ff98202222c5a51937d42ea03721c55d0c213ca8250c4889",
+      "kind": "payload",
+      "path": "training_features.parquet",
+      "sha256": "ed9029a36ebde878ff98202222c5a51937d42ea03721c55d0c213ca8250c4889",
+      "size": 5827,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/training_features.parquet"
+    },
+    {
+      "contentType": "application/json",
+      "generation": "3fe1712553c33a074a75e046d2da732371c0dfe9e96f81eafc93ab83d3b83b7f",
+      "kind": "trials",
+      "path": "trials.json",
+      "sha256": "3fe1712553c33a074a75e046d2da732371c0dfe9e96f81eafc93ab83d3b83b7f",
+      "size": 4395,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/trials.json"
+    },
+    {
+      "contentType": "application/json",
+      "generation": "fa7fd7b16bcab7312adc081d47556ce3bcce9dfb13f5fe1e28b6709d86e337de",
+      "kind": "uncertainty",
+      "path": "uncertainty.json",
+      "sha256": "fa7fd7b16bcab7312adc081d47556ce3bcce9dfb13f5fe1e28b6709d86e337de",
+      "size": 2853,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/uncertainty.json"
+    }
+  ],
+  "attempt": 1,
+  "basis": {
+    "classOrder": [
+      "stable",
+      "admitted"
+    ],
+    "cohortSha256": "99cb65fbc283ad283d5889de869f168da36041775f21a5417121d3b0a4b62fe0",
+    "contractVersion": "lifecycle-publication/v1",
+    "definition": "Generated binary indicator for admission in the 30-day prediction window",
+    "exclusions": {},
+    "horizonDays": 30,
+    "id": "a2d1d462ebd81ecaf6c080f40a7f21a83b6cb47efa7684b806bdd3e6f0f1bec5",
+    "metricImplementation": {
+      "beta": 2.0,
+      "fnCost": 4.0,
+      "fpCost": 1.0,
+      "mapeMinAbsTarget": null,
+      "metricsSha256": "677d07a968c0beae527659367b02ec18d7685bbbdac1a3e12cd780a2739fa288",
+      "scikitLearn": "1.7.2",
+      "source": "healthpipe.metrics",
+      "thresholdsSha256": "7235489a920371c68b6f74fdc6ddff2eac413de04d07c65469b054d3d6740471"
+    },
+    "observationKey": "encounter_id",
+    "operatingRule": "own frozen inclusive threshold",
+    "patients": 180,
+    "population": "Synthetic repeated encounters from the demonstration cohort",
+    "positiveClass": "admitted",
+    "positives": 214,
+    "rows": 546,
+    "target": "admission_30d",
+    "task": "binary",
+    "weights": "uniform per observation",
+    "window": [
+      "2020-01-09T00:00:00+00:00",
+      "2024-10-20T00:00:00+00:00"
+    ]
+  },
+  "card": {
+    "contentType": "text/html",
+    "generation": "1ac9ff3cf242a8564b260796b334e0e7a92b60858b52dc60479b8f50fa77c549",
+    "kind": "card",
+    "path": "model_card.html",
+    "sha256": "1ac9ff3cf242a8564b260796b334e0e7a92b60858b52dc60479b8f50fa77c549",
+    "size": 3432408,
+    "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/model_card.html"
+  },
+  "completion": {
+    "archive": "verified",
+    "canonicalCard": "verified",
+    "evaluation": "verified",
+    "notebook": "succeeded",
+    "renderer": "local",
+    "trainer": "succeeded",
+    "trainerTask": null
+  },
+  "config": {
+    "artifact_uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts",
+    "calibration": {
+      "method": "none"
+    },
+    "card": {
+      "intended_use": "Retrospective evaluation of admission_30d",
+      "limitations": "Synthetic exercise only. No clinical validity is established.",
+      "outcome_definition": "Generated binary indicator for admission in the 30-day prediction window",
+      "population": "Synthetic repeated encounters from the demonstration cohort",
+      "shap_background_rows": 16,
+      "shap_explain_rows": 32,
+      "shap_permutations": 3
+    },
+    "categorical_features": [
+      "modality"
+    ],
+    "ci": {
+      "confidence": 0.95,
+      "min_group_size": 10,
+      "resamples": 100
+    },
+    "class_order": [
+      "stable",
+      "admitted"
+    ],
+    "excluded_columns": [
+      "future_state",
+      "future_utilization"
+    ],
+    "feature_time": "feature_time",
+    "horizon_days": 30,
+    "index_time": "index_time",
+    "input_uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/synthetic/dev/table.json",
+    "interval_alpha": null,
+    "label_time": "label_time",
+    "mape_min_abs_target": null,
+    "max_categories": 100,
+    "name": "dev",
+    "numeric_features": [
+      "age",
+      "marker",
+      "prior_contacts"
+    ],
+    "patient_id": "patient_id",
+    "positive_class": "admitted",
+    "project": "admission",
+    "resources": {
+      "cpu": 2,
+      "memory_gb": 8
+    },
+    "row_id": "encounter_id",
+    "schema_version": 1,
+    "search": {
+      "budget": 3,
+      "direction": "maximize",
+      "metric": "average_precision",
+      "space": {
+        "linear": {
+          "C": [
+            0.1,
+            1.0,
+            10.0
+          ],
+          "class_weight": [
+            null,
+            "balanced"
+          ]
+        }
+      }
+    },
+    "seed": 42,
+    "split": {
+      "as_of": null,
+      "assignment_uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/synthetic/dev/binary-roles.parquet",
+      "cutoffs": [],
+      "embargo_days": 0,
+      "fractions": [
+        0.5,
+        0.15,
+        0.1,
+        0.1,
+        0.15
+      ],
+      "min_patients": 10,
+      "min_per_class": 5,
+      "min_rows": 30,
+      "strategy": "group"
+    },
+    "subgroup_columns": [
+      "facility",
+      "age_band"
+    ],
+    "target": "admission_30d",
+    "task": "binary",
+    "thresholds": {
+      "beta": 2.0,
+      "deployment": "best_f2",
+      "exact": true,
+      "fixed": 0.35,
+      "fn_cost": 4.0,
+      "fp_cost": 1.0,
+      "max_alert_rate": 0.25,
+      "min_confidence": 0.0,
+      "min_precision": 0.5,
+      "min_recall": 0.8,
+      "quantiles": [
+        0.1,
+        0.25,
+        0.5,
+        0.75,
+        0.9,
+        0.95,
+        0.99
+      ],
+      "step": 0.005
+    },
+    "variant": "baseline"
+  },
+  "configSha256": "748bf999a4008fae25fb1337e70803832742b19e4d0dbed51147494a309e5bed",
+  "configUri": "/private/tmp/healthpipe-acceptance.we3r2w5T/configs/dev/admission/local-smoke-1.json",
+  "dataset": {
+    "contractVersion": "lifecycle-publication/v1",
+    "coverage": [
+      "2020-01-08T00:00:00Z",
+      "2024-10-20T00:00:00Z"
+    ],
+    "dataProject": "synthetic-local",
+    "definition": "Generated binary indicator for admission in the 30-day prediction window",
+    "environment": "dev",
+    "features": [
+      "age",
+      "marker",
+      "prior_contacts",
+      "modality"
+    ],
+    "fingerprint": "54756e4166454a63bac511f48bc54067a014176c6a54c47deac918202d4287e3",
+    "inputManifest": "/private/tmp/healthpipe-acceptance.we3r2w5T/synthetic/dev/binary.json",
+    "manifest": {
+      "generation": null,
+      "sha256": "3b201aa8f2e3ef67b6b5271e7e465cecaec94b053a20c4c8f1f289714f1c3f4f",
+      "size": 350,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/synthetic/dev/table.json"
+    },
+    "manifestSha256": "05d981dded2c0112c9c1197be42201342cd2aa0558951bd75f2eca3379c7bd41",
+    "owner": "Synthetic test publisher",
+    "rowKey": "encounter_id",
+    "rows": 3598,
+    "schema": {
+      "admission_30d": "object",
+      "age": "int64",
+      "age_band": "object",
+      "encounter_id": "object",
+      "facility": "object",
+      "feature_time": "datetime64[ns, UTC]",
+      "future_state": "object",
+      "future_utilization": "float64",
+      "index_time": "datetime64[ns, UTC]",
+      "label_time": "datetime64[ns, UTC]",
+      "marker": "float64",
+      "modality": "object",
+      "patient_id": "object",
+      "prior_contacts": "int64"
+    },
+    "sensitivity": "synthetic",
+    "shards": [
+      {
+        "generation": null,
+        "sha256": "a91ef932dc0a5df94a28f26bd2f728177caee0826186d159a181c8256b54f9bd",
+        "size": 97658,
+        "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/synthetic/dev/part-0.parquet"
+      },
+      {
+        "generation": null,
+        "sha256": "547b15588acee4ead5b148b624c41e16db9261971b54304882bf1df05d2885e5",
+        "size": 97854,
+        "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/synthetic/dev/part-1.parquet"
+      }
+    ],
+    "split": "group",
+    "target": "admission_30d",
+    "task": "binary"
+  },
+  "dummy": {
+    "accuracy": 0.608058608058608,
+    "alert_count": 0,
+    "alert_rate": 0.0,
+    "average_precision": 0.39194139194139194,
+    "balanced_accuracy": 0.5,
+    "beta": 2.0,
+    "brier_score": 0.23857481500454472,
+    "expected_calibration_error": 0.01585805095554399,
+    "expected_cost": 1.5677655677655677,
+    "f1": 0.0,
+    "f2": 0.0,
+    "f_beta": 0.0,
+    "fn": 214,
+    "fp": 0,
+    "log_loss": 0.6701314445171643,
+    "mcc": null,
+    "net_benefit": 0.0,
+    "net_benefit_all": -0.21611721611721607,
+    "net_benefit_none": 0.0,
+    "npv": 0.608058608058608,
+    "precision": null,
+    "prevalence": 0.39194139194139194,
+    "recall": 0.0,
+    "roc_auc": 0.5,
+    "sample_count": 546,
+    "specificity": 1.0,
+    "threshold": 0.5,
+    "tn": 332,
+    "tp": 0
+  },
+  "environment": "dev",
+  "execution": [
+    {
+      "at": "2026-12-13T15:11:46.194996+00:00",
+      "step": "load_validate"
+    },
+    {
+      "at": "2026-12-13T15:11:46.335895+00:00",
+      "step": "split"
+    },
+    {
+      "at": "2026-12-13T15:11:46.887017+00:00",
+      "step": "baseline"
+    },
+    {
+      "at": "2026-12-13T15:11:47.049103+00:00",
+      "step": "optuna_search"
+    },
+    {
+      "at": "2026-12-13T15:11:47.307634+00:00",
+      "step": "calibration"
+    },
+    {
+      "at": "2026-12-13T15:11:47.559966+00:00",
+      "step": "choose_policy"
+    },
+    {
+      "at": "2026-12-13T15:11:47.980032+00:00",
+      "step": "evaluate_test"
+    },
+    {
+      "at": "2026-12-13T15:11:51.753226+00:00",
+      "step": "save_predictions"
+    },
+    {
+      "at": "2026-12-13T15:11:51.961973+00:00",
+      "step": "verify_bundle"
+    },
+    {
+      "at": "2026-12-13T15:11:52.525182+00:00",
+      "step": "notebook_execution"
+    },
+    {
+      "at": "2026-12-13T15:11:52.999000+00:00",
+      "step": "nbconvert"
+    }
+  ],
+  "finishedAt": "2026-12-13T15:11:53.009262+00:00",
+  "internal": {
+    "accuracy": 0.7326007326007326,
+    "alert_count": 184,
+    "alert_rate": 0.336996336996337,
+    "average_precision": 0.7270979020399316,
+    "balanced_accuracy": 0.7070431257741245,
+    "beta": 2.0,
+    "brier_score": 0.1790722295958937,
+    "expected_calibration_error": 0.03926007716224115,
+    "expected_cost": 0.7509157509157509,
+    "f1": 0.6331658291457286,
+    "f2": 0.6057692307692307,
+    "f_beta": 0.6057692307692307,
+    "fn": 88,
+    "fp": 58,
+    "log_loss": 0.5357955464162198,
+    "mcc": 0.4276648364725756,
+    "net_benefit": 0.12454212454212456,
+    "net_benefit_all": -0.21611721611721607,
+    "net_benefit_none": 0.0,
+    "npv": 0.7569060773480663,
+    "precision": 0.6847826086956522,
+    "prevalence": 0.39194139194139194,
+    "recall": 0.5887850467289719,
+    "roc_auc": 0.7908597004841796,
+    "sample_count": 546,
+    "specificity": 0.8253012048192772,
+    "threshold": 0.5,
+    "tn": 274,
+    "tp": 126
+  },
+  "internalName": "Pipeline untuned linear baseline",
+  "internalPolicy": "inclusive 0.5",
+  "job": "local/local-smoke-1",
+  "metrics": {
+    "accuracy": 0.4908424908424908,
+    "alert_count": 474,
+    "alert_rate": 0.8681318681318682,
+    "average_precision": 0.7269982687736047,
+    "balanced_accuracy": 0.5738514806891116,
+    "beta": 2.0,
+    "brier_score": 0.17892616246338128,
+    "expected_calibration_error": 0.03927512667101604,
+    "expected_cost": 0.5586080586080586,
+    "f1": 0.5959302325581395,
+    "f2": 0.7706766917293233,
+    "f_beta": 0.7706766917293233,
+    "fn": 9,
+    "fp": 269,
+    "log_loss": 0.5353333044355498,
+    "mcc": 0.21311288693011463,
+    "net_benefit": 0.2923229525911576,
+    "net_benefit_all": 0.2893362083289372,
+    "net_benefit_none": 0.0,
+    "npv": 0.875,
+    "precision": 0.43248945147679324,
+    "prevalence": 0.39194139194139194,
+    "recall": 0.9579439252336449,
+    "roc_auc": 0.7907611755432947,
+    "sample_count": 546,
+    "specificity": 0.1897590361445783,
+    "threshold": 0.14437936027553586,
+    "tn": 63,
+    "tp": 205
+  },
+  "model": "admission",
+  "ok": true,
+  "operationId": "op-smoke-1",
+  "parameters": {
+    "config_uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/configs/dev/admission/local-smoke-1.json",
+    "run_id": "local-smoke-1"
+  },
+  "parity": true,
+  "producer": "healthpipe",
+  "requested": {
+    "budget": 3,
+    "features": [
+      "age",
+      "marker",
+      "prior_contacts",
+      "modality"
+    ],
+    "resources": {
+      "cpu": 2,
+      "memory": 8
+    }
+  },
+  "runId": "local-smoke-1",
+  "runtime": {
+    "calibration": {
+      "method": "none",
+      "rows": 351,
+      "split": "calibration"
+    },
+    "classOrder": [
+      "stable",
+      "admitted"
+    ],
+    "commit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+    "dependencies": {
+      "google-cloud-storage": "3.18.0",
+      "joblib": "1.6.0",
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "pyarrow": "23.0.1",
+      "scikit-learn": "1.7.2",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.8.0"
+    },
+    "estimator": {
+      "contentType": "application/octet-stream",
+      "generation": "9824d0177824a4455fbe39c392b293898c03839bc5c717d14aaead88f641df93",
+      "kind": "estimator",
+      "path": "bundle/estimator.joblib",
+      "sha256": "9824d0177824a4455fbe39c392b293898c03839bc5c717d14aaead88f641df93",
+      "size": 1837,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/bundle/estimator.joblib"
+    },
+    "expectedOutput": {
+      "contentType": "application/vnd.apache.parquet",
+      "generation": "fbc1f154954e167a28c47312b5d881154e0d0c7f331c2c808477c1925835757c",
+      "kind": "fixture-output",
+      "path": "bundle/smoke-expected.parquet",
+      "sha256": "fbc1f154954e167a28c47312b5d881154e0d0c7f331c2c808477c1925835757c",
+      "size": 2730,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/bundle/smoke-expected.parquet"
+    },
+    "features": {
+      "categorical": [
+        "modality"
+      ],
+      "extra_columns": "ignored",
+      "missing_categorical": "distinct missing token",
+      "missing_numeric": "train median; zero fallback for an entirely missing train column",
+      "numeric": [
+        "age",
+        "marker",
+        "prior_contacts"
+      ],
+      "unknown_categorical": "all zeros for that feature's one-hot block"
+    },
+    "fixture": {
+      "contentType": "application/vnd.apache.parquet",
+      "generation": "2c633b9da3a88db136fffa85f70fe77928e539e7d1f62b218d185b1307f4ea17",
+      "kind": "fixture-input",
+      "path": "bundle/smoke-input.parquet",
+      "sha256": "2c633b9da3a88db136fffa85f70fe77928e539e7d1f62b218d185b1307f4ea17",
+      "size": 2925,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/bundle/smoke-input.parquet"
+    },
+    "inputSchema": [
+      {
+        "dtype": "int64",
+        "name": "age",
+        "role": "numeric"
+      },
+      {
+        "dtype": "float64",
+        "name": "marker",
+        "role": "numeric"
+      },
+      {
+        "dtype": "int64",
+        "name": "prior_contacts",
+        "role": "numeric"
+      },
+      {
+        "dtype": "object",
+        "name": "modality",
+        "role": "categorical"
+      }
+    ],
+    "intervalRadius": null,
+    "loader": "healthpipe.predictor.Predictor.load",
+    "lockSha256": "71f28603c507b34491ca5a610f72a239fec481c93e1ff6650a621c4be8e231b3",
+    "manifest": {
+      "contentType": "application/json",
+      "generation": "1fa601e1827481a20cd55fcfb434e41c73680277555fb7df6752fb456fbc308f",
+      "kind": "manifest",
+      "path": "bundle/manifest.json",
+      "sha256": "1fa601e1827481a20cd55fcfb434e41c73680277555fb7df6752fb456fbc308f",
+      "size": 2304,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/bundle/manifest.json"
+    },
+    "outputSchema": [
+      {
+        "dtype": "float64",
+        "name": "proba_0"
+      },
+      {
+        "dtype": "float64",
+        "name": "proba_1"
+      },
+      {
+        "dtype": "object",
+        "name": "prediction"
+      }
+    ],
+    "policy": {
+      "constraints": {},
+      "direction": "max",
+      "feasible": true,
+      "name": "best_f2",
+      "objective": "f2",
+      "reason": null,
+      "selection_split": "threshold",
+      "threshold": 0.14437936027553586,
+      "tie_break": "largest numeric threshold"
+    },
+    "probabilityColumns": {
+      "proba_0": "stable",
+      "proba_1": "admitted"
+    },
+    "python": "3.12.7"
+  },
+  "schemaVersion": 1,
+  "selectedModel": {
+    "family": "linear",
+    "id": "b1b12898040661591bd140aaa3170bfeb4101eba4d40f97ba11cc377513fd13e",
+    "metric": "average_precision",
+    "parameters": {
+      "C": 0.1,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": null,
+      "max_iter": 1000,
+      "multi_class": "deprecated",
+      "n_jobs": null,
+      "penalty": "l2",
+      "random_state": 42,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "role": "Optuna",
+    "score": 0.7332124482383672,
+    "trial": 2
+  },
+  "split": {
+    "bridge": null,
+    "exclusions": {},
+    "id": "3cb5abf6a031db38fc5be3e8901adc8b04ee65dca5c4ef421c953b91b256e441",
+    "policy": {
+      "as_of": null,
+      "assignment_uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/synthetic/dev/binary-roles.parquet",
+      "cutoffs": [],
+      "embargo_days": 0,
+      "fractions": [
+        0.5,
+        0.15,
+        0.1,
+        0.1,
+        0.15
+      ],
+      "min_patients": 10,
+      "min_per_class": 5,
+      "min_rows": 30,
+      "strategy": "group"
+    },
+    "returningPatients": "disjoint",
+    "roles": [
+      {
+        "meaning": "Fit preprocessing and candidate estimators",
+        "name": "train",
+        "patients": 600,
+        "rows": 1795,
+        "used": true
+      },
+      {
+        "meaning": "Score search trials and select the winner",
+        "name": "tune",
+        "patients": 180,
+        "rows": 547,
+        "used": true
+      },
+      {
+        "meaning": "Reserved, unused by this recipe",
+        "name": "calibration",
+        "patients": 120,
+        "rows": 351,
+        "used": false
+      },
+      {
+        "meaning": "Select binary policy or inspect multiclass one-vs-rest cutpoints",
+        "name": "threshold",
+        "patients": 120,
+        "rows": 359,
+        "used": true
+      },
+      {
+        "meaning": "Evaluate frozen model and policies",
+        "name": "test",
+        "patients": 180,
+        "rows": 546,
+        "used": true
+      }
+    ],
+    "strategy": "group",
+    "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/synthetic/dev/binary-roles.parquet"
+  },
+  "startedAt": "2026-12-13T15:11:43.009046+00:00",
+  "target": "admission_30d",
+  "task": "binary",
+  "template": {
+    "cache": false,
+    "commit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+    "entryPoint": "simple_classification",
+    "renderImage": "healthpipe/components/nbconvert:dev",
+    "rendererResources": {
+      "cpu": 1,
+      "memory": 2
+    },
+    "resources": {
+      "cpu": 2,
+      "memory": 8
+    },
+    "sdkVersion": "kfp-2.18.3",
+    "sha256": "6ee93b991cd2b8159b3aea63393b0312a31c661c164f67b12ed401f77f01aa47",
+    "task": "binary",
+    "trainImage": "healthpipe/pipelines/simple_classification/components/train:dev",
+    "trainerTask": "simple-classification-train",
+    "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/templates/e9c934af21907b18206f0ee5d3d16c499343d259b5f141a29e66954c8ba66ea6.yaml"
+  },
+  "trialSummary": {
+    "artifact": {
+      "contentType": "application/json",
+      "generation": "3fe1712553c33a074a75e046d2da732371c0dfe9e96f81eafc93ab83d3b83b7f",
+      "kind": "trials",
+      "path": "trials.json",
+      "sha256": "3fe1712553c33a074a75e046d2da732371c0dfe9e96f81eafc93ab83d3b83b7f",
+      "size": 4395,
+      "uri": "/private/tmp/healthpipe-acceptance.we3r2w5T/artifacts/admission/dev/runs/local-smoke-1/trials.json"
+    },
+    "completed": 5,
+    "failed": 0,
+    "requested": 3,
+    "total": 5,
+    "truncated": false
+  },
+  "trials": [
+    {
+      "direction": "maximize",
+      "family": "dummy",
+      "finished_at": "2026-12-13T15:11:46.877191+00:00",
+      "fit_split": "train",
+      "metric": "average_precision",
+      "optuna_trial": null,
+      "params": {},
+      "role": "comparator",
+      "score": 0.3656307129798903,
+      "selection_split": "tune",
+      "started_at": "2026-12-13T15:11:46.871170+00:00",
+      "status": "success",
+      "study": null,
+      "trial_id": 0
+    },
+    {
+      "direction": "maximize",
+      "family": "linear",
+      "finished_at": "2026-12-13T15:11:46.886737+00:00",
+      "fit_split": "train",
+      "metric": "average_precision",
+      "optuna_trial": null,
+      "params": {},
+      "role": "untuned baseline",
+      "score": 0.7331040279177348,
+      "selection_split": "tune",
+      "started_at": "2026-12-13T15:11:46.877504+00:00",
+      "status": "success",
+      "study": null,
+      "trial_id": 1
+    },
+    {
+      "direction": "maximize",
+      "family": "linear",
+      "finished_at": "2026-12-13T15:11:47.035908+00:00",
+      "fit_split": "train",
+      "metric": "average_precision",
+      "optuna_trial": 0,
+      "params": {
+        "C": 0.1,
+        "class_weight": null
+      },
+      "role": "Optuna",
+      "score": 0.7332124482383672,
+      "selection_split": "tune",
+      "started_at": "2026-12-13T15:11:47.029729+00:00",
+      "status": "success",
+      "study": "dev",
+      "trial_id": 2
+    },
+    {
+      "direction": "maximize",
+      "family": "linear",
+      "finished_at": "2026-12-13T15:11:47.042090+00:00",
+      "fit_split": "train",
+      "metric": "average_precision",
+      "optuna_trial": 1,
+      "params": {
+        "C": 1.0,
+        "class_weight": null
+      },
+      "role": "Optuna",
+      "score": 0.7331040279177348,
+      "selection_split": "tune",
+      "started_at": "2026-12-13T15:11:47.036899+00:00",
+      "status": "success",
+      "study": "dev",
+      "trial_id": 3
+    },
+    {
+      "direction": "maximize",
+      "family": "linear",
+      "finished_at": "2026-12-13T15:11:47.048064+00:00",
+      "fit_split": "train",
+      "metric": "average_precision",
+      "optuna_trial": 2,
+      "params": {
+        "C": 10.0,
+        "class_weight": "balanced"
+      },
+      "role": "Optuna",
+      "score": 0.7328139255720613,
+      "selection_split": "tune",
+      "started_at": "2026-12-13T15:11:47.042651+00:00",
+      "status": "success",
+      "study": "dev",
+      "trial_id": 4
+    }
+  ],
+  "uncertainty": {
+    "confidence": 0.95,
+    "method": "cluster percentile bootstrap, conditional on the fitted model and policy",
+    "metrics": {
+      "accuracy": {
+        "estimate": 0.4908424908424908,
+        "lower": 0.4562516881854033,
+        "upper": 0.533964533627068,
+        "valid_replicates": 100
+      },
+      "alert_rate": {
+        "estimate": 0.8681318681318682,
+        "lower": 0.8351089430287655,
+        "upper": 0.904894367039509,
+        "valid_replicates": 100
+      },
+      "average_precision": {
+        "estimate": 0.7269982687736047,
+        "lower": 0.6814664867128455,
+        "upper": 0.782648377122753,
+        "valid_replicates": 100
+      },
+      "balanced_accuracy": {
+        "estimate": 0.5738514806891116,
+        "lower": 0.546252962306899,
+        "upper": 0.5992569515399211,
+        "valid_replicates": 100
+      },
+      "brier_score": {
+        "estimate": 0.17892616246338128,
+        "lower": 0.16163611330758626,
+        "upper": 0.19617339410103474,
+        "valid_replicates": 100
+      },
+      "expected_cost": {
+        "estimate": 0.5586080586080586,
+        "lower": 0.5082683065474652,
+        "upper": 0.6089397489975524,
+        "valid_replicates": 100
+      },
+      "f1": {
+        "estimate": 0.5959302325581395,
+        "lower": 0.5570587845669813,
+        "upper": 0.6399860915284417,
+        "valid_replicates": 100
+      },
+      "f2": {
+        "estimate": 0.7706766917293233,
+        "lower": 0.7428258432027005,
+        "upper": 0.8037978778467909,
+        "valid_replicates": 100
+      },
+      "f_beta": {
+        "estimate": 0.7706766917293233,
+        "lower": 0.7428258432027005,
+        "upper": 0.8037978778467909,
+        "valid_replicates": 100
+      },
+      "log_loss": {
+        "estimate": 0.5353333044355498,
+        "lower": 0.4917927703470129,
+        "upper": 0.5784388931029746,
+        "valid_replicates": 100
+      },
+      "mcc": {
+        "estimate": 0.21311288693011463,
+        "lower": 0.14582350667902538,
+        "upper": 0.2717502403087558,
+        "valid_replicates": 100
+      },
+      "precision": {
+        "estimate": 0.43248945147679324,
+        "lower": 0.39217951920941596,
+        "upper": 0.47790517268129207,
+        "valid_replicates": 100
+      },
+      "prevalence": {
+        "estimate": 0.39194139194139194,
+        "lower": 0.34979956083838715,
+        "upper": 0.4319516030703577,
+        "valid_replicates": 100
+      },
+      "recall": {
+        "estimate": 0.9579439252336449,
+        "lower": 0.9312297807332854,
+        "upper": 0.9796045948269125,
+        "valid_replicates": 100
+      },
+      "roc_auc": {
+        "estimate": 0.7907611755432947,
+        "lower": 0.7541277776345731,
+        "upper": 0.8259490661728344,
+        "valid_replicates": 100
+      },
+      "specificity": {
+        "estimate": 0.1897590361445783,
+        "lower": 0.1376181748988503,
+        "upper": 0.23406924784361063,
+        "valid_replicates": 100
+      }
+    },
+    "patients": 180,
+    "requested_replicates": 100,
+    "schema_version": 1,
+    "unit": "patient"
+  },
+  "undefinedReasons": {}
+}

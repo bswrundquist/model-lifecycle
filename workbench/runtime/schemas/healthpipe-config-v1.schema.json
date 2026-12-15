@@ -1,0 +1,622 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:model-lifecycle:healthpipe-config-v1",
+  "$defs": {
+    "Calibration": {
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "default": "none",
+          "enum": [
+            "none",
+            "sigmoid",
+            "isotonic"
+          ],
+          "title": "Method",
+          "type": "string"
+        }
+      },
+      "title": "Calibration",
+      "type": "object"
+    },
+    "CardSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "population": {
+          "default": "Population represented by the prepared feature table",
+          "title": "Population",
+          "type": "string"
+        },
+        "intended_use": {
+          "default": "Retrospective model comparison",
+          "title": "Intended Use",
+          "type": "string"
+        },
+        "outcome_definition": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Outcome Definition"
+        },
+        "limitations": {
+          "default": "External validation and workflow evaluation have not been supplied.",
+          "title": "Limitations",
+          "type": "string"
+        },
+        "shap_background_rows": {
+          "default": 16,
+          "maximum": 128,
+          "minimum": 1,
+          "title": "Shap Background Rows",
+          "type": "integer"
+        },
+        "shap_explain_rows": {
+          "default": 32,
+          "maximum": 256,
+          "minimum": 1,
+          "title": "Shap Explain Rows",
+          "type": "integer"
+        },
+        "shap_permutations": {
+          "default": 3,
+          "maximum": 32,
+          "minimum": 1,
+          "title": "Shap Permutations",
+          "type": "integer"
+        }
+      },
+      "title": "CardSettings",
+      "type": "object"
+    },
+    "ConfidenceIntervals": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "default": 0.95,
+          "exclusiveMaximum": 1,
+          "exclusiveMinimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "resamples": {
+          "default": 100,
+          "minimum": 0,
+          "title": "Resamples",
+          "type": "integer"
+        },
+        "min_group_size": {
+          "default": 10,
+          "minimum": 2,
+          "title": "Min Group Size",
+          "type": "integer"
+        }
+      },
+      "title": "ConfidenceIntervals",
+      "type": "object"
+    },
+    "Resources": {
+      "additionalProperties": false,
+      "properties": {
+        "cpu": {
+          "default": 2,
+          "maximum": 32,
+          "minimum": 1,
+          "title": "Cpu",
+          "type": "integer"
+        },
+        "memory_gb": {
+          "default": 8,
+          "minimum": 1,
+          "title": "Memory Gb",
+          "type": "integer"
+        }
+      },
+      "title": "Resources",
+      "type": "object"
+    },
+    "Search": {
+      "additionalProperties": false,
+      "properties": {
+        "space": {
+          "additionalProperties": {
+            "additionalProperties": {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            "type": "object"
+          },
+          "propertyNames": {
+            "enum": [
+              "linear",
+              "forest",
+              "boosting"
+            ]
+          },
+          "title": "Space",
+          "type": "object"
+        },
+        "budget": {
+          "default": 6,
+          "minimum": 1,
+          "title": "Budget",
+          "type": "integer"
+        },
+        "metric": {
+          "title": "Metric",
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            "maximize",
+            "minimize"
+          ],
+          "title": "Direction",
+          "type": "string"
+        }
+      },
+      "required": [
+        "metric",
+        "direction"
+      ],
+      "title": "Search",
+      "type": "object"
+    },
+    "Split": {
+      "additionalProperties": false,
+      "properties": {
+        "strategy": {
+          "default": "group",
+          "enum": [
+            "group",
+            "temporal",
+            "group_temporal"
+          ],
+          "title": "Strategy",
+          "type": "string"
+        },
+        "fractions": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Fractions",
+          "type": "array"
+        },
+        "cutoffs": {
+          "items": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "title": "Cutoffs",
+          "type": "array"
+        },
+        "embargo_days": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Embargo Days",
+          "type": "integer"
+        },
+        "as_of": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "As Of"
+        },
+        "assignment_uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Assignment Uri"
+        },
+        "min_rows": {
+          "default": 15,
+          "minimum": 2,
+          "title": "Min Rows",
+          "type": "integer"
+        },
+        "min_per_class": {
+          "default": 3,
+          "minimum": 1,
+          "title": "Min Per Class",
+          "type": "integer"
+        },
+        "min_patients": {
+          "default": 5,
+          "minimum": 1,
+          "title": "Min Patients",
+          "type": "integer"
+        }
+      },
+      "title": "Split",
+      "type": "object"
+    },
+    "Thresholds": {
+      "additionalProperties": false,
+      "properties": {
+        "step": {
+          "default": 0.01,
+          "maximum": 1,
+          "minimum": 1e-05,
+          "title": "Step",
+          "type": "number"
+        },
+        "quantiles": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Quantiles",
+          "type": "array"
+        },
+        "exact": {
+          "default": false,
+          "title": "Exact",
+          "type": "boolean"
+        },
+        "fixed": {
+          "default": 0.5,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Fixed",
+          "type": "number"
+        },
+        "min_precision": {
+          "default": 0.5,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Min Precision",
+          "type": "number"
+        },
+        "min_recall": {
+          "default": 0.5,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Min Recall",
+          "type": "number"
+        },
+        "beta": {
+          "default": 2.0,
+          "exclusiveMinimum": 0,
+          "title": "Beta",
+          "type": "number"
+        },
+        "min_confidence": {
+          "default": 0.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Min Confidence",
+          "type": "number"
+        },
+        "max_alert_rate": {
+          "default": 0.2,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Max Alert Rate",
+          "type": "number"
+        },
+        "fp_cost": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Fp Cost",
+          "type": "number"
+        },
+        "fn_cost": {
+          "default": 4,
+          "minimum": 0,
+          "title": "Fn Cost",
+          "type": "number"
+        },
+        "deployment": {
+          "default": "best_f2",
+          "enum": [
+            "default_0_5",
+            "best_f1",
+            "best_f2",
+            "best_f_beta",
+            "best_accuracy",
+            "best_balanced_accuracy",
+            "best_mcc",
+            "best_precision",
+            "best_recall",
+            "min_cost",
+            "recall_at_min_precision",
+            "precision_at_min_recall",
+            "recall_at_max_alert_rate",
+            "fixed"
+          ],
+          "title": "Deployment",
+          "type": "string"
+        }
+      },
+      "title": "Thresholds",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "card": {
+      "$ref": "#/$defs/CardSettings"
+    },
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "project": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,62}$",
+      "title": "Project",
+      "type": "string"
+    },
+    "name": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,62}$",
+      "title": "Name",
+      "type": "string"
+    },
+    "task": {
+      "enum": [
+        "binary",
+        "multiclass",
+        "regression"
+      ],
+      "title": "Task",
+      "type": "string"
+    },
+    "variant": {
+      "enum": [
+        "baseline",
+        "advanced"
+      ],
+      "title": "Variant",
+      "type": "string"
+    },
+    "seed": {
+      "default": 42,
+      "exclusiveMaximum": 4294967296,
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "input_uri": {
+      "minLength": 1,
+      "title": "Input Uri",
+      "type": "string"
+    },
+    "artifact_uri": {
+      "minLength": 1,
+      "title": "Artifact Uri",
+      "type": "string"
+    },
+    "target": {
+      "title": "Target",
+      "type": "string"
+    },
+    "positive_class": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Positive Class"
+    },
+    "class_order": {
+      "items": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "boolean"
+          }
+        ]
+      },
+      "title": "Class Order",
+      "type": "array"
+    },
+    "patient_id": {
+      "title": "Patient Id",
+      "type": "string"
+    },
+    "row_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Row Id"
+    },
+    "index_time": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Index Time"
+    },
+    "feature_time": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Feature Time"
+    },
+    "label_time": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Label Time"
+    },
+    "horizon_days": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Horizon Days"
+    },
+    "numeric_features": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Numeric Features",
+      "type": "array"
+    },
+    "categorical_features": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Categorical Features",
+      "type": "array"
+    },
+    "excluded_columns": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Excluded Columns",
+      "type": "array"
+    },
+    "subgroup_columns": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Subgroup Columns",
+      "type": "array"
+    },
+    "mape_min_abs_target": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Mape Min Abs Target"
+    },
+    "max_categories": {
+      "default": 100,
+      "minimum": 2,
+      "title": "Max Categories",
+      "type": "integer"
+    },
+    "split": {
+      "$ref": "#/$defs/Split"
+    },
+    "search": {
+      "$ref": "#/$defs/Search"
+    },
+    "calibration": {
+      "$ref": "#/$defs/Calibration"
+    },
+    "thresholds": {
+      "$ref": "#/$defs/Thresholds"
+    },
+    "ci": {
+      "$ref": "#/$defs/ConfidenceIntervals"
+    },
+    "resources": {
+      "$ref": "#/$defs/Resources"
+    },
+    "interval_alpha": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 1,
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Interval Alpha"
+    }
+  },
+  "required": [
+    "project",
+    "name",
+    "task",
+    "variant",
+    "input_uri",
+    "artifact_uri",
+    "target",
+    "patient_id",
+    "search"
+  ],
+  "title": "Config",
+  "type": "object"
+}

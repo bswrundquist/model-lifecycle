@@ -7,9 +7,11 @@ import { localRequest } from './workspace'
 import type { Connect, Plugin } from 'vite'
 
 const git = promisify(execFile)
-const repository = 'https://github.com/bswrundquist/vertex-ai-pipelines'
+const repository = process.env.ML_PIPELINE_REPOSITORY || 'https://github.com/bswrundquist/vertex-ai-pipelines'
 
 export async function discoverPipelineDefinitions(source = repository) {
+  if (source === process.env.ML_PIPELINE_REPOSITORY && !/^https:\/\/[a-zA-Z0-9.-]+\/[\w./-]+$/.test(source))
+    throw Error('Use an HTTPS Git repository without embedded credentials.')
   const cwd = await mkdtemp(join(tmpdir(), 'vertex-pipeline-catalog-'))
   const options = { cwd, timeout: 30000, env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } }
   try {

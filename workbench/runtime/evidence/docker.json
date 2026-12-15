@@ -1,0 +1,24 @@
+{
+  "transport": "Docker KFP runner and synthetic GCS emulator",
+  "runId": "run-fc51ba776ec249adaae8ab4eaeb547b7",
+  "commit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+  "templateSha256": "bc89ffdaaca83156bfb3a08d66f3f8ce37ebd355dcec7b4f8a9392600b573ad5",
+  "trainImage": "wb-accept-4268a450df1346d997e209a4c15e0108/pipelines/simple_classification/components/train@sha256:160870e48aebbe56e5b097b679599ee77cf7e447eeeafb99cc780aa686d52c58",
+  "renderImage": "wb-accept-4268a450df1346d997e209a4c15e0108/components/nbconvert@sha256:9bcc64a6998318549573dfcf7dafa1d710228aff857cc950e1b56e96db35e959",
+  "configSha256": "3b328f5403b2dfd533448c9fdeda72326b5d51afff52f01245c83f90ce5e7f22",
+  "artifactCount": 93,
+  "rendererBytes": 3782360,
+  "rendererSha256": "9f6c4ca7e4428fca0de343388c3efbe6e4eb180db5b35f73da6bc47a70e7c97f",
+  "canonicalCardSha256": "982fcb0fd25298dc149d886aaa05909dabb63bceef6563c20fdefe8ad7d14b3c",
+  "score": 0.7843480103852065,
+  "metric": "roc_auc",
+  "testRows": 557,
+  "generationReplayAfterNewManifest": true,
+  "cardVersionReplay": true,
+  "rendererRepairSha256": "982fcb0fd25298dc149d886aaa05909dabb63bceef6563c20fdefe8ad7d14b3c",
+  "stageIdempotent": true,
+  "cloudVerified": false,
+  "replayAbsoluteDifferences": {
+    "expected_calibration_error": 1.3877787807814457e-17
+  }
+}

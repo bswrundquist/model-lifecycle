@@ -1,0 +1,39 @@
+{
+  "commit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+  "transport": "local native notebook",
+  "training": {
+    "entryPoint": "advanced_regression",
+    "task": "regression",
+    "runId": "run-baf98f36274249f292f1cb72228eef0a",
+    "environment": "dev",
+    "featureSet": "all",
+    "trialBudget": 4,
+    "templateSha256": "0c793ae466aa3b7ca5c4dca5fac87208ca265de4b8cc3e13257082f3e192a265",
+    "family": "linear",
+    "metric": "rmse",
+    "score": 2.062933032475923,
+    "testRows": 557,
+    "testPatients": 180,
+    "cardBytes": 2329936,
+    "cardSha256": "e9ab6f8df281ffdba058514bd2df4b94f34bef52d1504320f69524b4d25ce7e5",
+    "verifiedArtifacts": 74,
+    "runtimeParity": true
+  },
+  "compiledLimits": {
+    "cpu": 3,
+    "memory": 12
+  },
+  "archivedLimits": {
+    "cpu": 3,
+    "memory_gb": 12
+  },
+  "horizonDays": null,
+  "modelId": "dfa462f747f3a6b2bf8cc3b6dce29959f3067b092ea9c1e62c3cb9dedaed3c65",
+  "historicalBasisId": "15a8a3b009c29f8c6663806f63961285030f1f3ca2e5322791a20489721a1c01",
+  "evaluationBasisId": "e4bcbb85784b7f10f2899714c39fbdedf77efe082275ccbc583622fb80274544",
+  "evaluationRows": 530,
+  "evaluationRmse": 2.3027127937121152,
+  "evaluationSha256": "135e8bdd5b8504766933cea734bab7d7352b51ec24ec9cf728982ef72801594a",
+  "independentCohort": true,
+  "fitCount": 1
+}
