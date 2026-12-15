@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
 import { execFile } from 'node:child_process'
+import { randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
+import { promisify } from 'node:util'
 import { z } from 'zod'
 import environments from '../../infra/environments.json'
 import receipt from '../../public/datasets/patient-observations.json'
@@ -20,11 +22,14 @@ assert.ok(start > 0)
 const functions = registration.slice(0, start)
 const register = registration.slice(start)
 const rows = z.array(z.record(z.string(), z.unknown()))
+const project = process.env.BQ_TEST_PROJECT ?? environments.project_id
+const location = process.env.BQ_TEST_LOCATION ?? environments.region
+assert.match(project, /^[a-z][a-z0-9-]{4,28}[a-z0-9]$/)
+assert.match(location, /^[a-z0-9-]+$/i)
+const flags = ['--quiet', '--project_id=' + project, '--location=' + location]
 
 async function bq({ script, dryRun, dataset }: { script: string; dryRun: boolean; dataset?: string }): Promise<string> {
-  const args = [
-    '--quiet', '--project_id=' + environments.project_id, '--location=' + environments.region, '--format=json',
-  ]
+  const args = [...flags, '--format=json']
   if (dataset) args.push('--dataset_id=' + dataset)
   args.push('query', '--use_legacy_sql=false', '--maximum_bytes_billed=1073741824')
   if (dryRun) args.push('--dry_run')
@@ -67,7 +72,7 @@ assert.ok(saved)
 const splitId = 'gcs-split-' + saved.id
 
 describe('Manual BigQuery registration', { concurrency: 3 }, () => {
-  it('stages both input worksheets from the permanent trial table definitions', async () => {
+  it('stages both input worksheets from the permanent trial table definitions', async (t) => {
     const script = [
       input,
       'CREATE TEMP TABLE first_batch AS SELECT (SELECT COUNT(*) FROM entered_splits) AS initial_splits;',
@@ -75,7 +80,21 @@ describe('Manual BigQuery registration', { concurrency: 3 }, () => {
       `SELECT initial_splits, (SELECT COUNT(*) FROM entered_splits) AS second_splits,
          (SELECT score FROM entered_scores) AS measured FROM first_batch;`,
     ].join('\n')
-    const dataset = 'model_lifecycle_schema_trial_01'
+    // Keep the original read-only trial fixture available. An explicit project instead
+    // gets a unique scratch schema owned by this test and no shared trial dependency.
+    const scratch = Boolean(process.env.BQ_TEST_PROJECT)
+    const dataset = scratch ? 'wb_worksheet_' + randomUUID().replaceAll('-', '') : 'model_lifecycle_schema_trial_01'
+    if (scratch) {
+      const cli = promisify(execFile)
+      const target = project + ':' + dataset
+      await cli('bq', [...flags, 'mk', '--dataset', '--default_table_expiration=86400', target])
+      // Only a successful creation above can register cleanup. No caller-supplied
+      // dataset name or attached resource can reach this branch.
+      t.after(async () => { await cli('bq', [...flags, 'rm', '-r', '-f', '-d', target]) })
+      const definitions = sql('schema.sql')
+      await bq({ script: definitions, dataset, dryRun: true })
+      await bq({ script: definitions, dataset, dryRun: false })
+    }
     await bq({ script, dataset, dryRun: true })
     const result = z.array(z.unknown()).parse(JSON.parse(await bq({ script, dataset, dryRun: false })))
     assert.deepEqual(result.at(-1), [{ initial_splits: '3', second_splits: '0', measured: '0.659035426100892641' }])

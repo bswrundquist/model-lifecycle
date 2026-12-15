@@ -1,0 +1,70 @@
+{
+  "models": {
+    "kind": "model",
+    "columns": {"name":"name","family":"family","owner":"owner","task":"task","target":"target","prediction_horizon":"horizon:INT64"}
+  },
+  "profiles": {
+    "kind": "profile",
+    "columns": {"name":"name","profile_revision":"revision:INT64","execution_project":"settings.project","region":"settings.region","runtime_account":"settings.runner","artifact_project":"settings.artifactProject","artifact_root":"settings.artifactRoot","trial_budget":"settings.budget:INT64","max_parallel":"settings.concurrency:INT64"}
+  },
+  "bindings": {
+    "kind": "binding",
+    "columns": {"profile_id":"profile","binding_revision":"revision:INT64","data_id":"dataset","pipeline_id":"pipeline","metric":"policy.metric","direction":"policy.direction","minimum_quality":"policy.quality:BIGNUMERIC","required_margin":"policy.margin:BIGNUMERIC","execution_override":"settings.project","artifact_override":"settings.artifactRoot"}
+  },
+  "integrations": {
+    "kind": "pipeline",
+    "columns": {"name":"name","adapter":"adapter","task":"task","split_contract":"split","repository":"repository","source_commit":"commit","entry_point":"entryPoint","template_uri":"templateUri","template_sha256":"templateSha256","training_image":"trainImage","renderer_image":"renderImage","qualified":"qualified:BOOL"}
+  },
+  "datasets": {
+    "kind": "dataset",
+    "columns": {"publication":"inputManifest","manifest_sha256":"manifestSha256","fingerprint":"fingerprint","contract_version":"contractVersion","task":"task","target":"target","owner":"owner","sensitivity":"sensitivity","source_project":"dataProject","split_contract":"split","population_rows":"rows:INT64"}
+  },
+  "runs": {
+    "kind": "run",
+    "columns": {"operation_id":"operationId","attempt":"attempt:INT64","execution":"execution","ingestion":"ingestion","evaluation":"evaluation","card":"card","started_at":"startedAt:TIMESTAMP","finished_at":"finishedAt:TIMESTAMP","source_run":"request.sourceRunId","pipeline_id":"resolved.pipeline.id","source_commit":"resolved.pipeline.commit","execution_project":"resolved.settings.project","region":"resolved.settings.region","runtime_account":"resolved.settings.runner","external_job":"resolved.job","binding_id":"resolved.binding.id","binding_revision":"resolved.binding.revision:INT64","config_hash":"resolved.hash","config_uri":"resolved.configUri","archive_uri":"resolved.archiveUri","dataset_id":"resolved.dataset.id","assignment_id":"resolved.split.id","basis_id":"receipt.basis.id","selected_model":"receipt.selectedModel.id","eligible":"decision.eligible:BOOL","accepted_revision":"accepted.revision:INT64"}
+  },
+  "attempts": {
+    "kind": "attempt",
+    "columns": {"run_id":"id","operation_id":"operationId","attempt":"attempt:INT64","started_at":"started:TIMESTAMP","finished_at":"finished:TIMESTAMP","external_job":"job","execution":"execution"}
+  },
+  "versions": {
+    "kind": "version",
+    "columns": {"run_id":"runId","selected_model":"selectedModel.id","family":"selectedModel.family","trial":"selectedModel.trial","source_commit":"recipe.commit"}
+  },
+  "bases": {
+    "kind": "evaluation",
+    "columns": {"run_id":"runId","basis_id":"basis.id","task":"basis.task","target":"basis.target","scored_rows":"basis.rows:INT64","patients":"basis.patients:INT64","positives":"basis.positives:INT64","assignment_id":"split.id"}
+  },
+  "comparisons": {
+    "kind": "comparison",
+    "columns": {"run_id":"runId","metric":"policy.metric","direction":"policy.direction","eligible":"eligible:BOOL","incumbent_revision":"incumbentRevision:INT64","decision_hash":"hash","binding_revision":"bindingRevision:INT64"}
+  },
+  "champions": {
+    "kind": "champion",
+    "columns": {"run_id":"runId","champion_revision":"revision:INT64","accepted_at":"at:TIMESTAMP"}
+  },
+  "promotions": {
+    "kind": "promotion",
+    "columns": {"run_id":"id","operation_id":"operationId","source_run":"sourceRunId","destination":"destination","config_hash":"configHash","execution":"execution"}
+  },
+  "approvals": {
+    "kind": "approval",
+    "columns": {"run_id":"runId","gate":"gate","approval_actor":"actor","approval_role":"role","approved":"approved:BOOL","decision_context":"context","decision_at":"at:TIMESTAMP"}
+  },
+  "handoffs": {
+    "kind": "handoff",
+    "columns": {"run_id":"runId","issued_at":"createdAt:TIMESTAMP","verified_digest":"digest","champion_revision":"champion.revision:INT64"}
+  },
+  "commands": {
+    "kind": "command",
+    "columns": {"run_id":"runId","operation_id":"operationId","request_hash":"hash","command_action":"action"}
+  },
+  "audit": {
+    "kind": "audit",
+    "columns": {"run_id":"runId","artifact_path":"path","generation":"generation","http_status":"status:INT64","audited_at":"at:TIMESTAMP"}
+  },
+  "migrations": {
+    "kind": "migration",
+    "columns": {"legacy_id":"id","record_type":"type","source_digest":"source","source_version":"version"}
+  }
+}
