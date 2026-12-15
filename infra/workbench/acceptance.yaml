@@ -1,0 +1,42 @@
+timeout: 2700s
+options:
+  logging: CLOUD_LOGGING_ONLY
+  machineType: E2_HIGHCPU_8
+steps:
+  - name: gcr.io/cloud-builders/docker
+    id: build-test-image
+    env: ['DOCKER_BUILDKIT=1']
+    args: ['build', '--build-arg', 'HEALTHPIPE_COMMIT=${_PIN}', '--target', 'acceptance', '-t', 'qualification:$BUILD_ID', '.']
+  - name: gcr.io/cloud-builders/docker
+    id: browser
+    waitFor: [build-test-image]
+    entrypoint: sh
+    args:
+      - -eu
+      - -c
+      - |
+        if [ "${_SUITE}" != api ]; then
+          docker run --rm --network=none --shm-size=1g \
+            -e WB_BROWSER_EVIDENCE=/tmp/browser -e CI=1 \
+            qualification:$BUILD_ID sh -ec '
+              npm run wb:browser
+              node -e "for(const file of [\"browser\",\"downloads\",\"cancellation\"]) console.log(file, JSON.stringify(require(\"/tmp/browser/\"+file+\"-report.json\")))"
+            '
+        fi
+  - name: gcr.io/cloud-builders/docker
+    id: api
+    waitFor: [build-test-image]
+    entrypoint: sh
+    args:
+      - -eu
+      - -c
+      - |
+        if [ "${_SUITE}" != browser ]; then
+          docker run --rm --network=none --shm-size=1g \
+            -e WB_TEST_LEGACY_COMMIT=${_LEGACY} -e WB_TEST_LEGACY_SHA256=${_GRAPH} \
+            qualification:$BUILD_ID sh -ec '
+              /opt/healthpipe/.venv/bin/python -m unittest discover -s workbench/runtime -p test_metrics.py
+              npm run wb:accept -- --full --supersession
+              node -e "const fs=require(\"node:fs\");for(const path of fs.globSync(\"/tmp/*/summary.json\")){const v=JSON.parse(fs.readFileSync(path));console.log(\"Synthetic acceptance\",v.passId, v.restart, v.runs.length, JSON.stringify(v.sync));for(const record of v.runs)console.log(\"Synthetic outcome\", JSON.stringify(record))}"
+            '
+        fi

@@ -1,0 +1,14 @@
+# Illustrative plan only. Omit image, gateway, auth_secret, auth_version to
+# provision the registry and identities before publishing the app and policy.
+mode            = "provision"
+enable_services = true
+application = {
+  project        = "example-wb-central"
+  region         = "us-central1"
+  api_account    = "synthetic-api"
+  worker_account = "synthetic-worker"
+  gateway        = "serviceAccount:trusted-gateway@example-wb-central.iam.gserviceaccount.com"
+  image          = "us-central1-docker.pkg.dev/example-wb-central/synthetic-images/app@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  auth_secret    = "synthetic-policy"
+  auth_version   = "1"
+}

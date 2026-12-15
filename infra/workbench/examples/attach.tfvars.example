@@ -1,0 +1,7 @@
+mode = "attach"
+application = {
+  project        = "example-wb-central"
+  region         = "us-central1"
+  api_account    = "synthetic-api"
+  worker_account = "synthetic-worker"
+}

@@ -1,0 +1,14 @@
+# Replace every placeholder with existing, verified channel resource names.
+# Use the application project for worker alerts and the coordination project
+# for Firestore alerts. Omit either list to leave that group unmanaged.
+operational_alerts = {
+  worker_channels         = ["projects/APPLICATION_PROJECT/notificationChannels/CHANNEL_ID"]
+  firestore_channels      = ["projects/COORDINATION_PROJECT/notificationChannels/CHANNEL_ID"]
+  firestore_errors_per_5m = 5
+
+  # Attach only, when the existing worker pool has a different name.
+  # existing_worker_pool = "existing-coordinator"
+}
+
+# To change the oldest pending event limit add backlog_seconds = 420 inside
+# the existing application object in mode.tfvars. Its default is 300 seconds.

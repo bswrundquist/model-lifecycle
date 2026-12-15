@@ -1,0 +1,13 @@
+timeout: 1800s
+options:
+  logging: CLOUD_LOGGING_ONLY
+  machineType: E2_HIGHCPU_8
+steps:
+  - name: gcr.io/cloud-builders/docker
+    env: ['DOCKER_BUILDKIT=1']
+    args: ['build', '--build-arg', 'HEALTHPIPE_COMMIT=${_PIN}', '-t', '${_IMAGE}:$BUILD_ID', '.']
+  - name: gcr.io/cloud-builders/docker
+    entrypoint: sh
+    env: ['WB_IMAGE=${_IMAGE}:$BUILD_ID']
+    args: ['workbench/check-container.sh']
+images: ['${_IMAGE}:$BUILD_ID']

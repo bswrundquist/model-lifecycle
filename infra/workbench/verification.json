@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "observed": "2026-12-13",
+  "appBase": "72ff0d83cc28a480eebc699def2506b2ff9e3be1",
+  "catalogTests": {
+    "command": "bash server/catalog/emulator.sh",
+    "firestoreEmulator": "1.22.0",
+    "result": [
+      "SQLite authority isolates scopes and accepts one concurrent revision across connections",
+      "Firestore authority has the same transaction, pagination and conflict semantics",
+      "restart after commit, lost acknowledgement, duplicate raw events and delayed revision",
+      "bounded history pagination, exact Unicode and generation pins, configured suppression",
+      "rejects unsafe numbers, signed URLs, raw rows, inline credentials and invalid catalogs before I/O",
+      "small negative groups, exclusions and pipeline comparators receive the same metadata treatment",
+      "BigQuery transport binds filters and billing project independently and verifies the canonical payload"
+    ],
+    "summary": [
+      "\u2139 tests 7",
+      "\u2139 suites 0",
+      "\u2139 pass 7",
+      "\u2139 fail 0",
+      "\u2139 cancelled 0",
+      "\u2139 skipped 0",
+      "\u2139 todo 0"
+    ],
+    "focusedChecks": [
+      "Patient and encounter identifier context rejected outside schema and configuration",
+      "Existing synthetic handoff retained exactly and projected"
+    ]
+  },
+  "localReconciliation": {
+    "command": "node --import tsx server/catalog/reconcile.ts --pages 5 --limit 2",
+    "projectedPerPage": [
+      2,
+      1
+    ],
+    "currentRevision": 3,
+    "pending": 0
+  },
+  "terraform": {
+    "command": "bash infra/workbench/check.sh",
+    "terraform": "1.15.5",
+    "google": "7.46.2",
+    "google-beta": "7.46.2",
+    "fmt": "passed",
+    "validate": "passed",
+    "offlineVerifierTests": 5,
+    "plans": {
+      "attachChanges": 0,
+      "provisionOnlyCreates": 263,
+      "authorities": 1,
+      "catalogs": 1,
+      "tablesAndViews": 26,
+      "buckets": 12,
+      "models": 3,
+      "bindings": 9,
+      "configurationImport": "passed",
+      "crossEnvironmentBucketRejection": "passed",
+      "templateDigestRejection": "passed",
+      "liveIAM": "not checked"
+    }
+  },
+  "bigQuery": {
+    "project": "ml-lifecycle-dev",
+    "location": "us-central1",
+    "billingCapBytes": "1073741824",
+    "mode": "read-only CTEs",
+    "commands": [
+      {
+        "command": "python3 bigquery/workbench/schema.py --probe | bq --project_id=ml-lifecycle-dev --location=us-central1 query --dry_run --use_legacy_sql=false --maximum_bytes_billed=1073741824",
+        "result": "Query successfully validated. Assuming the tables are not modified, running this query will process 0 bytes of data."
+      },
+      {
+        "command": "python3 bigquery/workbench/synthetic_select.py | bq --project_id=ml-lifecycle-dev --location=us-central1 query --use_legacy_sql=false --maximum_bytes_billed=1073741824 --format=prettyjson",
+        "sqlSha256": "8771253f05e9802fc9c3100d6825e0d5cd2e4c1a6f5382be669955cca22b99e0",
+        "result": [
+          {
+            "synthetic_catalog_check": "PASS"
+          }
+        ]
+      }
+    ]
+  },
+  "providerObservation": {
+    "projects": [
+      "ml-lifecycle-dev",
+      "ml-lifecycle-qa",
+      "ml-lifecycle-prod"
+    ],
+    "privateVersionedBuckets": 7,
+    "catalogTablesFound": 0,
+    "firestoreApiEnabled": false,
+    "registryFormats": [
+      "KFP"
+    ],
+    "mutations": 0
+  },
+  "unverified": [
+    "Live Firestore transactions",
+    "Persistent BigQuery table creation, permissions, streaming ingestion and reconciliation",
+    "Live IAM isolation and conditional marker writes",
+    "Terraform apply and managed Cloud Run startup",
+    "Managed Vertex execution, quota, registry image pulls and cross-project object checks"
+  ],
+  "operationalMonitoring": {
+    "observed": "2026-12-13",
+    "command": "LC_ALL=C bash infra/workbench/check.sh",
+    "terraform": "1.15.5",
+    "google": "7.46.2",
+    "google-beta": "7.46.2",
+    "fmt": "passed",
+    "validate": "passed",
+    "offlineVerifierTests": 8,
+    "unchangedBaselinePlans": true,
+    "crossProjectMonitoring": {
+      "attachChanges": 0,
+      "provisionOnlyCreates": 272,
+      "workerSignalRouting": "passed",
+      "logPolicies": 4,
+      "metricPolicies": 2,
+      "rejected": [
+        "wrong channel project",
+        "zero Firestore threshold",
+        "29-second backlog threshold"
+      ],
+      "liveDelivery": "not checked"
+    },
+    "review": [
+      "Separate application and coordination projects, synthetic channels, Firestore threshold 9 per five minutes, worker backlog override 420 seconds",
+      "Four worker error event routes and INFO recovery exclusion checked with WorkerMonitor",
+      "Two metric policies check missing healthy probes and database-scoped Firestore errors",
+      "Three API enablements in addition to six policies. No notification channels, application IAM changes or operational database replacements",
+      "Existing Firestore point-in-time recovery and deletion protection retained"
+    ],
+    "liveWrites": 0,
+    "notificationsSent": 0,
+    "unverified": [
+      "Live policy creation, channel ownership and status, IAM, time series, incident opening and delivery"
+    ]
+  }
+}

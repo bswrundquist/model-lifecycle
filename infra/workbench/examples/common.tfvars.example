@@ -1,0 +1,121 @@
+# Offline example only. All resource names and object pins must be replaced.
+name = "synthetic-wb"
+catalog = {
+  project              = "example-wb-central"
+  query_project        = "example-wb-central"
+  coordination_project = "example-wb-central"
+  database             = "synthetic-lifecycle"
+  dataset              = "synthetic_lifecycle"
+  database_region      = "us-central1"
+  location             = "us-central1"
+}
+registry = {
+  project   = "example-wb-central"
+  region    = "us-central1"
+  images    = "synthetic-images"
+  templates = "synthetic-templates"
+}
+environments = {
+  dev  = { name = "Dev", route = "shared-dev", destinations = ["qa"], budget = 3 }
+  qa   = { name = "QA", route = "shared-qa", destinations = ["prod"], budget = 4 }
+  prod = { name = "Production", route = "shared-prod", destinations = [], budget = 5 }
+}
+registration_file = "examples/registration.json"
+routes = {
+  "shared-dev" = {
+    environment                  = "dev"
+    project                      = "example-wb-dev"
+    region                       = "us-central1"
+    runner                       = "runner-shared-dev"
+    evaluator                    = "evaluator-shared-dev"
+    submitter                    = "submitter-shared-dev"
+    artifact_project             = "example-wb-dev"
+    artifact_bucket              = "example-wb-shared-dev-archive"
+    data_project                 = "example-wb-dev"
+    data_bucket                  = "example-wb-shared-dev-input"
+    create_synthetic_data_bucket = true
+    create_metadata_store        = true
+    cost_center                  = "research"
+    concurrency                  = 2
+  }
+  "shared-qa" = {
+    environment                  = "qa"
+    project                      = "example-wb-qa"
+    region                       = "us-central1"
+    runner                       = "runner-shared-qa"
+    evaluator                    = "evaluator-shared-qa"
+    submitter                    = "submitter-shared-qa"
+    artifact_project             = "example-wb-qa"
+    artifact_bucket              = "example-wb-shared-qa-archive"
+    data_project                 = "example-wb-qa"
+    data_bucket                  = "example-wb-shared-qa-input"
+    create_synthetic_data_bucket = true
+    create_metadata_store        = true
+    cost_center                  = "research"
+    concurrency                  = 2
+  }
+  "shared-prod" = {
+    environment                  = "prod"
+    project                      = "example-wb-prod"
+    region                       = "us-central1"
+    runner                       = "runner-shared-prod"
+    evaluator                    = "evaluator-shared-prod"
+    submitter                    = "submitter-shared-prod"
+    artifact_project             = "example-wb-prod"
+    artifact_bucket              = "example-wb-shared-prod-archive"
+    data_project                 = "example-wb-prod"
+    data_bucket                  = "example-wb-shared-prod-input"
+    create_synthetic_data_bucket = true
+    create_metadata_store        = true
+    cost_center                  = "research"
+    concurrency                  = 2
+  }
+  "dedicated-dev" = {
+    environment                  = "dev"
+    project                      = "example-wb-dedicated"
+    region                       = "us-central1"
+    runner                       = "runner-dedicated-dev"
+    evaluator                    = "evaluator-dedicated-dev"
+    submitter                    = "submitter-dedicated-dev"
+    artifact_project             = "example-wb-archive"
+    artifact_bucket              = "example-wb-dedicated-dev-archive"
+    data_project                 = "example-wb-dedicated"
+    data_bucket                  = "example-wb-dedicated-dev-input"
+    create_synthetic_data_bucket = true
+    create_metadata_store        = true
+    cost_center                  = "forecast"
+    concurrency                  = 2
+  }
+  "dedicated-qa" = {
+    environment                  = "qa"
+    project                      = "example-wb-dedicated"
+    region                       = "us-central1"
+    runner                       = "runner-dedicated-qa"
+    evaluator                    = "evaluator-dedicated-qa"
+    submitter                    = "submitter-dedicated-qa"
+    artifact_project             = "example-wb-archive"
+    artifact_bucket              = "example-wb-dedicated-qa-archive"
+    data_project                 = "example-wb-dedicated"
+    data_bucket                  = "example-wb-dedicated-qa-input"
+    create_synthetic_data_bucket = true
+    create_metadata_store        = true
+    cost_center                  = "forecast"
+    concurrency                  = 2
+  }
+  "dedicated-prod" = {
+    environment                  = "prod"
+    project                      = "example-wb-dedicated"
+    region                       = "us-central1"
+    runner                       = "runner-dedicated-prod"
+    evaluator                    = "evaluator-dedicated-prod"
+    submitter                    = "submitter-dedicated-prod"
+    artifact_project             = "example-wb-archive"
+    artifact_bucket              = "example-wb-dedicated-prod-archive"
+    data_project                 = "example-wb-dedicated"
+    data_bucket                  = "example-wb-dedicated-prod-input"
+    create_synthetic_data_bucket = true
+    create_metadata_store        = true
+    cost_center                  = "forecast"
+    concurrency                  = 2
+  }
+}

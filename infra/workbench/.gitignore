@@ -1,0 +1,9 @@
+/backend.tf
+/state.hcl
+/registration.generated.json
+/registration.next.json
+/auth.json
+/wb-*.json
+*.tfplan
+
+/desktop.json

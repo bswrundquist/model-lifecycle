@@ -1,0 +1,19 @@
+{
+  "issuer": "https://identity.example.invalid/",
+  "audience": "corporate-model-lifecycle",
+  "origin": "https://lifecycle.example.invalid",
+  "jwksUri": "https://identity.example.invalid/.well-known/jwks.json",
+  "subjects": {
+    "example-operator": ["workbench-ops"],
+    "example-scientist": ["example-contributors"],
+    "example-reviewer": ["example-reviewers"]
+  },
+  "grants": [
+    {"group":"workbench-ops","model":"*","environment":"*","role":"administrator"},
+    {"group":"example-contributors","model":"admission","environment":"*","role":"contributor"},
+    {"group":"example-reviewers","model":"admission","environment":"prod","role":"approver"},
+    {"group":"example-reviewers","model":"admission","environment":"qa","role":"approver"}
+  ],
+  "gitHosts": ["github.com"],
+  "allowComments": false
+}

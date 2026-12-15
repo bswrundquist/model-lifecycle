@@ -1,0 +1,512 @@
+{
+  "models": [
+    {
+      "id": "admission",
+      "name": "Admission risk",
+      "task": "binary",
+      "target": "admission_30d",
+      "revision": 0,
+      "owner": "Synthetic research",
+      "purpose": "Illustrative synthetic routing example only",
+      "family": "Synthetic demonstrations",
+      "horizon": 30
+    },
+    {
+      "id": "state",
+      "name": "Future care state",
+      "task": "multiclass",
+      "target": "future_state",
+      "revision": 0,
+      "owner": "Synthetic research",
+      "purpose": "Illustrative synthetic routing example only",
+      "family": "Synthetic demonstrations"
+    },
+    {
+      "id": "utilization",
+      "name": "Future utilization",
+      "task": "regression",
+      "target": "future_utilization",
+      "revision": 0,
+      "owner": "Synthetic research",
+      "purpose": "Illustrative synthetic routing example only",
+      "family": "Synthetic demonstrations"
+    }
+  ],
+  "pipelines": [
+    {
+      "id": "simple-classification",
+      "name": "Simple Classification",
+      "revision": 0,
+      "task": "binary",
+      "split": "group",
+      "adapter": "healthpipe-v1",
+      "entryPoint": "simple_classification",
+      "repository": "https://github.com/bswrundquist/vertex-ai-pipelines",
+      "commit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+      "trainImage": "us-central1-docker.pkg.dev/example-wb-central/synthetic-images/simple_classification@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "renderImage": "us-central1-docker.pkg.dev/example-wb-central/synthetic-images/nbconvert@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "simple-multiclass-classification",
+      "name": "Simple Multiclass Classification",
+      "revision": 0,
+      "task": "multiclass",
+      "split": "group",
+      "adapter": "healthpipe-v1",
+      "entryPoint": "simple_multiclass_classification",
+      "repository": "https://github.com/bswrundquist/vertex-ai-pipelines",
+      "commit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+      "trainImage": "us-central1-docker.pkg.dev/example-wb-central/synthetic-images/simple_multiclass_classification@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "renderImage": "us-central1-docker.pkg.dev/example-wb-central/synthetic-images/nbconvert@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "simple-regression",
+      "name": "Simple Regression",
+      "revision": 0,
+      "task": "regression",
+      "split": "group",
+      "adapter": "healthpipe-v1",
+      "entryPoint": "simple_regression",
+      "repository": "https://github.com/bswrundquist/vertex-ai-pipelines",
+      "commit": "76f37e5fb6725a35c55026b2843d281ff7ea704d",
+      "trainImage": "us-central1-docker.pkg.dev/example-wb-central/synthetic-images/simple_regression@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "renderImage": "us-central1-docker.pkg.dev/example-wb-central/synthetic-images/nbconvert@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "admission--dev",
+      "revision": 0,
+      "model": "admission",
+      "environment": "dev",
+      "task": "binary",
+      "target": "admission_30d",
+      "inputManifest": "gs://example-wb-shared-dev-input/approved/synthetic/dev/binary.json#0",
+      "manifestSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "fingerprint": "0000000000000000000000000000000000000000000000000000000000000000",
+      "rows": 1,
+      "owner": "Unpublished example placeholder",
+      "sensitivity": "synthetic",
+      "split": "group",
+      "features": [
+        "age",
+        "marker",
+        "prior_contacts",
+        "modality"
+      ],
+      "contractVersion": "lifecycle-publication/v1",
+      "dataProject": "example-wb-dev"
+    },
+    {
+      "id": "admission--qa",
+      "revision": 0,
+      "model": "admission",
+      "environment": "qa",
+      "task": "binary",
+      "target": "admission_30d",
+      "inputManifest": "gs://example-wb-shared-qa-input/approved/synthetic/qa/binary.json#0",
+      "manifestSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "fingerprint": "0000000000000000000000000000000000000000000000000000000000000000",
+      "rows": 1,
+      "owner": "Unpublished example placeholder",
+      "sensitivity": "synthetic",
+      "split": "group",
+      "features": [
+        "age",
+        "marker",
+        "prior_contacts",
+        "modality"
+      ],
+      "contractVersion": "lifecycle-publication/v1",
+      "dataProject": "example-wb-qa"
+    },
+    {
+      "id": "admission--prod",
+      "revision": 0,
+      "model": "admission",
+      "environment": "prod",
+      "task": "binary",
+      "target": "admission_30d",
+      "inputManifest": "gs://example-wb-shared-prod-input/approved/synthetic/prod/binary.json#0",
+      "manifestSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "fingerprint": "0000000000000000000000000000000000000000000000000000000000000000",
+      "rows": 1,
+      "owner": "Unpublished example placeholder",
+      "sensitivity": "synthetic",
+      "split": "group",
+      "features": [
+        "age",
+        "marker",
+        "prior_contacts",
+        "modality"
+      ],
+      "contractVersion": "lifecycle-publication/v1",
+      "dataProject": "example-wb-prod"
+    },
+    {
+      "id": "state--dev",
+      "revision": 0,
+      "model": "state",
+      "environment": "dev",
+      "task": "multiclass",
+      "target": "future_state",
+      "inputManifest": "gs://example-wb-shared-dev-input/approved/synthetic/dev/multiclass.json#0",
+      "manifestSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "fingerprint": "0000000000000000000000000000000000000000000000000000000000000000",
+      "rows": 1,
+      "owner": "Unpublished example placeholder",
+      "sensitivity": "synthetic",
+      "split": "group",
+      "features": [
+        "age",
+        "marker",
+        "prior_contacts",
+        "modality"
+      ],
+      "contractVersion": "lifecycle-publication/v1",
+      "dataProject": "example-wb-dev"
+    },
+    {
+      "id": "state--qa",
+      "revision": 0,
+      "model": "state",
+      "environment": "qa",
+      "task": "multiclass",
+      "target": "future_state",
+      "inputManifest": "gs://example-wb-shared-qa-input/approved/synthetic/qa/multiclass.json#0",
+      "manifestSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "fingerprint": "0000000000000000000000000000000000000000000000000000000000000000",
+      "rows": 1,
+      "owner": "Unpublished example placeholder",
+      "sensitivity": "synthetic",
+      "split": "group",
+      "features": [
+        "age",
+        "marker",
+        "prior_contacts",
+        "modality"
+      ],
+      "contractVersion": "lifecycle-publication/v1",
+      "dataProject": "example-wb-qa"
+    },
+    {
+      "id": "state--prod",
+      "revision": 0,
+      "model": "state",
+      "environment": "prod",
+      "task": "multiclass",
+      "target": "future_state",
+      "inputManifest": "gs://example-wb-shared-prod-input/approved/synthetic/prod/multiclass.json#0",
+      "manifestSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "fingerprint": "0000000000000000000000000000000000000000000000000000000000000000",
+      "rows": 1,
+      "owner": "Unpublished example placeholder",
+      "sensitivity": "synthetic",
+      "split": "group",
+      "features": [
+        "age",
+        "marker",
+        "prior_contacts",
+        "modality"
+      ],
+      "contractVersion": "lifecycle-publication/v1",
+      "dataProject": "example-wb-prod"
+    },
+    {
+      "id": "utilization--dev",
+      "revision": 0,
+      "model": "utilization",
+      "environment": "dev",
+      "task": "regression",
+      "target": "future_utilization",
+      "inputManifest": "gs://example-wb-dedicated-dev-input/approved/synthetic/dev/regression.json#0",
+      "manifestSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "fingerprint": "0000000000000000000000000000000000000000000000000000000000000000",
+      "rows": 1,
+      "owner": "Unpublished example placeholder",
+      "sensitivity": "synthetic",
+      "split": "group",
+      "features": [
+        "age",
+        "marker",
+        "prior_contacts",
+        "modality"
+      ],
+      "contractVersion": "lifecycle-publication/v1",
+      "dataProject": "example-wb-dedicated"
+    },
+    {
+      "id": "utilization--qa",
+      "revision": 0,
+      "model": "utilization",
+      "environment": "qa",
+      "task": "regression",
+      "target": "future_utilization",
+      "inputManifest": "gs://example-wb-dedicated-qa-input/approved/synthetic/qa/regression.json#0",
+      "manifestSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "fingerprint": "0000000000000000000000000000000000000000000000000000000000000000",
+      "rows": 1,
+      "owner": "Unpublished example placeholder",
+      "sensitivity": "synthetic",
+      "split": "group",
+      "features": [
+        "age",
+        "marker",
+        "prior_contacts",
+        "modality"
+      ],
+      "contractVersion": "lifecycle-publication/v1",
+      "dataProject": "example-wb-dedicated"
+    },
+    {
+      "id": "utilization--prod",
+      "revision": 0,
+      "model": "utilization",
+      "environment": "prod",
+      "task": "regression",
+      "target": "future_utilization",
+      "inputManifest": "gs://example-wb-dedicated-prod-input/approved/synthetic/prod/regression.json#0",
+      "manifestSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "fingerprint": "0000000000000000000000000000000000000000000000000000000000000000",
+      "rows": 1,
+      "owner": "Unpublished example placeholder",
+      "sensitivity": "synthetic",
+      "split": "group",
+      "features": [
+        "age",
+        "marker",
+        "prior_contacts",
+        "modality"
+      ],
+      "contractVersion": "lifecycle-publication/v1",
+      "dataProject": "example-wb-dedicated"
+    }
+  ],
+  "bindings": [
+    {
+      "route": "shared-dev",
+      "model": "admission",
+      "dataset": "admission--dev",
+      "pipeline": "simple-classification",
+      "policy": {
+        "metric": "roc_auc",
+        "direction": "maximize",
+        "quality": 0.2,
+        "margin": 0.005,
+        "relative": false,
+        "minRows": 30,
+        "requireCard": true,
+        "guardrails": [],
+        "approvals": [],
+        "approverRole": "approver",
+        "separateDuties": false
+      },
+      "allowOverrides": [
+        "budget",
+        "timeoutSeconds"
+      ]
+    },
+    {
+      "route": "shared-qa",
+      "model": "admission",
+      "dataset": "admission--qa",
+      "pipeline": "simple-classification",
+      "policy": {
+        "metric": "roc_auc",
+        "direction": "maximize",
+        "quality": 0.2,
+        "margin": 0.005,
+        "relative": false,
+        "minRows": 30,
+        "requireCard": true,
+        "guardrails": [],
+        "approvals": [
+          "acceptance"
+        ],
+        "approverRole": "approver",
+        "separateDuties": false
+      },
+      "allowOverrides": [
+        "budget",
+        "timeoutSeconds"
+      ]
+    },
+    {
+      "route": "shared-prod",
+      "model": "admission",
+      "dataset": "admission--prod",
+      "pipeline": "simple-classification",
+      "policy": {
+        "metric": "roc_auc",
+        "direction": "maximize",
+        "quality": 0.2,
+        "margin": 0.005,
+        "relative": false,
+        "minRows": 30,
+        "requireCard": true,
+        "guardrails": [],
+        "approvals": [
+          "training",
+          "acceptance",
+          "handoff"
+        ],
+        "approverRole": "approver",
+        "separateDuties": true
+      },
+      "allowOverrides": [
+        "budget",
+        "timeoutSeconds"
+      ]
+    },
+    {
+      "route": "shared-dev",
+      "model": "state",
+      "dataset": "state--dev",
+      "pipeline": "simple-multiclass-classification",
+      "policy": {
+        "metric": "f1_macro",
+        "direction": "maximize",
+        "quality": 0.2,
+        "margin": 0.005,
+        "relative": false,
+        "minRows": 30,
+        "requireCard": true,
+        "guardrails": [],
+        "approvals": [],
+        "approverRole": "approver",
+        "separateDuties": false
+      },
+      "allowOverrides": [
+        "budget",
+        "timeoutSeconds"
+      ]
+    },
+    {
+      "route": "shared-qa",
+      "model": "state",
+      "dataset": "state--qa",
+      "pipeline": "simple-multiclass-classification",
+      "policy": {
+        "metric": "f1_macro",
+        "direction": "maximize",
+        "quality": 0.2,
+        "margin": 0.005,
+        "relative": false,
+        "minRows": 30,
+        "requireCard": true,
+        "guardrails": [],
+        "approvals": [
+          "acceptance"
+        ],
+        "approverRole": "approver",
+        "separateDuties": false
+      },
+      "allowOverrides": [
+        "budget",
+        "timeoutSeconds"
+      ]
+    },
+    {
+      "route": "shared-prod",
+      "model": "state",
+      "dataset": "state--prod",
+      "pipeline": "simple-multiclass-classification",
+      "policy": {
+        "metric": "f1_macro",
+        "direction": "maximize",
+        "quality": 0.2,
+        "margin": 0.005,
+        "relative": false,
+        "minRows": 30,
+        "requireCard": true,
+        "guardrails": [],
+        "approvals": [
+          "training",
+          "acceptance",
+          "handoff"
+        ],
+        "approverRole": "approver",
+        "separateDuties": true
+      },
+      "allowOverrides": [
+        "budget",
+        "timeoutSeconds"
+      ]
+    },
+    {
+      "route": "dedicated-dev",
+      "model": "utilization",
+      "dataset": "utilization--dev",
+      "pipeline": "simple-regression",
+      "policy": {
+        "metric": "rmse",
+        "direction": "minimize",
+        "quality": 50,
+        "margin": 0.005,
+        "relative": false,
+        "minRows": 30,
+        "requireCard": true,
+        "guardrails": [],
+        "approvals": [],
+        "approverRole": "approver",
+        "separateDuties": false
+      },
+      "allowOverrides": [
+        "budget",
+        "timeoutSeconds"
+      ]
+    },
+    {
+      "route": "dedicated-qa",
+      "model": "utilization",
+      "dataset": "utilization--qa",
+      "pipeline": "simple-regression",
+      "policy": {
+        "metric": "rmse",
+        "direction": "minimize",
+        "quality": 50,
+        "margin": 0.005,
+        "relative": false,
+        "minRows": 30,
+        "requireCard": true,
+        "guardrails": [],
+        "approvals": [
+          "acceptance"
+        ],
+        "approverRole": "approver",
+        "separateDuties": false
+      },
+      "allowOverrides": [
+        "budget",
+        "timeoutSeconds"
+      ]
+    },
+    {
+      "route": "dedicated-prod",
+      "model": "utilization",
+      "dataset": "utilization--prod",
+      "pipeline": "simple-regression",
+      "policy": {
+        "metric": "rmse",
+        "direction": "minimize",
+        "quality": 50,
+        "margin": 0.005,
+        "relative": false,
+        "minRows": 30,
+        "requireCard": true,
+        "guardrails": [],
+        "approvals": [
+          "training",
+          "acceptance",
+          "handoff"
+        ],
+        "approverRole": "approver",
+        "separateDuties": true
+      },
+      "allowOverrides": [
+        "budget",
+        "timeoutSeconds"
+      ]
+    }
+  ]
+}

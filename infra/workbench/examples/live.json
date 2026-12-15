@@ -1,0 +1,15 @@
+{
+  "origin": "https://lifecycle.example.invalid",
+  "model": "admission",
+  "environments": ["dev", "qa", "prod"],
+  "projects": ["example-wb-dev", "example-wb-qa", "example-wb-prod"],
+  "catalogProject": "example-wb-central",
+  "buckets": [
+    "example-wb-shared-dev-input", "example-wb-shared-dev-archive",
+    "example-wb-shared-qa-input", "example-wb-shared-qa-archive",
+    "example-wb-shared-prod-input", "example-wb-shared-prod-archive"
+  ],
+  "userTokenFile": "/run/secrets/synthetic-contributor",
+  "reviewerTokenFile": "/run/secrets/synthetic-reviewer",
+  "evidence": "/var/lib/workbench/qualification/admission"
+}

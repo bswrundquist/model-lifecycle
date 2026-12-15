@@ -1,0 +1,9 @@
+timeout: 600s
+options:
+  logging: CLOUD_LOGGING_ONLY
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ['build', '-t', '${_IMAGE}:$BUILD_ID', '.']
+  - name: gcr.io/cloud-builders/docker
+    args: ['run', '--rm', '--network=none', '${_IMAGE}:$BUILD_ID']
+images: ['${_IMAGE}:$BUILD_ID']
