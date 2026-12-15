@@ -7,7 +7,6 @@ import { destinationProblem, sourceForStage, promotionKey } from '../src/domain/
 import { resourcesFor } from '../src/domain/cloud'
 import { promotedDataSchema } from '../src/domain/qa'
 import { byId } from '../src/domain/types'
-import registry from '../infra/stage-bindings.json' with { type: 'json' }
 import { localRequest, readShared, trustReceipt } from './workspace'
 
 const exec = promisify(execFile)
@@ -36,22 +35,11 @@ function handler(root: string): Connect.NextHandleFunction {
       if (problem) throw Error(problem)
       const qa = source.qaId ? byId(db.environmentHandoffs ?? [], source.qaId) : undefined
       const champion = qa?.champion ?? exportHandoff(db, source.modelId, Date.now(), source.decisionId)
-      const pair = qa?.promotedData
-      const training = pair ? {
-        dataset_version_id: 'gcs-dataset-' + pair.dataset.sha256,
-        snapshot_manifest_uri: pair.dataset.uri, snapshot_manifest_generation: pair.dataset.generation,
-        split_version_id: 'gcs-split-' + pair.split.uri.split('/').at(-2),
-        split_manifest_uri: pair.split.uri, split_manifest_generation: pair.split.generation,
-        split_sha256: pair.split.sha256,
-      } : champion.training_data
-      const origin = stage === 'prod' ? activeBinding('qa') :
-        Object.values({ ...registry.bindings, ...registry.archive }).find(b =>
-          b.stage === 'dev' && training.snapshot_manifest_uri.startsWith('gs://' + b.dataBucket + '/' + p.id + '/'))
-      if (!origin) throw Error('The champion needs a registered source data bucket.')
-      // Prod copies the training inputs QA trained on, so its rerun reads the same rows.
-      const inputs = pair?.registration && pair.input ? [JSON.stringify(pair.registration), JSON.stringify(pair.input)] : []
-      const { stdout } = await exec('uv', ['run', 'data/promote_release.py', p.id, stage,
-        origin.revision, activeBinding(stage).revision, JSON.stringify(training), ...inputs], { cwd: root, timeout: 900000 })
+      const destination = activeBinding(stage)
+      if (!destination.horizons[p.id]) throw Error('Register an approved destination publication before retraining.')
+      if (!champion.provenance.training_recipe) throw Error('Missing training recipe. Retrain with a registered pipeline first.')
+      const { stdout } = await exec('uv', ['run', 'data/promote_release.py', p.id, stage, destination.revision],
+        { cwd: root, timeout: 900000 })
       const pins = promotedDataSchema.parse(JSON.parse(stdout))
       if (![pins.dataset, pins.split, pins.input, pins.registration].every(pin =>
         !pin || pin.uri.startsWith('gs://' + resources.bucketName + '/' + p.id + '/')))
@@ -61,7 +49,7 @@ function handler(root: string): Connect.NextHandleFunction {
     } catch (error) {
       res.statusCode = 409
       const message = error instanceof Error && !('cmd' in error) ? error.message :
-        'Could not copy and verify the frozen data. Check source and destination bucket access, then retry.'
+        'Could not verify the approved destination inputs. Check the publication and evaluator access.'
       res.end(JSON.stringify({ error: message }))
     }
   }

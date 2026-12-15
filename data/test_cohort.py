@@ -507,89 +507,32 @@ def test_create_dataset_then_define_versioned_patient_holdout(cohort):
     assert json.loads(store.get(subset["registration"]))["assignments"] == []
 
 
-def test_promote_winning_snapshot_and_split_through_qa_to_prod(cohort):
+def test_destination_inputs_are_read_only_and_reject_foreign_shards(cohort):
     from prepare_dataset import create_snapshot, publish_holdout
-    from promote_release import promote
+    from promote_release import destination_inputs
 
-    dev, qa, prod = (MemoryObjects() for _ in range(3))
-    qa.root = "gs://qa/cohort"
-    prod.root = "gs://prod/cohort"
-    base = build_release(dev, ingest(dev, cohort, [], WATERMARK, None, False), POLICY)
-    subset = create_snapshot(dev, base, "October", "2026-10-01", "2026-10-07")
-    receipt = publish_holdout(dev, base, subset["dataset"], validation=1500, held=2000)
-    dataset, split = receipt["dataset"], receipt["assignments"][0]["manifest"]
-    original_split = json.loads(dev.get(split))
-    for origin, destination in [(dev, qa), (qa, prod)]:
-        raw = origin.get(split)
-        training = {
-            "dataset_version_id": "gcs-dataset-" + dataset["sha256"],
-            "snapshot_manifest_uri": dataset["uri"],
-            "snapshot_manifest_generation": dataset["generation"],
-            "split_version_id": "gcs-split-" + json.loads(raw)["id"],
-            "split_manifest_uri": split["uri"],
-            "split_manifest_generation": split["generation"],
-        }
-        with pytest.raises(ValueError, match="differ"):
-            promote(origin, destination, {**training, "snapshot_manifest_generation": "2"}, raw)
-        pins = promote(origin, destination, training, raw)
-        assert pins == promote(origin, destination, training, raw)
-        dataset, split = pins["dataset"], pins["split"]
-        local = json.loads(destination.get(dataset))
-        assert local["source_snapshot"]["uri"].startswith(destination.root + "/")
-        assert [r["sha256"] for r in local["objects"]] == [
-            r["sha256"] for r in subset["snapshot"]["objects"]
-        ]
-        membership = json.loads(destination.get(split))
-        assert membership["dataset"]["uri"] == dataset["uri"]
-        assert membership["audit"] == original_split["audit"]
-        assert [(r["split"], r["sha256"]) for r in membership["objects"]] == [
-            (r["split"], r["sha256"]) for r in original_split["objects"]
-        ]
-
-
-def test_each_stage_receives_training_inputs_that_reproduce_dev_rows(cohort):
-    from manage import materialize
-    from prepare_dataset import create_snapshot, publish_holdout
-    from promote_release import promote
-
-    dev, qa, prod = (MemoryObjects() for _ in range(3))
-    qa.root, prod.root = "gs://qa/cohort", "gs://prod/cohort"
-    base = build_release(dev, ingest(dev, cohort, [], WATERMARK, None, False), POLICY)
-    subset = create_snapshot(dev, base, "October", "2026-10-01", "2026-10-07")
-    receipt = publish_holdout(dev, base, subset["dataset"], validation=1500, held=2000)
-    method = receipt["assignments"][0]["method"]
-    inputs = publish_inputs(dev, receipt, method)
-    expected = {
-        role: materialize(dev, receipt, method, role)
-        for role in ("training", "held_out_evaluation")
-    }
-    dataset, split = receipt["dataset"], receipt["assignments"][0]["manifest"]
-    registration, input_pin = receipt["registration"], inputs["manifest"]
-    for origin, destination in [(dev, qa), (qa, prod)]:
-        raw = origin.get(split)
-        training = {
-            "dataset_version_id": "gcs-dataset-" + dataset["sha256"],
-            "snapshot_manifest_uri": dataset["uri"],
-            "snapshot_manifest_generation": dataset["generation"],
-            "split_version_id": "gcs-split-" + json.loads(raw)["id"],
-            "split_manifest_uri": split["uri"],
-            "split_manifest_generation": split["generation"],
-        }
-        pins = promote(origin, destination, training, raw, registration, input_pin)
-        assert pins == promote(origin, destination, training, raw, registration, input_pin)
-        manifest = json.loads(destination.get(pins["input"]))
-        assert manifest["dataset"]["uri"] == pins["dataset"]["uri"]
-        assert manifest["assignment"]["uri"] == pins["split"]["uri"]
-        assert all(o["uri"].startswith(destination.root + "/") for o in manifest["objects"])
-        for o in manifest["objects"]:
-            destination.get(o)
-        local = {"registration": pins["registration"]}
-        for role, rows in expected.items():
-            assert materialize(destination, local, method, role).equals(rows)
-        dataset, split = pins["dataset"], pins["split"]
-        registration, input_pin = pins["registration"], pins["input"]
-    with pytest.raises(ValueError, match="differ"):
-        promote(dev, MemoryObjects(), training, prod.get(split), receipt["registration"], inputs["manifest"])
+    destination = MemoryObjects()
+    destination.root = "gs://qa/cohort"
+    base = build_release(destination, ingest(destination, cohort, [], WATERMARK, None, False), POLICY)
+    subset = create_snapshot(destination, base, "October", "2026-10-01", "2026-10-07")
+    receipt = publish_holdout(destination, base, subset["dataset"], validation=1500, held=2000)
+    inputs = publish_inputs(destination, receipt, receipt["assignments"][0]["method"])
+    raw = json.loads(destination.get(receipt["dataset"]))
+    bound = dict(dataset=receipt["dataset"], assignment=receipt["assignments"][0]["manifest"],
+                 receipt=receipt["registration"], input=inputs["manifest"],
+                 target=raw["target"], horizon=raw["prediction_horizon_days"])
+    manifest = json.loads(destination.get(inputs["manifest"]))
+    manifest["objects"][0]["uri"] = "gs://dev/not-permitted"
+    foreign = destination.put("bad.json", json.dumps(manifest).encode())
+    def forbid_write(*args):
+        raise AssertionError("Promotion must never publish data")
+    destination.put = forbid_write
+    for _ in range(2):
+        pins = destination_inputs(destination, raw["project"], bound)
+        assert pins["input"] == inputs["manifest"]
+        assert pins["split"] == bound["assignment"]
+    with pytest.raises(ValueError, match="outside the destination"):
+        destination_inputs(destination, raw["project"], {**bound, "input":foreign})
 
 
 def test_new_horizon_publication_binds_and_replays_without_mutating_existing_projects(

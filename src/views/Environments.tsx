@@ -127,7 +127,7 @@ function PrepareHandoff({ stage, source }: { stage: Destination; source: Release
           })
         }
       >
-        {action.busy ? (db.mode === 'demo' ? 'Preparing handoff…' : 'Copying and verifying data…') : 'Prepare ' + stageName[stage] + ' handoff · r' + revision}
+        {action.busy ? (db.mode === 'demo' ? 'Preparing handoff…' : 'Verifying destination data…') : 'Prepare ' + stageName[stage] + ' handoff · r' + revision}
       </Button>
       <ErrorBox text={action.error} />
     </>
@@ -258,7 +258,7 @@ export function Environments() {
     <>
       <PageTitle
         title="Promotion"
-        subtitle="Each environment repeats the Dev work. Promotion copies the champion’s data in, the same pipeline retrains it there, and the new model is scored on that environment’s held-out patients. The champion rule decides each step: passing QA opens Prod."
+        subtitle="Each environment repeats the Dev work. The pipeline retrains on approved destination inputs and scores the new model on that environment’s held-out patients. The champion rule decides each step: passing QA opens Prod."
       />
       <div className="stage-grid">
         {stages.map((s) => (
@@ -392,9 +392,9 @@ function EnvironmentRunPanel({ handoff }: { handoff: EnvironmentHandoff }) {
       <p className="muted">
         {env} repeats the Dev work in <code>{db.mode === 'demo' ? 'demo-' + handoff.stage : handoff.resources.pipelineProjectId}</code>.
         It retrains the champion
-        {shown ? <> with <strong>{shown.name} · {shown.version}</strong></> : null} on {env}’s copy of the data, then
+        {shown ? <> with <strong>{shown.name} · {shown.version}</strong></> : null} on {env}’s approved publication, then
         scores the new model on {env}’s held-out patients. It passes when it is the first {env} champion or
-        when it would {ruleText(policy)}. The Dev score is shown for comparison.
+        when it would {ruleText(policy)}. The Dev score is lineage context only.
       </p>
       {blocked && <Note>{blocked}</Note>}
       {(run?.recipeNote || recipe?.note) && <Note>{run?.recipeNote || recipe?.note}</Note>}

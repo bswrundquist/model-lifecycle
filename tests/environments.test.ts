@@ -238,8 +238,7 @@ test('an environment reruns the recorded Dev recipe on the data promoted with it
     () => stageRecipe({ ...champion, provenance: { ...champion.provenance, training_recipe: { ...recipe, digest: 'f'.repeat(64) } } }, binding),
     /no copy of pipeline template ffffffffffff/,
   )
-  const legacy = stageRecipe({ ...handoff.champion, runtime: { framework: 'nearest-centroid' } }, binding)
-  assert.match(legacy.note!, /predates recipe records/)
+  assert.throws(() => stageRecipe({ ...handoff.champion, runtime: { framework: 'nearest-centroid' } }, binding), /no recorded training recipe/)
   assert.throws(
     () => stageRecipe({ ...handoff.champion, runtime: { framework: 'xgboost' } }, binding),
     /no recorded training recipe/,

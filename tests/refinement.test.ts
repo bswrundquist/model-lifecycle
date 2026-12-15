@@ -97,6 +97,8 @@ function setup() {
   const report = challengerExample(db, p)
   report.runtime.framework = 'nearest-centroid'
   const source = {
+    recipe: { id:'registered', name:'Centroid', owner:'Data science', version:'v1', source:'Built-in' as const, family:'nearest-centroid' as const,
+      template:activeBinding('dev').template, digest:activeBinding('dev').template.split(':').at(-1)! },
     uri: 'gs://test-evidence/train',
     generation: '2',
     sha256: 'c'.repeat(64),

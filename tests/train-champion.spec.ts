@@ -167,7 +167,7 @@ for (const receipt of [receipt30, receipt60, receipt90]) {
     const split = receipt.assignments.find((a) => a.method === 'patient_time')!
     const datasetId = 'gcs-dataset-' + receipt.dataset.sha256
     const splitId = 'gcs-split-' + split.id
-    const run = 'projects/100000000001/locations/us-central1/pipelineJobs/ui-test'
+    const run = 'projects/100000000001/locations/us-central1/pipelineJobs/ui-test-' + days
     const report = {
       ...challengerExample(seeded, seeded.projects[0]),
       project_id: project,
@@ -182,6 +182,15 @@ for (const receipt of [receipt30, receipt60, receipt90]) {
       },
     }
     report.runtime.framework = 'nearest-centroid'
+    const nominated = {
+                    run,
+                    recipe: { id:'registered', name:'Centroid', owner:'Data science', version:'v1', source:'Built-in', family:'nearest-centroid',
+                      template:activeBinding('dev').template, digest:activeBinding('dev').template.split(':').at(-1)! },
+                    uri: devConnection.root + 'ui-test/challenger',
+                    generation: '1',
+                    sha256: 'a'.repeat(64),
+                  }
+    trustReceipt('nominee:' + run, {source:nominated, report})
     let launches = 0
     await page.route('**/api/dataset-snapshots*', (r) =>
       r.fulfill({ json: { receipts: [], next: 0, more: false } }),
@@ -209,12 +218,7 @@ for (const receipt of [receipt30, receipt60, receipt90]) {
                   name: run,
                   state: 'SUCCEEDED',
                   report,
-                  source: {
-                    run,
-                    uri: devConnection.root + 'ui-test/challenger',
-                    generation: '1',
-                    sha256: 'a'.repeat(64),
-                  },
+                  source: nominated,
                 },
               ]
             : [],

@@ -69,22 +69,7 @@ export function stageRecipe(champion: Champion, binding: StageBinding): StageRec
       parameters,
     }
   }
-  if (champion.runtime.framework !== 'nearest-centroid')
-    throw Error('This champion has no recorded training recipe. Retrain it in Dev with a registered pipeline.')
-  return {
-    recipe: {
-      id: 'baseline-' + binding.revision,
-      name: 'Hospitalization baseline',
-      version: 'v1',
-      owner: 'Model Lifecycle',
-      source: 'Built-in',
-      family: 'nearest-centroid',
-      template: binding.template,
-      digest,
-    },
-    parameters: {},
-    note: 'The Dev champion predates recipe records, so this run uses the built-in baseline for the same model family.',
-  }
+  throw Error('This champion has no recorded training recipe. Retrain it in Dev with a registered pipeline.')
 }
 
 /** Horizon-style pins for the data promoted with this handoff. */
